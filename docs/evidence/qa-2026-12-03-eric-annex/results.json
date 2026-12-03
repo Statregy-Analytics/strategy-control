@@ -333,10 +333,30 @@
   },
   "limits": [
     "Home level0 and documentation navigation tested against real published account; levels1-3 and populated/empty combinations used isolated local fixtures.",
-    "Positive SMS request, invalid code, resend and success exercised with a local adapter, not the delivery provider. The request to the real backend using a fictitious number returned503 phone_delivery.failed; the cause/provider restrictions require server logs, not a claim of global outage.",
+    "Visual SMS states were exercised with a local adapter; subsequent real request, user receipt and API confirmation succeeded with the explicitly authorized recipient. The previous503 is retained as a historical response for an unsupported fictitious recipient.",
     "Brazil registration tested with real API: login/resume, step4->5, fictitious PDF upload->6, published relogin/resume and5->6 without another upload. No final submission or terms acceptance in this round.",
     "Eight address variants covered by automated tests; no claim of integrated HTTP approval for all countries.",
     "Server/database migration was not performed or verified; requires backend infrastructure plan.",
     "Original family sessions restored; no identity/compliance approvals or financial operations."
-  ]
+  ],
+  "smsAuthorizedRetest": {
+    "destination": "User-authorized homologation recipient; full phone and code omitted",
+    "request": {
+      "status": 200,
+      "accepted": true,
+      "requestId": "01a23d07543c7813b7be9d0ff6b5e5ef"
+    },
+    "received": "Confirmed by user supplying SMS code",
+    "confirmation": {
+      "status": 200,
+      "succeeded": true,
+      "requestId": "01a23d07d5c476e49d383baf353164d2"
+    },
+    "onboarding": {
+      "phoneVerified": true,
+      "documentLevel": 1,
+      "primaryBlockingCode": "DocumentLevelInsufficient"
+    },
+    "classification": "Passed with allowed recipient. Earlier503 with fictitious destination is a homologation recipient restriction, not evidence of general delivery failure."
+  }
 }
