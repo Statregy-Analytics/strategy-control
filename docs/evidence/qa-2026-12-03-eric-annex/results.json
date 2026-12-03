@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-03",
+  "scope": "Eric annex items 5,6,7,8,29; replaces the unrelated profile-persistence-only response",
+  "figma": {
+    "file": "BaDXlWpxbIoY4azOaQnXgv",
+    "referenceFrames": [
+      "353:23783",
+      "359:23793",
+      "323:23765",
+      "318:23693"
+    ],
+    "ownerFrames": [
+      "1:29678",
+      "1:66213",
+      "9:25789",
+      "6:25690"
+    ]
+  },
+  "controlledBrowser": {
+    "home": [
+      {
+        "cards": 0,
+        "empty": false,
+        "level": "0",
+        "loanSection": true,
+        "locks": [
+          " Desbloqueie essa Área ao atingir o Nível 2! ",
+          " Desbloqueie essa Área ao atingir o Nível 3! "
+        ],
+        "tabs": 0,
+        "targets": [
+          "/system/config/profile?tab=documentation",
+          "/system/config/profile?tab=documentation"
+        ]
+      },
+      {
+        "cards": 0,
+        "empty": false,
+        "level": "1",
+        "loanSection": true,
+        "locks": [
+          " Desbloqueie essa Área ao atingir o Nível 2! ",
+          " Desbloqueie essa Área ao atingir o Nível 3! "
+        ],
+        "tabs": 0,
+        "targets": [
+          "/system/config/profile?tab=documentation",
+          "/system/config/profile?tab=documentation"
+        ]
+      },
+      {
+        "cards": 0,
+        "empty": true,
+        "level": "2",
+        "loanSection": true,
+        "locks": [
+          " Desbloqueie essa Área ao atingir o Nível 3! "
+        ],
+        "tabs": 1,
+        "targets": [
+          "/system/config/profile?tab=patrimonio"
+        ]
+      },
+      {
+        "cards": 0,
+        "empty": true,
+        "level": "3",
+        "loanSection": false,
+        "locks": [],
+        "tabs": 1,
+        "targets": []
+      },
+      {
+        "cards": 4,
+        "list": true,
+        "withData": true
+      }
+    ],
+    "phone": {
+      "invalidCode": true,
+      "search": [
+        "🇵🇹 Portugal+351"
+      ],
+      "countryNumberSeparate": {
+        "button": "🇵🇹 +351",
+        "number": "<redacted>"
+      },
+      "confirmed": true,
+      "changedInvalidates": true,
+      "finalCountdown": "1:00",
+      "finalConfirmed": true,
+      "profileLayout": {
+        "fields": [
+          {
+            "label": "Email",
+            "top": 569.5,
+            "width": 970
+          },
+          {
+            "control": 420,
+            "label": "Celular+55",
+            "top": 569.5,
+            "width": 436
+          },
+          {
+            "control": 420,
+            "label": "Celular Secundário (opcional)+55",
+            "top": 569.5,
+            "width": 436
+          }
+        ],
+        "flags": [
+          {
+            "height": 12,
+            "loaded": true,
+            "width": 16
+          },
+          {
+            "height": 12,
+            "loaded": true,
+            "width": 16
+          }
+        ],
+        "overflow": false,
+        "viewport": 1920
+      },
+      "mobileOverflow": false,
+      "countryChangeRequiresCode": true,
+      "unverifiedSaveBlocked": true,
+      "initialDetectedCountdownBug": "Initial exercise showed 61 seconds; corrected and retested as finalCountdown 1:00."
+    },
+    "pep": {
+      "holder": [
+        {
+          "label": "Cargo ou função",
+          "placeholder": "Ex.: Vereador"
+        },
+        {
+          "label": "Órgão",
+          "placeholder": "Ex.: Câmara Municipal"
+        },
+        {
+          "label": "Período",
+          "placeholder": "Ex.: 2021 a 2024"
+        }
+      ],
+      "related": [
+        {
+          "label": "Nome da pessoa",
+          "placeholder": "Nome completo"
+        },
+        {
+          "label": "Relação com ela",
+          "placeholder": "Ex.: cônjuge, pai, sócio"
+        },
+        {
+          "label": "Cargo ou função da pessoa",
+          "placeholder": "Ex.: Vereador"
+        },
+        {
+          "label": "Órgão",
+          "placeholder": "Ex.: Câmara Municipal"
+        }
+      ],
+      "geometry": {
+        "buttons": [
+          {
+            "color": "rgba(255, 255, 255, 0.72)",
+            "font": "500 14px / 17px Inter, sans-serif",
+            "height": 39,
+            "padding": "10px 20px"
+          },
+          {
+            "color": "rgba(255, 255, 255, 0.72)",
+            "font": "500 14px / 17px Inter, sans-serif",
+            "height": 39,
+            "padding": "10px 20px"
+          },
+          {
+            "color": "rgb(255, 255, 255)",
+            "font": "500 14px / 17px Inter, sans-serif",
+            "height": 39,
+            "padding": "10px 20px"
+          }
+        ],
+        "fields": [
+          {
+            "borderBefore": "1px solid rgb(220, 220, 220)",
+            "height": 40,
+            "underline": "none"
+          },
+          {
+            "borderBefore": "1px solid rgb(220, 220, 220)",
+            "height": 40,
+            "underline": "none"
+          },
+          {
+            "borderBefore": "1px solid rgb(220, 220, 220)",
+            "height": 40,
+            "underline": "none"
+          },
+          {
+            "borderBefore": "1px solid rgb(220, 220, 220)",
+            "height": 40,
+            "underline": "none"
+          }
+        ]
+      }
+    },
+    "lockAssets": [
+      {
+        "height": 48,
+        "loaded": true,
+        "src": "/figma/qa-eric/level-lock.svg",
+        "width": 48
+      },
+      {
+        "height": 24,
+        "loaded": true,
+        "src": "/figma/qa-eric/unlock-arrow.svg",
+        "width": 24
+      },
+      {
+        "height": 48,
+        "loaded": true,
+        "src": "/figma/qa-eric/level-lock.svg",
+        "width": 48
+      },
+      {
+        "height": 24,
+        "loaded": true,
+        "src": "/figma/qa-eric/unlock-arrow.svg",
+        "width": 24
+      }
+    ],
+    "published": {
+      "communicationTabs": 0,
+      "loanCards": 0,
+      "locks": [
+        "Desbloqueie essa Área ao atingir o Nível 2!",
+        "Desbloqueie essa Área ao atingir o Nível 3!"
+      ],
+      "technicalMessage": false,
+      "documentationSelected": "true"
+    }
+  },
+  "realRegistrationBrowser": {
+    "step5": {
+      "addressRestored": false,
+      "cepRestored": false,
+      "failedVariation": false,
+      "form": true
+    },
+    "step4": {
+      "occupation": true,
+      "pepNo": "Não"
+    },
+    "forward5": true,
+    "correctedResume": {
+      "cep": true,
+      "number": true,
+      "street": true,
+      "variantError": false
+    },
+    "advanced6WithFictitiousDocument": true,
+    "afterUploadResume": {
+      "cep": true,
+      "number": true,
+      "savedDocument": true,
+      "street": true
+    },
+    "publishedResume": {
+      "cep": true,
+      "failedVariation": false,
+      "number": true,
+      "savedDocument": true,
+      "street": true
+    },
+    "publishedAdvanced6WithoutNewUpload": true
+  },
+  "realApi": {
+    "/client/profile/document-types": {
+      "status": 200,
+      "types": 40
+    },
+    "/client/profile": {
+      "status": 200
+    },
+    "/client/onboarding/status": {
+      "status": 200,
+      "documentLevel": 0,
+      "primaryBlockingCode": "PhoneVerificationRequired",
+      "profileCompleted": true
+    },
+    "sms": {
+      "status": 503,
+      "response": {
+        "data": null,
+        "success": false,
+        "requestId": "01a23cec56967d129c463f36e63fff6d",
+        "correlationId": "01a23cec56967b2db4060cddadcfc8fa",
+        "errors": [
+          {
+            "code": "phone_delivery.failed",
+            "message": "Phone verification delivery failed. Please try again later.",
+            "field": null,
+            "retryAfterSeconds": null
+          }
+        ]
+      },
+      "testDestination": "Fictitious reserved test number; delivery to a real device not validated; no assertion of general provider outage."
+    }
+  },
+  "quality": {
+    "testsPassed": 603,
+    "testsFailed": 0,
+    "lint": "passed",
+    "build": "passed",
+    "securityAudit": "passed; not disabled",
+    "changedFilesDiffCheck": "passed",
+    "preexistingUnrelatedWhitespace": "PRODUCT.md; untouched",
+    "flags": {
+      "supportedCountries": 245,
+      "missingAssets": 0
+    },
+    "devFixturesInProductionBundles": false
+  },
+  "deployment": {
+    "commit": "3d3209b9e2339db7644a4f238bdca39dbf5fca17",
+    "ci": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47164781143",
+    "conclusion": "success",
+    "publicHtmlMatchesValidatedBuild": true
+  },
+  "limits": [
+    "Home level0 and documentation navigation tested against real published account; levels1-3 and populated/empty combinations used isolated local fixtures.",
+    "Positive SMS request, invalid code, resend and success exercised with a local adapter, not the delivery provider. The request to the real backend using a fictitious number returned503 phone_delivery.failed; the cause/provider restrictions require server logs, not a claim of global outage.",
+    "Brazil registration tested with real API: login/resume, step4->5, fictitious PDF upload->6, published relogin/resume and5->6 without another upload. No final submission or terms acceptance in this round.",
+    "Eight address variants covered by automated tests; no claim of integrated HTTP approval for all countries.",
+    "Server/database migration was not performed or verified; requires backend infrastructure plan.",
+    "Original family sessions restored; no identity/compliance approvals or financial operations."
+  ]
+}
