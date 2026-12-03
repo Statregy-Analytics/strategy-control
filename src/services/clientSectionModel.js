@@ -1,3 +1,9 @@
+import { activeProfileContacts } from './profileContact.js'
+import {
+  personalDetailFields,
+  personalDetailValues,
+  personalDetailPayload,
+} from './personalDetailsEditor.js'
 import { copy, equal } from './sectionEditor.js'
 import { profileDecimal, compareProfileDecimals } from './profileDecimal.js'
 const amountFields = ['individualMonthlyIncome', 'householdMonthlyIncome', 'declaredNetWorth']
@@ -9,7 +15,7 @@ const selected = (rows, test) => {
 const primary = (rows) =>
   (rows || []).find((x) => x.isPrimary) || (rows?.length === 1 ? rows[0] : null)
 const contact = (source, kind) =>
-  selected(source.contacts, (x) =>
+  selected(activeProfileContacts(source.contacts), (x) =>
     kind === 'MobilePhone'
       ? ['MobilePhone', 'Mobile'].includes(x.kind)
       : kind === 'SecondaryPhone'
@@ -53,6 +59,7 @@ export function sectionValues(key, source) {
   const name = primary(source.names),
     address = selected(source.addresses, (x) => x.kind === 'Residential')
   return {
+    ...personalDetailValues(source.personalDetails),
     fullName: name?.displayName || '',
     birthDate: date(source.birthDate),
     primaryEmail: contact(source, 'Email')?.value || '',
@@ -71,7 +78,13 @@ export function sectionValues(key, source) {
 export function sectionEditable(key, source) {
   const values = sectionValues(key, source)
   if (key !== 'identification') return Object.keys(values)
-  const keys = ['birthDate', 'primaryEmail', 'mobilePhone', 'secondaryPhone']
+  const keys = [
+    'birthDate',
+    'primaryEmail',
+    'mobilePhone',
+    'secondaryPhone',
+    ...personalDetailFields,
+  ]
   if (primary(source.names)) keys.push('fullName')
   const address = selected(source.addresses, (x) => x.kind === 'Residential')
   if (!address || address.id)
@@ -125,6 +138,12 @@ export function sectionValidation(key, value, source, today = new Date()) {
       errors.householdMonthlyIncome = 'Não pode ser menor que a renda individual'
   }
   if (key === 'identification') {
+    if (
+      value.nationalityCountryIds &&
+      (value.nationalityCountryIds.length > 3 ||
+        new Set(value.nationalityCountryIds).size !== value.nationalityCountryIds.length)
+    )
+      errors.nationalityCountryIds = 'Selecione até três nacionalidades sem repetir.'
     if (String(value.neighborhood ?? '').trim().length > 120)
       errors.neighborhood = 'O bairro deve ter até 120 caracteres.'
     if (
@@ -175,6 +194,7 @@ export function sectionPlan(key, source, draft, original) {
         'countryId',
       ]),
       ...draft,
+      timeZoneId: draft.timeZoneId ?? '',
     })
   } else if (key === 'professional') {
     const p = source.professional,
@@ -217,6 +237,12 @@ export function sectionPlan(key, source, draft, original) {
       description: draft.description || null,
     })
   } else {
+    if (personalDetailFields.some((field) => !equal(draft[field], original[field])))
+      add(
+        'patch',
+        base + '/personal-details',
+        personalDetailPayload(source.personalDetails || {}, pick(draft, personalDetailFields)),
+      )
     if (draft.birthDate !== original.birthDate)
       add('patch', base, { kind: source.kind, birthDate: draft.birthDate || null })
     if (draft.fullName !== original.fullName) {
@@ -227,7 +253,7 @@ export function sectionPlan(key, source, draft, original) {
       add('put', base + '/names', { names: names.map((x) => pick(x, nameKeys)) })
     }
     if (['primaryEmail', 'mobilePhone', 'secondaryPhone'].some((k) => draft[k] !== original[k])) {
-      const contacts = copy(source.contacts || [])
+      const contacts = copy(activeProfileContacts(source.contacts))
       for (const [field, kind] of [
         ['primaryEmail', 'Email'],
         ['mobilePhone', 'MobilePhone'],
@@ -291,22 +317,24 @@ export function sectionPlan(key, source, draft, original) {
           ? ['occupation', 'employerName']
           : ['individualMonthlyIncome', 'householdMonthlyIncome', 'declaredNetWorth']
         : key === 'identification'
-          ? step.path.endsWith('/names')
-            ? ['fullName']
-            : step.path.endsWith('/contacts')
-              ? ['primaryEmail', 'mobilePhone', 'secondaryPhone']
-              : step.path.endsWith('/addresses')
-                ? [
-                    'line1',
-                    'line2',
-                    'neighborhood',
-                    'cityState',
-                    'city',
-                    'stateOrProvince',
-                    'countryId',
-                    'postalCode',
-                  ]
-                : ['birthDate']
+          ? step.path.endsWith('/personal-details')
+            ? personalDetailFields
+            : step.path.endsWith('/names')
+              ? ['fullName']
+              : step.path.endsWith('/contacts')
+                ? ['primaryEmail', 'mobilePhone', 'secondaryPhone']
+                : step.path.endsWith('/addresses')
+                  ? [
+                      'line1',
+                      'line2',
+                      'neighborhood',
+                      'cityState',
+                      'city',
+                      'stateOrProvince',
+                      'countryId',
+                      'postalCode',
+                    ]
+                  : ['birthDate']
           : Object.keys(draft)
   }
   return steps

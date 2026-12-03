@@ -485,6 +485,8 @@ import { getComplianceAlerts } from 'src/services/complianceService'
 import { summarizeCompliance } from 'src/services/complianceSummary'
 import { getCustomerTimeline, getCustomerTimelinePage } from 'src/services/verificationService'
 import { money } from 'src/services/financeService'
+import { activeProfileContacts } from 'src/services/profileContact'
+import { personalDetailValues } from 'src/services/personalDetailsEditor'
 import {
   profileDocumentSections,
   profileDocumentMetrics,
@@ -705,7 +707,9 @@ const maskedContact = (contact) => {
   return `•••• ${value.slice(-4)}`
 }
 const contact = (...kinds) => {
-  const matches = (customer.value.contacts || []).filter((c) => kinds.includes(c.kind))
+  const matches = activeProfileContacts(customer.value.contacts).filter((c) =>
+    kinds.includes(c.kind),
+  )
   return matches.find((c) => c.isPrimary) || matches[0]
 }
 const contactFields = computed(() => [
@@ -886,7 +890,7 @@ const catalogOptions = (key) =>
 const editField = (label, editKey, value, options) => ({ label, editKey, value, options })
 const currentOption = (value) => (value ? [{ label: value, value }] : [])
 const identificationEditorFields = computed(() => {
-  const p = identification.value.personalDetails || {},
+  const p = personalDetailValues(identification.value.personalDetails),
     a = identification.value.residentialAddress || {},
     d = editor.state.draft || {}
   const option = (key, value) => catalogOptions(key).find((o) => o.value === value)?.label || value
@@ -901,28 +905,34 @@ const identificationEditorFields = computed(() => {
       ...editField('Data de nascimento', 'birthDate', date(customer.value.birthDate)),
       inputType: 'date',
     },
-    readonly(
+    editField(
       'Estado civil',
+      'maritalStatus',
       option('maritalStatuses', p.maritalStatus),
       catalogOptions('maritalStatuses'),
     ),
-    readonly('Gênero', option('genders', p.gender), catalogOptions('genders')),
-    readonly(
-      'Nacionalidades',
-      (p.nationalityCountryIds || [])
-        .map((id) => countryOptions.value.find((o) => o.value === id)?.label)
-        .filter(Boolean)
-        .join(', ') || p.nationality,
-      countryOptions.value,
-    ),
-    readonly(
+    editField('Gênero', 'gender', option('genders', p.gender), catalogOptions('genders')),
+    {
+      ...editField(
+        'Nacionalidades',
+        'nationalityCountryIds',
+        (p.nationalityCountryIds || [])
+          .map((id) => countryOptions.value.find((o) => o.value === id)?.label)
+          .filter(Boolean)
+          .join(', '),
+        countryOptions.value,
+      ),
+      multiple: true,
+    },
+    editField(
       'País de nascimento',
+      'birthCountryId',
       countryOptions.value.find((o) => o.value === p.birthCountryId)?.label,
       countryOptions.value,
     ),
-    readonly('Cidade de nascimento', p.birthCity),
-    readonly('Nome da mãe', p.motherName),
-    readonly('Nome do pai', p.fatherName),
+    editField('Cidade de nascimento', 'birthCity', p.birthCity),
+    editField('Nome da mãe', 'motherName', p.motherName),
+    editField('Nome do pai', 'fatherName', p.fatherName),
     readonly('Documento de identificação', documentOf('RG').numberMasked),
     readonly('Órgão emissor', documentOf('RG').issuer),
     readonly(

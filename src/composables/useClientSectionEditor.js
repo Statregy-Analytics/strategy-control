@@ -1,6 +1,7 @@
 import { reactive, ref, onScopeDispose } from 'vue'
 import {
   getCustomerIdentificationContact,
+  getCustomerIdentification,
   getCustomerProfessionalProfile,
   getCustomerCurrentFinancialProfile,
   getCustomerPreferences,
@@ -39,7 +40,13 @@ export function useClientSectionEditor(customerId, refresh) {
       savedSection.value = null
       const id = customerId.value
       let source
-      if (key === 'identification') source = await getCustomerIdentificationContact(id)
+      if (key === 'identification') {
+        const [contacts, identification] = await Promise.all([
+          getCustomerIdentificationContact(id),
+          getCustomerIdentification(id),
+        ])
+        source = { ...contacts, personalDetails: identification.personalDetails || {} }
+      }
       if (key === 'professional') {
         const [professional, financial] = await Promise.all([
           getCustomerProfessionalProfile(id),
