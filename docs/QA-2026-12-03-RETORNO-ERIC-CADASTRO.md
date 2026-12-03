@@ -1,0 +1,36 @@
+# Retorno do Éric — Área do Cliente — 03/12/2026
+
+## Escopo desta entrega
+
+Correção funcional do item 7/sessão, sem alteração visual: quando uma requisição protegida volta a receber 401 após a renovação única, a sessão inválida é encerrada e o cliente retorna ao login. A etapa do cadastro é preservada em `next`; credenciais e valores dos formulários não são incluídos na URL. Consultas de identidade e acesso têm timeout de 15 segundos para não prender a verificação de login indefinidamente.
+
+Não foi provado que esse caminho causou o incidente da conta do QA. A retomada completa dessa conta, com os dados já gravados e os botões Voltar/Continuar, ainda precisa de reprodução integrada. O login publicado e seu aviso de sessão expirada foram observados, sem encerrar sessões do usuário ou usar as credenciais preenchidas automaticamente pelo navegador.
+
+## Separação do retorno completo
+
+| Item | Responsabilidade e situação nesta rodada |
+| --- | --- |
+| 5 — Empréstimos na Home | Front: bloqueio por nível, destino do botão e ocultação da seção para nível 3 sem empréstimos. Há trabalho local em andamento, não incluído nesta publicação de sessão. |
+| 6 — Comunicações na Home | Front: estados bloqueado, vazio e lista, sem expor erro técnico de nível como estado final. Trabalho local preservado; não aprovado por esta correção. |
+| 7 — Etapa 5/país e 403 | Investigar separadamente a resolução do país e a resposta de acesso. Uma falha de leitura não prova ausência de país; não classificado como erro exclusivo do backend sem reteste. |
+| 7 — Sessão antiga | Caminho de 401 após refresh corrigido e coberto por regressão. Ainda falta reprodução integrada da conta que originou o relato. |
+| 7 — Região do servidor/banco | Infraestrutura/backend: proposta de migração, custo e indisponibilidade. Sem alteração de infraestrutura pelo front. |
+| 8 — Celular | Front: dimensão, seletor de país, máscara e estados do código; backend: investigar SMS indisponível reportado. Alterações locais preexistentes não incluídas nesta publicação. |
+| 29 — PEP | Front: exemplos, rótulos, campos e botões conforme os estados indicados. Trabalho local preservado; não aprovado nesta rodada. |
+| Dívidas Creditas/Itaú | Estudo separado de integração com credores. Jaquiel deve verificar quais dados e operações são disponibilizados oficialmente, autorização por cliente, atualização, contratos e custo. Não presumir viabilidade, tempo real ou disponibilidade de boletos. Não criar tela/campo por essa pergunta. |
+
+## Verificações
+
+[Evidências e limites](evidence/qa-2026-12-03-registration-session/results.json). A suíte isolada com a correção de sessão passou em 572 testes, incluindo 19 direcionados a sessão/retomada; lint/build aprovados. A primeira tentativa de deploy foi bloqueada pela auditoria, por `cross-spawn` vulnerável. Foi preparada atualização restrita do lockfile, sem desativar ou afrouxar a auditoria: [aviso oficial](https://github.com/advisories/GHSA-ghv9-86vm-4v8m).
+
+Alterações de outros trabalhos foram preservadas no worktree. O checklist único local recebe o índice desta entrega; o relatório e as evidências próprios são separados das revisões documentais anteriores ainda não commitadas.
+
+Panorama do inventário atual: 279 estados; 276 prontos, 3 em revalidação, nenhum exigindo implementação nova registrada. Implementação existente 100%; pronto 98,9%. Essa contagem de telas existentes não certifica ausência de bugs ou homologação integrada do retorno novo do QA. O Login foi recolocado em revalidação por faltar reprodução integral do cenário relatado.
+
+## Publicação bloqueada, versão atual preservada
+
+A instalação limpa com `cross-spawn` 7.1.2 passou: 572 testes, lint, build e auditoria (0 altos/críticos). A [segunda execução](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47130806794) confirmou esses checks, mas falhou no Upload release: `mkdir .../releases/ef9c3b5...: Permission denied`. A ativação não ocorreu; não afirmar que a correção de sessão está em homologação.
+
+Inspeção somente leitura confirmou que a versão atual é a release manual `qa-20261127-backend-1501c6a4cf23`, documentada na evidência de 27/11. Permissões, proprietários e symlink não foram alterados. Antes de ativar um build da branch, reconciliar a fonte dessa release com as alterações locais já existentes, para preservar as correções publicadas. Depois, reparar a permissão restrita do deploy e reexecutar a publicação, sem desativar a auditoria.
+
+O usuário não sabe qual e-mail originou o relato do QA. O cenário exato continua explicitamente sem reprodução, sem bloquear a correção e os testes automatizados já concluídos.

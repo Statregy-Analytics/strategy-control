@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "commit": "2e67c763e26dbe8afc433ebe3a492c343d331d86",
+  "scope": "Item 7: expired registration session recovery only. Other existing worktree modifications preserved and excluded from this source commit.",
+  "found": "A protected request returning 401 after the single refresh retry previously rejected without clearing the invalid session or returning to login. This is a confirmed code path, not proof of the exact QA account incident.",
+  "fixes": [
+    "Expire current session after retried 401; never refresh twice.",
+    "Retain safe registration pathname in next on expired-session login, without credentials or form values.",
+    "Bound auth/me and client/auth/ping reads to 15 seconds to release stalled login verification."
+  ],
+  "tests": {
+    "allPassed": 572,
+    "allFailed": 0,
+    "targetedPassed": 19,
+    "lint": "passed",
+    "build": "passed",
+    "diff": "passed for own source changes",
+    "isolatedSnapshot": true,
+    "cleanInstall": true,
+    "cleanAudit": "passed; 0 high, 0 critical, 3 moderate; policy unchanged",
+    "cleanInstallSuitePassed": 572
+  },
+  "browser": "Existing published login with session-expired banner and normal controls observed before deployment. Not yet a full expired-session/relogin wizard validation.",
+  "limits": [
+    "Exact QA account failure not reproduced.",
+    "In-progress Home, phone, PEP and country/document changes were not published with this session patch.",
+    "Region migration, SMS provider availability and external creditor integration are not frontend fixes."
+  ],
+  "dependencyFix": {
+    "commit": "ef9c3b5",
+    "crossSpawn": "7.0.6 -> 7.1.2",
+    "lockfileOnly": true,
+    "auditPolicyUnchanged": true,
+    "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+  },
+  "publication": {
+    "published": false,
+    "sessionRun": {
+      "id": 47130090736,
+      "result": "failed at dependency audit; resolved by dependency lock update"
+    },
+    "finalRun": {
+      "id": 47130806794,
+      "url": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47130806794",
+      "result": "audit, lint, test and build passed; upload failed creating release directory: Permission denied; activation not executed"
+    },
+    "serverReadOnlyInspection": "Nginx HML serves /data/strategy-v2/current. Current release qa-20261127-backend-1501c6a4cf23 preserved. Releases directory owned ubuntu:ubuntu mode 755; parent root:deploy mode 775. No permission, owner or symlink changed.",
+    "sourceAlignment": "Manual publication confirmed in existing Nov27 evidence, but its source alignment to committed HEAD has not been established. Do not activate the narrower clean-HEAD build over it by inference."
+  },
+  "qaAccount": "User does not know account email; exact incident remains unreproduced. No additional credentials requested."
+}
