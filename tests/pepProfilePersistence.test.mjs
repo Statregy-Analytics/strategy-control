@@ -64,6 +64,8 @@ test('seven existing personal fields accept IDs and preserve PEP when saving/cle
   assert.equal(step.payload.isRelatedToPoliticallyExposedPerson, true)
   assert.ok(!Object.hasOwn(step.payload, 'primaryEmail'))
   assert.equal(personalDetailValues().birthCountryId, null)
+  assert.equal(personalDetailValues(null).birthCountryId, null)
+  assert.equal(sectionValues('identification', { contacts: null }).secondaryPhone, '')
   assert.ok(
     sectionValidation(
       'identification',

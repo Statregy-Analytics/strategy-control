@@ -8,6 +8,7 @@ export const personalDetailFields = [
   'fatherName',
 ]
 export function personalDetailValues(p = {}) {
+  p ||= {}
   return {
     gender: p.gender || '',
     maritalStatus: p.maritalStatus || '',
