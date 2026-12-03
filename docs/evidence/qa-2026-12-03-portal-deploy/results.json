@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "published": true,
+  "commit": "01139a40579d46601f6fb3db798c76773059d9e7",
+  "run": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47136619093",
+  "deployment": "CI audit, lint, tests, build, upload and activate passed; active symlink and public HTML SHA256 match clean build. Previous manual release retained for rollback.",
+  "preservation": "All 792 pre-fix baseline files matched previous published release by path and SHA256; existing runtime changes reconciled into Git before publishing fix. Only unrelated PRODUCT.md and integration docs left unstaged in portal.",
+  "browser": {
+    "No": "Published step5 form opened; Back restored step4 No PEP and saved professional/financial data; Continue returned to step5. Logout and relogin from /login without next automatically resumed step5 with usable buttons.",
+    "Holder": "Fresh login with next opened step5; Back restored step4 Holder selection (aria-pressed true) and period field.",
+    "Related": "Fresh login with next opened step5; Back restored Related selection (aria-pressed true) and person-name field.",
+    "originalQaAccount": "Not accessed or changed.",
+    "limits": "No final submission, terms acceptance or document uploads. Real passage of time / aged-session invalidation not exercised; expired-session branches covered by automated regression. Brazil only; no claim about other residence variants or full QA closure."
+  },
+  "quality": {
+    "cleanInstall": true,
+    "testsPassed": 588,
+    "testsFailed": 0,
+    "lint": "passed",
+    "build": "passed",
+    "audit": "passed; no high/critical; policy unchanged",
+    "sourceDiffCheck": "passed for committed changes"
+  },
+  "progress": "Frame 6:25690 keeps validation: published regression fixed, but this does not approve all document upload/country states."
+}

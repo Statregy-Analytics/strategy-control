@@ -1,0 +1,18 @@
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+> strategy-analytics@0.0.1 postinstall
+> node scripts/security/patch-picomatch.mjs
+
+Applied verified picomatch repeated-extglob mitigation
+
+added 439 packages, and audited 440 packages in 53s
+
+128 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.

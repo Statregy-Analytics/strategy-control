@@ -46,3 +46,13 @@ A correção no worktree permite renderizar o formulário somente nessa condiç�
 588 testes, lint, build e diff dos arquivos afetados aprovados. Sem upload, envio final ou aceite de termos. Sessão envelhecida real e demais países não foram validados. Fonte ajustada localmente, patch específico em evidências; sem publicação pelo bloqueio descrito acima e sem incorporar alterações locais alheias num commit de código. [Resultados e capturas](evidence/qa-2026-12-03-pep-registration/results.json).
 
 Panorama após registrar a revalidação do frame Brasil: **279 estados, 275 prontos, 4 em revalidação e 0 em implementação nova registrada; implementação existente 100%, prontos 98,6%**. Não equivale à correção/homologação de todos os apontamentos recentes.
+
+## Atualização final — publicação concluída em 03/12/2026
+
+O bloqueio de deploy descrito acima foi resolvido. Reparado acesso do grupo deploy somente na pasta de releases, sem operação recursiva. Os 792 arquivos da base recompilada foram comparados por caminho e SHA256 e eram idênticos à release manual anterior. Essa base de código foi reconciliada no Git sem perder alterações publicadas; commit da correção: `01139a40579d46601f6fb3db798c76773059d9e7`.
+
+[CI concluída com sucesso](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47136619093): instalação limpa, auditoria ativa, 588 testes, lint, build, upload e ativação. Symlink e HTML público conferidos com o hash do build validado. Release anterior preservada.
+
+Reteste publicado nas três contas PEP: formulário de etapa5 disponível; Voltar retorna à etapa4 com seleção e dados de PEP restaurados. Na Não PEP, Continuar da etapa4 voltou à etapa5 e, após Sair e novo login em `/login` sem `next`, o cadastro retomou automaticamente etapa5 com os botões disponíveis. Sem envio de arquivos, envio final ou aceite de termos. A sessão envelhecida da conta original e todos os países continuam fora desta validação.
+
+[Proveniência, capturas e limites finais](evidence/qa-2026-12-03-portal-deploy/results.json). Panorama mantido: 279 estados, 275 prontos, 4 em revalidação, 0 itens de implementação nova registrados; implementação existente 100%, prontos 98,6%. Esses números não significam que todos os novos apontamentos do QA foram homologados.

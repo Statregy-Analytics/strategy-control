@@ -1,0 +1,971 @@
+
+> strategy-analytics@0.0.1 test
+> node --experimental-vm-modules --test tests/*.test.mjs
+
+(node:595003) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/documentWindow.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595003) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ asset upload retries the failed link using the uploaded ID and removes only the selected existing relationship (35.226895ms)
+✔ disposing the editor prevents any late upload or unlink from starting (14.19774ms)
+(node:595004) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/documentWindow.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595004) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ image previews use the bound asset and only request image files (11.803044ms)
+✔ an invalid temporary URL leaves a retryable preview error (5.416859ms)
+✔ a late preview cannot repopulate a disposed gallery (5.712207ms)
+(node:595010) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ asset document reserves its tab before the delayed URL and strips opener/referrer (20.251185ms)
+✔ blocked popup gives feedback without querying a URL (6.550816ms)
+✔ failure closes reserved tab and retry clears the previous error (8.059078ms)
+✔ leaving closes a pending tab and prevents late navigation or further calls (9.206767ms)
+✔ session change discards late failures without exposing errors (5.993082ms)
+✔ duplicate clicks request one URL and open one tab (8.356901ms)
+✔ invalid and external insecure URLs close the pending tab (14.108361ms)
+✔ closing reserved tab manually produces recoverable error (5.186325ms)
+(node:595011) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registration saves all nationalities and birthplace IDs and resumes supported values (5.19321ms)
+✔ nationality limits reject repeated and fourth countries before submission (1.804872ms)
+✔ neighborhood persists independently from complement and has the confirmed length limit (5.549837ms)
+✔ financial writes omit a legacy end date even when the current profile has one (1.845117ms)
+✔ new trusted contacts do not invent relationships or email (0.871013ms)
+✔ shared profiles use explicit scopes and never render arbitrary returned properties (0.943681ms)
+(node:595012) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/countryNames.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595012) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ country ISO labels follow the client language and keep unknown API labels (219.460446ms)
+✔ asset creation delegates currency to the account; editing preserves original currency (3.026363ms)
+✔ profile edit follows official lock including rejected identities and fails closed on unavailable status (0.915016ms)
+✔ bank create and edit strip all obsolete holder fields at the HTTP boundary (13.356045ms)
+✔ confirmed submission clears only its account's remembered registration step (1.198332ms)
+(node:595024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/clientAssetModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ investment rejects impossible or malformed dates before writing (5.428481ms)
+✔ fixed term requires a real maturity date (2.250727ms)
+✔ optional investment months reject zero and fractional values but accept empty (1.982749ms)
+✔ valid leap dates and decimal amounts survive unchanged; hidden term fields are cleared (0.592991ms)
+(node:595029) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/clientAssetModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ client asset form retains precision and creates only the correct subtype (2.594216ms)
+✔ missing required fields, currency and fractional years fail before writing (1.520735ms)
+✔ editing preserves review status and hidden metadata without archive actions (0.902973ms)
+✔ all four approved asset kinds generate their own detail and validate integer counts (2.889501ms)
+✔ investment summaries use term information rather than the settlement label of a physical asset (1.170457ms)
+(node:595035) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ client assets reader consults all pages and does not turn missing pages into empty assets (13.259132ms)
+✔ asset currencies use catalog IDs, preserve labels and ISO codes, and exclude inactive currencies (4.572975ms)
+✔ asset currencies distinguish an empty catalog from invalid or failed responses (10.933863ms)
+✔ asset currencies reject catalog results after the client session changes (7.299042ms)
+✔ all asset reads and writes stay in the client domain and no archive operation is exposed (5.449377ms)
+(node:595042) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/clientBankCatalog.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ profile bank catalog includes later pages and preserves all API names (7.570189ms)
+✔ an empty valid catalog returns an empty array without extra requests (0.72276ms)
+✔ later-page failures reject the entire load instead of publishing a partial bank catalog (1.471248ms)
+✔ pagination mismatches, repeated pages and truncated catalogs never appear as successful empty data (1.055532ms)
+✔ a changing catalog and duplicated bank IDs stop the load (3.239685ms)
+✔ a session change after the first page prevents subsequent reads and stale results (0.566253ms)
+(node:595048) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/clientTransferModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595048) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ component drops late recipient response and does not submit without current identity (439.021098ms)
+✔ component submits contract once, clears secret after 409 and reports no success (22.691767ms)
+✔ component disposal clears secret and ignores recipient arriving after close (19.410898ms)
+(node:595056) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/clientTransferModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ transfer payload contains only contract fields and requires resolved current recipient (6.794962ms)
+✔ transfer rejects contracts, missing currency, excess funds, missing password and invalid amounts (1.646471ms)
+✔ only Strategy to recipient Deposit waits thirty days (0.593739ms)
+✔ password errors use API codes and never echo server message or secrets (1.003296ms)
+✔ double click creates one request; new successful action creates a new key (1.259999ms)
+✔ ambiguous retry reuses key, changed amount creates another intent, definitive rejection releases key (2.214377ms)
+✔ listing propagates server category/unread/pagination and does not mark anything read (1.965201ms)
+✔ open reads detail first, then registers only previously unread detail (1.072144ms)
+✔ failed read receipt preserves body and offers retry, but failed detail never marks read (1.041267ms)
+✔ navigation or session change during detail read prevents registration for obsolete screen (1.25422ms)
+✔ malformed announcement and invalid dates do not become fake data (1.819042ms)
+✔ recipient errors distinguish own account, unknown ID and transport failure (0.711306ms)
+✔ publication period reads every server page before filtering and paginates the filtered result (1.10722ms)
+✔ period filter never presents partial data when a later page fails (1.138854ms)
+(node:595080) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595080) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+✔ loan pagination reads every confirmed page and discards stale contexts (2.848698ms)
+✔ debt totals preserve currencies and unknown values, without assuming principal is outstanding (0.749772ms)
+✔ loan grouping and access use real status/level, never the legacy store default (1.196669ms)
+✔ withdrawal resolves currency ID only from confirmed Free wallet and rejects excess (1.077681ms)
+✔ withdrawal cannot pretend to verify a password the documented DTO cannot receive (1.2674ms)
+✔ collateral draft validates each step and never reaches a fake submitted state (485.297507ms)
+✔ changed loan and wallet templates compile, including gated offer slots (549.311237ms)
+✔ Home counts active loans and keeps currency totals separate without fabricating engine data (1.735825ms)
+(node:595081) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/communicationDirectoryAssets.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595081) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ directory emits draft and view changes without mutating supplied filters or invoking HTTP (195.075899ms)
+✔ unavailable consultation is not an empty confirmed list and invalid pagination cannot create pages (26.225516ms)
+✔ operations preserve zero, reject invalid values and tolerate missing parity and profit (27.326786ms)
+✔ list dates follow the approved short-year presentation without displaying epoch for missing dates (44.235635ms)
+✔ a failed thumbnail can recover when another real image is supplied (27.410564ms)
+(node:595087) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ BolsasChart initializes and follows incoming series without a shared data snapshot (108.04333ms)
+✔ RedesChart initializes and follows incoming series without a shared data snapshot (44.527056ms)
+✔ chart array defaults are isolated for separate component instances (150.984372ms)
+(node:595093) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ double activation starts only one document request and opens one tab (24.814535ms)
+✔ changing contract closes a pending tab and ignores its late URL (16.041434ms)
+✔ an old failure cannot overwrite a new opening or error after changing contract (9.576634ms)
+✔ leaving closes pending tabs, clears sensitive sections and suppresses late errors (9.557065ms)
+✔ a response from the previous session cannot open a document (10.570182ms)
+✔ blocked popups make no temporary-URL request and keep the existing recovery message (21.561545ms)
+✔ invalid URLs close the blank tab and a failed document can be retried (7.544849ms)
+✔ route changes clear document errors and old reads cannot overwrite the new contract (8.816756ms)
+✔ a document-section failure leaves detail and history usable, and retry recovers (12.996797ms)
+✔ leaving preserves a document that already opened successfully (7.736801ms)
+✔ an old document ID cannot start an opening in another contract (10.624545ms)
+✔ session changes suppress stale data and errors in independent reads (13.553891ms)
+✔ closing the blank tab while loading cannot navigate it on completion (5.947593ms)
+✔ leaving for another route never requests contracts for that route's ID or undefined (6.051794ms)
+(node:595099) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/contractDetailPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595099) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ detail model never substitutes global capital, result or unknown metrics for individual balances (246.38757ms)
+✔ detail currency and dates reject invalid values without leaking epoch dates (17.950337ms)
+✔ compositions require real percentages, totals and unique categories (1.252705ms)
+✔ application cannot embed an unapproved source or authentication-bearing origin (1.233177ms)
+✔ charts disable unavailable units and comparisons, preserve zero and reset when contract series changes (179.583191ms)
+✔ empty assets, unknown assets and unavailable export remain distinct (32.555769ms)
+✔ PDF export failure permits retry and rejects duplicate concurrent work (25.967758ms)
+✔ late export failures cannot overwrite the next contract (17.543411ms)
+✔ dividend destination changes only after confirmed callback and preserves value after failure (40.541569ms)
+✔ dividend destination guards unknown values, double submissions, stale responses and disposal (25.759638ms)
+✔ dividend absence does not become zero yield or a selected wallet (17.947914ms)
+✔ participant/history props are isolated and a new contract restores the history view (50.705501ms)
+✔ asset dialog closes on contract switch and unavailable values remain dashes (36.337947ms)
+(node:595110) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/contractDirectory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing or blocked metrics never become zero and currencies never merge (4.876492ms)
+✔ active counter depends on complete supplied list, preserves empty and excludes closed (3.190713ms)
+✔ global contractual capital is never presented as the client's initial entry (0.736024ms)
+✔ all contract pages are fetched once, no incomplete first-page counter (1.154655ms)
+✔ canceled, duplicate and malformed paginated responses cannot replace a list (1.944504ms)
+✔ performance requires valid series and period filter uses supplied dates without mutating them (1.248873ms)
+(node:595122) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/contractRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595122) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ success action closes the offer and uses the existing case-sensitive route name (179.069341ms)
+✔ offer return is blocked while submit is pending and a failed submit never reaches success (45.962102ms)
+(node:595129) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/contractRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595129) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ single, recurring and hybrid requests map only the fields visible in the existing BRL form (8.42759ms)
+✔ request mapping rejects invalid amounts and missing catalog IDs before a write (1.270263ms)
+✔ existing BRL form resolves BRL ID even when the first catalog currency is USD (5.57246ms)
+✔ missing BRL ID and failed catalog cannot post a request (10.524947ms)
+✔ closing the form or changing session while the catalog loads prevents submission (14.926798ms)
+✔ draft is snapshotted before catalog lookup; failed or unconfirmed writes cannot show success (10.153096ms)
+✔ session expiration after successful HTTP response never confirms another user form (19.572636ms)
+(node:595135) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/contractRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 140: each new request starts blank and validation is progressive across the five approved steps (3.693445ms)
+✔ 140: zero, malformed amounts and missing final selections cannot submit (0.630931ms)
+✔ 140: incomplete draft rejects before any request and never shows success (4.011922ms)
+(node:595143) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/documentPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rejection notes come from the matching file review, not another upload of the same type (5.46022ms)
+✔ missing, ambiguous or unrelated reviews never invent or disclose a rejection reason (0.62831ms)
+✔ resubmitted files do not retain old rejection notes (0.428327ms)
+✔ replacement form preserves the existing dates without inventing dates or fields (1.670167ms)
+✔ grouped requirements retain missing uploads, correct file identities and ungrouped attachments (1.706928ms)
+✔ progress requirements remain available when overview has no groups (0.588813ms)
+✔ pending progress requirements are merged even when the overview contains existing files (1.074059ms)
+✔ alternative identification requirements never label each alternative as individually mandatory (0.939923ms)
+✔ front and back retain their identities and side metadata in one current document group (2.382821ms)
+✔ superseded identity files never reappear as actionable ungrouped uploads (1.512198ms)
+✔ optional CPF and NIF appear only with upload capability and never duplicate an overview row (1.45453ms)
+(node:595154) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/emailConfirmation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only a masked address is presented and local validation never submits an empty code (10.296351ms)
+✔ the existing contract receives alphanumeric code unchanged and success clears it (2.4671ms)
+✔ unaccepted or malformed responses are never reported as success (1.473952ms)
+✔ invalid, expired and used verification codes show safe messages without echoing server data (4.389266ms)
+✔ confirmation and resend share the concurrency guard (2.092526ms)
+✔ accepted resend clears the old code and uses elapsed time, including after a background pause (1.069048ms)
+✔ attempt limits block confirmation and resend until Retry-After expires (1.419275ms)
+✔ resend limits preserve the server interval without blocking a valid confirmation (1.248105ms)
+✔ changing address or leaving discards late responses and clears the code/timer (1.757121ms)
+✔ leaving while a request is pending cannot start a cooldown or show stale errors (1.578297ms)
+✔ default browser timers are called without the clock object as receiver (1.755806ms)
+(node:595155) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/homeWalletCards.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ zero home requires confirmed empty assets and cannot erase existing patrimony or unavailable balances (2.396822ms)
+✔ PEP requires an explicit answer and all fields for the selected relationship (3.30808ms)
+✔ document upload mode defaults to both sides and survives draft copies (0.744571ms)
+(node:595161) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ initial loading and errors never show a fabricated zero total (51.548248ms)
+✔ filter change from a later page makes exactly one request for page one (13.478558ms)
+✔ shrinking result corrects the page without rendering that empty page or count (14.476128ms)
+✔ zero pages corrects to page one without ever requesting page zero (15.408988ms)
+✔ disposing invalidates pending reads and prevents later reloads (9.774765ms)
+✔ a changed session cannot publish old rows or an old error (21.260028ms)
+✔ an old page response cannot replace the latest selection (8.372912ms)
+✔ a successful response without pagination keeps the actual collection count (5.168935ms)
+✔ session-invalidated data does not turn into a false successful empty table (13.115794ms)
+(node:595175) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/homePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a complete, accessible and zero portfolio with no executed deposits is empty (3.106991ms)
+✔ the real uninitialized account response is empty only with independent confirmation (1.033477ms)
+✔ loading, denied, failed or missing reads never become zero balances (0.63031ms)
+✔ money, reserves, allocated contracts or an executed deposit prevent the new-account state (2.577182ms)
+✔ malformed totals and unavailable composition do not authorize an empty state (0.450876ms)
+✔ contracts empty state requires available items and an explicit total of zero (0.486773ms)
+✔ periods follow account age; there are no controls before a confirmed deposit (68.663752ms)
+✔ the year follows the customer's timezone rather than the UTC midnight (5.480137ms)
+✔ comparison is hidden only in the first month; month-end anniversaries are clamped (10.782178ms)
+✔ chart excludes time before the first executed deposit, invalid and future points (1.890058ms)
+✔ period filtering is anchored to today, without inventing samples at the range boundary (2.142929ms)
+✔ a flat chart has readable bounds and negative balances remain inside the axis (0.933238ms)
+✔ deposit history confirms none only after a successful complete empty query (2.620491ms)
+✔ history reads every page and uses execution timestamps rather than request dates (1.755237ms)
+✔ a failed execution-date read preserves the fact that a deposit exists, without guessing its date (2.413802ms)
+✔ inconsistent, canceled or duplicated deposit records cannot be interpreted as an empty account (1.604383ms)
+✔ a session change aborts history reading before it can start another request (1.486069ms)
+✔ an unavailable chart needs only one existence query, without scanning deposit history or reading details (0.853032ms)
+(node:595182) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/walletPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595182) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ all four Home cards read the supplied converted amount without summing parts or applying quotes (5.085655ms)
+✔ confirmed zero amounts remain zero in every card (0.990221ms)
+✔ missing or blocked section never falls back to old summaries or a computed total (1.083619ms)
+✔ unavailable or malformed metrics never become zero or suppress other confirmed cards (0.793101ms)
+✔ separate wallet/deposit failures or loading cannot replace a valid backend Home total (211.022717ms)
+✔ Home reload and failure clear old headlines instead of showing stale operational balances (30.239869ms)
+✔ all four rendered card boundaries release one snapshot, independent of slower or failed auxiliary reads (316.698089ms)
+✔ zero balances render R$ 0,00 together; missing metrics remain unavailable instead of invented zero (110.631143ms)
+(node:595189) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/japanesePostalCode.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Japanese postal format preserves leading zeros and normalizes the local keyboard (3.066893ms)
+✔ official nationwide dataset has valid locations and keeps every ambiguous municipality (861.042711ms)
+✔ actual data fills Tokyo, Osaka and a leading-zero Hokkaido code without auth or vendor requests (7.862821ms)
+✔ not found and actual ambiguous codes never pick the first municipality (6.864072ms)
+✔ failed static requests are evicted and allow retry (4.401289ms)
+✔ controller changes only province/city and deduplicates a successful code (1.227335ms)
+✔ controller ignores late responses after a new code, country or unmount invalidation (0.802482ms)
+✔ edits while loading survive and failures do not erase existing address (2.429898ms)
+✔ invalid response and interrupted lookup keep manual entry available (1.373145ms)
+(node:595190) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanPaymentPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595190) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ missing adapter leaves all payment actions unavailable and never creates a session (198.176512ms)
+✔ failed installment consultation can retry independently without exposing raw error (52.787983ms)
+✔ pending quote cannot duplicate and late result cannot open payment for another loan (38.440781ms)
+✔ receipt response after closing the session cannot confirm payment and refresh preserves server status (23.863136ms)
+✔ changing loans releases the old preparation lock without letting its response unlock the new one (27.921897ms)
+(node:595192) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ double activation starts only one document request and opens one tab (23.144684ms)
+✔ changing loan closes a pending tab and ignores its late URL (15.789722ms)
+✔ an old failure cannot overwrite a new opening or error after changing loan (9.250652ms)
+✔ leaving closes pending tabs, clears sensitive sections and suppresses late errors (13.66052ms)
+✔ a response from the previous session cannot open a document (11.851511ms)
+✔ blocked popups make no temporary-URL request and keep the existing recovery message (9.421444ms)
+✔ invalid URLs close the blank tab and a failed document can be retried (35.884903ms)
+✔ route changes clear document errors and old reads cannot overwrite the new loan (10.135413ms)
+✔ a document-section failure leaves detail and history usable, and retry recovers (8.784027ms)
+✔ leaving preserves a document that already opened successfully (11.861112ms)
+✔ an old document ID cannot start an opening in another loan (11.886105ms)
+✔ session changes suppress stale data and errors in independent reads (16.417681ms)
+✔ closing the blank tab while loading cannot navigate it on completion (7.498247ms)
+✔ leaving for another route never requests loans for that route's ID or undefined (11.267761ms)
+(node:595197) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanDocumentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595197) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ document response rejects unknown groups, duplicates and incomplete persisted files (2.942273ms)
+✔ failed upload preserves persisted files; retry appends only confirmed valid records (263.795562ms)
+✔ wrong-group or unconfirmed upload does not show a stored file (44.107152ms)
+✔ removal requires persisted confirmation and preserves the list on failure (34.822528ms)
+✔ pending upload cannot be duplicated and unmounted responses are ignored (20.761316ms)
+✔ missing API adapters and unmet continuation cannot cause an upload or progression (29.119848ms)
+(node:595203) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanOfferPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595203) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ pending toggle filters paid rows and does not mutate supplied installments (190.674422ms)
+✔ payment handlers cannot act without callbacks or send a paid/future single installment (92.938604ms)
+✔ failed statement download preserves selection and retry is possible (31.000043ms)
+✔ new installment projection clears stale selection (21.956616ms)
+✔ installment header follows supplied currency and missing amounts never display as zero (55.160434ms)
+(node:595204) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanOfferPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595204) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ opening an offer cannot display submission success, even if a reader returns a submitted-like property (325.257635ms)
+✔ a pending submission is not sent twice and only a confirmed result enables success (57.98529ms)
+✔ failed writes preserve selection; rejected or changed offers do not reach the writer (44.730269ms)
+✔ switching context invalidates a pending response and missing API adapters make no writes (89.113645ms)
+(node:595231) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanOfferPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ offers do not infer selection permission from a positive quote or bank status (3.842309ms)
+✔ selection is discarded if the same offer id changes monetary terms or permissions (2.300636ms)
+✔ malformed or duplicate offer responses cannot masquerade as an empty result (6.127313ms)
+✔ missing rates remain unavailable while a real zero rate is preserved (41.811105ms)
+✔ collateral quote must match the chosen amount and installments before acceptance (1.300203ms)
+✔ new offer, choice and confirmation templates compile (767.209891ms)
+(node:595238) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595238) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ quote uses supplied amounts, accepts zero discount and does not create a date or fixed discount (187.49711ms)
+✔ selecting a receipt alone never emits submitted or simulates completion (63.147918ms)
+✔ explicit receipt confirmation emits once and pending submission cannot duplicate (43.044641ms)
+✔ missing Pix data or adapter cannot submit, and late receipt response is discarded (45.791003ms)
+✔ payment quote rejects booleans, blank amounts, impossible dates and inconsistent totals (1.559759ms)
+✔ selection rejects paid, unknown, duplicate and boolean installment numbers (1.352628ms)
+✔ payment session binds loan, installments, currency and immutable quote without calculating an offer (0.88792ms)
+✔ payment flow only advances with confirmed submission and resets when session changes (20.702164ms)
+(node:595256) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ property and vehicle drafts never share amounts, owners or spouse identifiers (3.734143ms)
+✔ amount boundaries reject missing, non-finite, string and out-of-range values (0.944544ms)
+✔ request cannot skip amount, reason or required time selection (3.178796ms)
+✔ conditional values are cleared without mutating unrelated values (0.673914ms)
+✔ spouse must be explicitly chosen and CPF validated only when applicable (8.6273ms)
+✔ property requires valid CEP or declaration, number or no-number, and positive area (1.234451ms)
+✔ outstanding payment is separate from complement and required only when financed (0.636374ms)
+✔ vehicle cannot pretend a valid FIPE simulation without a real catalogue (6.950679ms)
+✔ vehicle model catalogue rejects duplicate ids and has no fabricated fallback prices (3.148784ms)
+(node:595271) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/loanSummaryPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing or invalid installment counts never fabricate a discharge percentage (2.275771ms)
+✔ loan principal title keeps its actual currency and preserves unknown balances (42.136245ms)
+✔ unknown loan kinds are not presented as a fabricated collateral type (9.052626ms)
+✔ process labels and decimal rates follow Portuguese presentation without inventing rate periods (2.110599ms)
+✔ login keeps its credentials independent during an attempt and blocks duplicate submissions (176.723494ms)
+(node:595279) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an unexpected authentication failure still clears the password and preserves the address (33.128128ms)
+(node:595287) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/onboardingBlock.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Structured onboarding errors: passed
+✔ tests/onboarding-block.test.mjs (124.392299ms)
+(node:595293) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationPep.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ structured PEP round trip and unrelated profile edit preserve declared data (4.723081ms)
+✔ changing PEP kind clears irrelevant structured fields (0.74954ms)
+(node:595294) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/phoneVerification.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ phone confirmation requires a successful request for the same number (6.742169ms)
+✔ successful confirmation clears the code and requests server progress reload (1.931934ms)
+✔ duplicate sends and disposed results cannot update the view (0.707411ms)
+✔ changed session cannot grant success after verification (0.718233ms)
+✔ errors clear the one-time code and retain retry context without approval (2.208208ms)
+✔ formatted Brazilian and international numbers are normalized for both requests (1.179288ms)
+✔ normalization does not silently accept letters or a missing country prefix (1.112967ms)
+✔ Brazilian mode rejects incomplete numbers and a different calling code (0.747888ms)
+✔ HTTP success without accepted=true cannot open code confirmation (1.162761ms)
+✔ HTTP success without succeeded=true cannot announce verification or reload progress (2.517894ms)
+(node:595301) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/portfolioProjection.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ portfolio separates Free, invested and Applied; includes assets once without trusting ambiguous legacy total (16.016274ms)
+✔ multiple currencies remain separate with no invented FX totals (6.213792ms)
+✔ confirmed empty portfolio shows zero but errors and missing fields never become zero (1.169625ms)
+✔ mismatched currency and duplicate currency blocks are rejected (1.280864ms)
+✔ client exposes available Free and Applied independently of home and never invents assets (1.589003ms)
+(node:595312) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/preferenceEditor.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ disposed editor does not read preferences after a late accepted write (4.155544ms)
+✔ disposed initial load does not read a residential profile from a later session (0.534799ms)
+✔ changed session suppresses old initial preference and catalog results (2.47542ms)
+✔ changed session after write prevents confirmation reads and success publication (1.353123ms)
+✔ unconfirmed accepted preferences disable further writes until a successful reload (2.337101ms)
+✔ disposed editor cannot be revived by a late load callback (0.853422ms)
+✔ loaded preferences from an earlier session cannot be written by the next session (1.294508ms)
+(node:595314) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/preferenceEditor.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a missing preference country reuses only the registered primary residential country on save (8.562419ms)
+✔ country is never guessed from currency, language or an ambiguous address (0.559136ms)
+✔ an existing preference country is preserved and profile errors do not disable the form (1.566917ms)
+✔ loading reads the actual preferences without writing defaults (0.620184ms)
+✔ changing a control persists the complete contract and keeps hidden metadata (4.103802ms)
+✔ failed writes restore confirmed values and allow retrying (1.985467ms)
+✔ concurrent changes cannot overwrite a pending save (0.926933ms)
+✔ a failed read after an accepted save does not claim the old values were preserved (1.019645ms)
+✔ loading failures disable persistence without fabricated values (3.256139ms)
+✔ unmounting discards late responses and unknown controls are not written (2.015057ms)
+[Vue warn]: Property "currencyError" was accessed during render but is not defined on instance.
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+[Vue warn]: Property "discardBankForm" was accessed during render but is not defined on instance.
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+[Vue warn]: Property "currencyOptions" was accessed during render but is not defined on instance.
+  at <QCard text-label="Moeda" >
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+[Vue warn]: Property "currencyLoading" was accessed during render but is not defined on instance.
+  at <QCard text-label="Moeda" >
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+(node:595329) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ save locks before async validation and rejects duplicate submits (29.655303ms)
+✔ archive writes cannot be submitted twice (8.083316ms)
+✔ archived accounts stay hidden when the API returns them after a reload (9.545153ms)
+✔ latest bank list survives an older request failure (4.949871ms)
+✔ loading clears old rows and an old success cannot hide a newer failure (10.55666ms)
+✔ late details after disposal cannot reopen a banking form or publish a notification (15.927877ms)
+✔ changing session during validation prevents any write (7.286971ms)
+✔ successful save clears sensitive form fields and unlocks only after refreshing (17.971883ms)
+✔ a late successful write cannot notify or refresh a disposed or changed session (36.38149ms)
+✔ existing fields are disabled during submission without introducing new actions (56.97118ms)
+✔ inline banking payload preserves account type, splits the digit and excludes holder fields (8.301028ms)
+✔ editing another bank field never silently clears a masked PIX key (6.874075ms)
+(node:595330) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ saved nationality without its catalog description never claims missing personal data (4.108277ms)
+✔ an incomplete catalog keeps known countries and marks unresolved descriptions (0.726392ms)
+✔ catalog recovery restores labels without editing the saved profile (2.551771ms)
+✔ prefer-not-to-say remains translated without catalog and actual catalog labels take precedence (1.254715ms)
+✔ genuine missing nationality and legacy text keep the existing presentation (0.871276ms)
+(node:595341) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/documentWindow.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595341) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ upload and replacement lock before validation and preserve drafts after failure (45.857294ms)
+✔ a definition for an old country cannot replace the current instructions (6.94446ms)
+✔ closing a dialog invalidates definitions, including old errors (23.69124ms)
+✔ a superseded load cannot publish old documents or clear a newer failure (9.267338ms)
+✔ session change during validation prevents upload (7.07691ms)
+✔ successful upload clears the file and closes before refreshing (9.327658ms)
+✔ leaving the view suppresses late upload notifications and refreshes (18.111849ms)
+✔ upload from a requirement preserves its identity in the multipart request (15.170095ms)
+✔ replacement preflight rejects historical or already approved identity without losing the selected file (19.97892ms)
+✔ replacement of the current rejected side uses that file ID after preflight (23.920656ms)
+✔ fiscal and residence files use upload and exact replacement while preserving dates (53.203551ms)
+✔ group saves keep the second file after failure and never resend the accepted first file (12.902162ms)
+✔ a group resubmission replaces each rejected identity side exactly once (9.883584ms)
+✔ level summary failure keeps document loading and uploads independent (15.841807ms)
+(node:595348) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profileDocumentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ approved profile groups exclude fiscal ID, platform and asset files while preserving identity sides and rejection reasons (7.353375ms)
+✔ documentation uses the official account level and counts, independent of legacy approval (0.715349ms)
+✔ level zero shows missing confirmations without falsely granting level one (1.082734ms)
+✔ missing official progress is unavailable rather than locally inferred (0.57437ms)
+✔ attachment icons use MIME or file extension instead of a generic document glyph (1.254968ms)
+✔ a resubmitted single-file row no longer offers the older rejected upload (2.995959ms)
+✔ level one requires the complete profile and both confirmations from PR244 (0.780521ms)
+✔ explicit single-file identity renders once without a missing back; unknown metadata keeps both sides (3.09799ms)
+✔ canonical Complete files render once without legacy metadata (3.014931ms)
+(node:595355) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595355) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ older contract error cannot replace a successful retry (13.856119ms)
+✔ older contract details cannot replace the latest failed retry (11.191209ms)
+✔ superseded pagination does not request additional pages or documents (7.494359ms)
+✔ terms loading remains active when an old request finishes first (15.55744ms)
+✔ older terms error cannot overwrite the latest successful response (4.157631ms)
+✔ disposal and changed sessions stop late data publication and child requests (15.127627ms)
+✔ partial document failure keeps available files and does not block the terms section (7.257199ms)
+✔ real template distinguishes errors and loading from a successful empty section (25.012086ms)
+✔ contract download reserves its tab in the click handler before waiting for its URL (5.486054ms)
+✔ a blocked popup prevents the temporary URL call and reports the existing recovery (7.657347ms)
+✔ leaving Contracts and Terms closes a pending tab and ignores its late URL (4.719553ms)
+✔ session changes close the pending tab without exposing a stale URL or error (3.913959ms)
+✔ invalid URL or API failure closes its reserved tab and allows another attempt (13.070537ms)
+✔ double click starts only one contract URL call (5.461071ms)
+✔ leaving stops an old handler from initiating another download (7.771178ms)
+✔ a profile file uses its blob download and releases the URL without a popup (10.741366ms)
+✔ term text is downloaded as plain text and never executes markup (6.815552ms)
+✔ leaving or changing session prevents a pending profile file from triggering a blob download (8.258059ms)
+✔ a manually closed pending tab is not navigated when the URL arrives (3.637743ms)
+(node:595356) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ documentation: reserves tab synchronously, opens without opener/referrer and preserves file on exit (177.790448ms)
+✔ documentation: blocked popup avoids API request (13.003954ms)
+✔ documentation: failure closes reservation; retry opens once (8.78877ms)
+✔ documentation: duplicate clicks make one URL request (6.424884ms)
+✔ documentation: exit closes pending tab, rejects further actions and ignores late response (17.031126ms)
+✔ documentation: previous-session success cannot open a file (19.960967ms)
+✔ documentation: invalid and insecure external destinations leave no empty tab (53.559288ms)
+✔ documentation: manually closed reservation remains retryable (14.90544ms)
+✔ gallery: reserves tab synchronously, opens without opener/referrer and preserves file on exit (28.654605ms)
+✔ gallery: blocked popup avoids API request (7.520255ms)
+✔ gallery: failure closes reservation; retry opens once (6.340757ms)
+✔ gallery: duplicate clicks make one URL request (11.199493ms)
+✔ gallery: exit closes pending tab, rejects further actions and ignores late response (8.730466ms)
+✔ gallery: previous-session success cannot open a file (8.444796ms)
+✔ gallery: invalid and insecure external destinations leave no empty tab (20.969207ms)
+✔ gallery: manually closed reservation remains retryable (5.615293ms)
+✔ editor: reserves tab synchronously, opens without opener/referrer and preserves file on exit (19.51934ms)
+✔ editor: blocked popup avoids API request (6.33752ms)
+✔ editor: failure closes reservation; retry opens once (7.235152ms)
+✔ editor: duplicate clicks make one URL request (7.583468ms)
+✔ editor: exit closes pending tab, rejects further actions and ignores late response (8.369336ms)
+✔ editor: previous-session success cannot open a file (6.511649ms)
+✔ editor: invalid and insecure external destinations leave no empty tab (16.724249ms)
+✔ editor: manually closed reservation remains retryable (8.804502ms)
+✔ editor: local fictitious file opens without upload and releases its object URL (6.447146ms)
+(node:595357) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profileJobEdit.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ optional empty amounts remain null while explicit zero and precise decimals survive (6.330212ms)
+✔ equivalent numeric formatting does not rewrite either unchanged profile (0.770131ms)
+✔ an intentional clear changes a saved amount to null without erasing metadata (0.41402ms)
+✔ occupation-only changes retain professional metadata and do not rewrite financial data (0.519629ms)
+✔ invalid amounts fail preflight even when occupation also changed (1.656229ms)
+✔ retry after a partial save preserves the draft and skips the confirmed professional write (2.162234ms)
+✔ a failed first write leaves both sections pending, without sending financial data (3.717252ms)
+✔ changing sessions during the first write stops subsequent writes and local confirmation (2.954151ms)
+✔ an error in either work resource shows retry without rendering missing data or zero amounts (31.230547ms)
+✔ loading hides work fields and a successful retry restores actual missing and zero values (4.476392ms)
+(node:595383) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profileSessions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+(node:595383) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ an older sessions error cannot replace a newer successful retry (57.605481ms)
+✔ an older sessions success cannot hide the latest failed request (4.52616ms)
+✔ session changes and disposed views ignore late session errors (5.761724ms)
+✔ retry clears only the failed sessions state and restores real masked rows (3.18562ms)
+✔ loading and failure never claim the account has no sessions (26.502295ms)
+✔ a successful empty response keeps the existing empty text and actual sessions remain visible (31.512603ms)
+✔ privacy shows only first name and initials; sensitive fields never enter artwork model (39.441979ms)
+✔ missing data stays unavailable; zero and negative performance remain real values (11.738764ms)
+✔ invalid invitation URLs and metrics cannot enable complete export (12.967186ms)
+✔ tenure uses complete months and image dimensions match delivery formats (5.590567ms)
+(node:595397) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the latest tab cancels a pending navigation even when returning to the current URL (34.846135ms)
+✔ rapid choices and reversed guard completion preserve the last selection (18.506771ms)
+✔ profile tab changes cannot modify the query of another route after leaving (10.055732ms)
+✔ Back and Forward restore tab from query without adding navigation loops (12.880608ms)
+✔ missing or invalid tab falls back to personal when external navigation changes the URL (11.123963ms)
+✔ selecting another tab drops the bank action while preserving unrelated query (6.764501ms)
+✔ a rejected navigation restores the last committed tab and a retry remains possible (8.163707ms)
+✔ an aborted navigation returns the picker to the committed tab without a loop (7.574864ms)
+(node:595408) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ profile terms reuse published consent content and the platform files without moving asset or fiscal files (14.759962ms)
+✔ one terms source failure retains the other source and exposes retry; both failures reject (10.780374ms)
+(node:595410) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profileTrustedEdit.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Vue warn]: Failed to resolve component: q-icon
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-badge
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-tooltip
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-select
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-phone-field
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-fields
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-icon
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-badge
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-tooltip
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-select
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-phone-field
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-fields
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+✔ empty profile creates a first contact without inventing relationship or email (4.527508ms)
+✔ multiple contacts retain IDs and hidden metadata; unchanged rows are not rewritten (1.686827ms)
+✔ all contacts are validated before any write; existing rows cannot be removed or rebound (5.195913ms)
+✔ retry skips a confirmed update after a later failure and preserves the draft (2.963988ms)
+✔ session change stops the batch and does not confirm another account's data (1.63061ms)
+✔ the real profile template uses only the existing name/phone pair and section actions (562.12219ms)
+✔ appended contacts preserve confirmed creates when retrying a later failure (2.162383ms)
+(node:595428) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing profile data never becomes example identity, money or documents (2.902134ms)
+✔ summary and full profile share real financial values and preserve zero (38.879796ms)
+✔ only masked document numbers are presented and address complement is not a neighborhood (3.35946ms)
+✔ dates preserve the API calendar day and reject malformed values (1.229965ms)
+✔ a level, waived requirement or approved tax document does not unlock identity editing (3.422892ms)
+✔ session rows use real time and device, mask IP and never invent location (19.750129ms)
+✔ editing location preserves country, birthday, names, contacts and personal details (3.34698ms)
+✔ editing basic data keeps secondary names and addresses and never guesses a contact kind (11.320134ms)
+✔ structured contacts display server masks instead of missing data or raw values (2.109593ms)
+✔ editing basic data uses full-profile contacts and preserves them when only personal details change (4.18932ms)
+✔ invalid object contacts or ambiguous primary contacts cannot clear a saved email (0.965895ms)
+✔ basic profile rejects future and impossible birthdays before producing a write payload (3.150271ms)
+✔ birthday validation uses the local calendar day and does not invent requiredness (3.289426ms)
+(node:595435) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registration uses the documented endpoint, envelope and stable key (32.60735ms)
+✔ confirmation and resend are public and transmit the code unchanged (25.877067ms)
+✔ public 401 preserves original error instead of refreshing or redirecting (15.232707ms)
+✔ rate limits and verification errors have safe messages (25.161255ms)
+(node:595441) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CPF has no identification dates while RG retains its own dates (5.961605ms)
+✔ document length follows its definition without prohibiting alphanumeric identifiers (1.418071ms)
+✔ Brazil has all 27 UFs for new drafts; other countries are not given Brazilian states (37.873504ms)
+✔ CPF check digits, repeated digits and malformed input are validated at the field (1.704636ms)
+✔ nationality choices preserve the current selection and exclude other selections (0.758229ms)
+✔ formatting keeps precision, invalid input, zero and international numbers (7.716475ms)
+✔ review distinguishes confirmed uploads from newly selected replacement files (6.378495ms)
+(node:595453) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/clientAssetModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ editing uses an isolated copy and sends the entire ordered property list (4.42884ms)
+✔ removing all sends [] and an omitted draft field preserves the existing list (2.525492ms)
+✔ enforces limit and required bounded names/values before sending (1.880974ms)
+(node:595459) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationDocuments.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CPF resume preserves only the server mask and never submits it as a new CPF (4.781545ms)
+✔ resume displays server mask, issuer, region and dates and only reuses unchanged current evidence (1.577754ms)
+✔ edits or replacement files require a real number and cannot reuse old metadata (1.077756ms)
+✔ file copy preserves receipt identity; a new file is selected, never labeled as sent (1.082914ms)
+✔ other countries, archived records and ambiguous active documents never hydrate (0.91796ms)
+✔ passport selection and date format follow saved server type, never invent front/back mapping (0.673149ms)
+✔ passport resume preserves a different issuing country and changing it invalidates reused evidence (0.713628ms)
+✔ resume restores explicit upload mode from the latest linked evidence, without guessing from count or overwriting chosen files (1.11286ms)
+(node:595460) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationDocuments.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ eight Figma variants keep representative countries explicit without inventing a Canada layout (4.320127ms)
+✔ passport uses exactly number, issuing country, issue date and expiry for every variant (1.03153ms)
+✔ calendar formats distinguish US month/day from day/month and Japanese year/month/day (1.25978ms)
+✔ dates cannot have future issue or expiry earlier than issue; absent required rules are not invented (2.685956ms)
+✔ changing type ignores inactive dates and does not reuse identity values as passport values (1.449263ms)
+✔ variant/type lookup rejects unknown and inherited keys gracefully (1.045351ms)
+✔ file selection preserves one nonempty file and only applies supplied backend limits (1.297166ms)
+✔ draft copies isolate variants and parent edits while retaining File references only in memory (0.851396ms)
+(node:595474) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationEmployment.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the employment draft contains the business fields authorized by design and QA and no invented initial zero (6.353032ms)
+✔ Brazilian currency input preserves cents and grouping without binary floating point (1.075547ms)
+✔ malformed, negative and ambiguous values are rejected rather than rounded or silently coerced (1.129473ms)
+✔ all three monetary fields validate independently and failure preserves the exact draft (1.419576ms)
+✔ free-text occupation is required, employer optional, and both currencies come from the API catalogue (2.072108ms)
+✔ copied drafts preserve user strings and isolate state for navigation (1.084926ms)
+(node:595481) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registration diagnostics retain technical IDs and discard secrets and free text (3.255798ms)
+(node:595482) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595482) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ review hydrates successful financial data independently from a failed professional read (88.069478ms)
+✔ new contacts use POST and retain IDs on partial failure and retry (21.142039ms)
+✔ failed review reads preserve drafts and report all failed sections together (17.027343ms)
+✔ successful retry clears unavailable state without overwriting hydrated financial edits (12.920587ms)
+✔ an unavailable financial read blocks its editing step without clearing successful occupation (17.055684ms)
+✔ logging in again to the same customer reloads saved data instead of previous-session drafts (14.217345ms)
+✔ an old mounted stage cannot write after logout and a new login to the same customer (12.197684ms)
+✔ new stage 4 writes professional, financial and both preferences before entering documents (11.720918ms)
+✔ server-defaulted currencies do not block professional step or cause a preference write (10.077024ms)
+✔ a financial write failure keeps drafts and retry skips confirmed professional data (9.44318ms)
+✔ a resumed documents deep link returns to stage 4 if professional prerequisites are missing (5.375273ms)
+✔ stage five restores masked document fields and reuses confirmed evidence without writing a masked number (11.099205ms)
+✔ no trusted contact declaration persists and restores on another session (9.146093ms)
+✔ final submission requires explicit truthfulness and sends only the confirmed flag (7.138092ms)
+✔ official profile lock prevents writes and preserves registration drafts (6.594294ms)
+✔ guard consent flag never bypasses actual versioned acceptance (6.911772ms)
+✔ explicit consent saves only legal agreements before submission (7.149775ms)
+✔ a policy version changed after reading requires a fresh acceptance (6.979885ms)
+✔ failed requirements read never submits and keeps review drafts (12.212062ms)
+✔ unconfirmed submission never navigates to success (14.571453ms)
+✔ an already locked submitted registration is never submitted twice (6.472694ms)
+✔ new No PEP registration can enter address step before document access is unlocked (5.937157ms)
+✔ new Holder PEP registration can enter address step before document access is unlocked (7.923452ms)
+✔ new Related PEP registration can enter address step before document access is unlocked (6.303528ms)
+✔ document overview 503 is not treated as an incomplete-profile prerequisite (7.997155ms)
+✔ document overview 403 is not treated as an incomplete-profile prerequisite (4.750758ms)
+✔ deferred document read must succeed after saving address before sending any file (9.589385ms)
+(node:595483) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ personal save maps dates and existing fields while preserving unrelated data without unsupported extras (10.393227ms)
+✔ address creation preserves secondary addresses and does not conflate district with complement (7.736883ms)
+✔ financial save preserves zero absence precision and temporal metadata, rejects implicit currency conversion (3.559668ms)
+✔ professional save preserves metadata and does not invent an occupation (1.623318ms)
+✔ contacts preserve existing relationship and accept new contacts without one (1.128425ms)
+✔ document payload uses the returned schema, real country/type and explicit evidence IDs (1.632614ms)
+✔ catalog uses real countries and existing server values without fake choices (37.893632ms)
+(node:595483) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ registration write retries an ambiguous failure with the same idempotency key (55.936582ms)
+✔ file retries reuse success and isolate evidence by customer without sending an invented customerId (19.456891ms)
+✔ an address variant without filiation fields preserves existing parents (7.264974ms)
+✔ clearing a personal string uses empty text because the API preserves existing values on null (1.598041ms)
+✔ address resume separates the number and resaving does not duplicate it (3.806878ms)
+✔ address resume keeps commas in the street and recognizes usual number suffixes (1.633538ms)
+✔ address resume leaves ambiguous lines and numbered street names untouched (0.514504ms)
+✔ only variants with a separate number field split the API address (0.805022ms)
+✔ professional employer is explicitly editable and preferences preserve all existing metadata (1.555217ms)
+(node:595499) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationPersonal.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ birth date checks leap years, actual calendar dates and the local day boundary (3.659844ms)
+✔ blank fields are not declared mandatory without confirmed rules (5.282332ms)
+✔ catalog readiness requires all four lists without manufacturing options (0.690633ms)
+✔ selections must belong to their supplied catalog and nationality duplicates are rejected (8.947634ms)
+✔ an extra blank nationality is harmless because Figma has no remove action (0.951154ms)
+✔ draft copies preserve exact city and date without sharing lists or adding profile fields (0.657273ms)
+✔ validation preserves draft after failure and does not echo personal data (0.997693ms)
+(node:595500) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationPostalCode.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CEP accepts eight digits with optional hyphen, rejects invalid text without sending a request (14.681568ms)
+✔ lookup fills only the four Figma address fields and preserves number and complement (6.837009ms)
+✔ generic CEP does not erase street or district when the response omits them (1.547207ms)
+✔ not found and unavailable lookup preserve manual data and allow retry (1.605595ms)
+✔ late responses cannot overwrite another CEP or edits made during lookup (0.883033ms)
+✔ unmount or a newer request invalidates old results and old failures (1.778694ms)
+✔ incomplete or mismatched responses never partially fill the address (1.372851ms)
+(node:595500) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ shared legacy lookup sends only CEP without authenticated credentials and bounds request duration (57.403924ms)
+✔ returning to a previously queried CEP after changing it performs a fresh lookup (2.771976ms)
+(node:595514) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationConsentRules.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ direct receipt link never claims an unsent registration was sent (29.525343ms)
+(node:595514) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ receipt survives reload using the actual submitted status (8.640729ms)
+✔ failed receipt read never renders a success confirmation (10.832271ms)
+(node:595515) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ new international accounts have real state/province choices before an address has been saved (35.013147ms)
+✔ existing regions are preserved and no neighbouring country catalogue is substituted (2.402659ms)
+✔ passport issuing country uses the existing countryId contract independently of residence (6.127656ms)
+(node:595525) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/sessionIsolation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ resume accepts only existing authenticated registration screens without arbitrary destinations (3.495223ms)
+✔ last visited step survives a new login and is isolated by authenticated user (2.065488ms)
+✔ Home and invalid paths never overwrite registration progress and no anonymous progress is stored (0.423171ms)
+✔ explicit safe return takes precedence; corrupted storage and unavailable storage fail safely (0.673087ms)
+(node:595525) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ real authentication restores the same user's stage after logout and login without changing progress (40.595865ms)
+✔ real authentication never sends another account to the previous user's stage (15.114596ms)
+✔ real router records only successful authenticated stage navigation and retains it through Home (10.217147ms)
+✔ expired-session router requires login and preserves only the safe return route (5.18663ms)
+✔ old progress migrates documents to 5 and employment to 4 without changing another account (1.143139ms)
+(node:595536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationReview.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ review has exactly the five Figma sections without sample data or invented initial values (5.914723ms)
+✔ review explicitly selects fields and never serializes password, codes, tokens or file names (1.212193ms)
+✔ identifier masking never reveals short values in full (0.517969ms)
+✔ review money distinguishes absence from zero and preserves large decimal amounts (1.251199ms)
+✔ opaque catalogue values are replaced by labels or unavailable descriptions (1.292891ms)
+✔ editing a document preserves its selected variant and review does not mutate drafts (9.646735ms)
+✔ absence summarizes the explicit choice and ignores inactive contact drafts (1.655153ms)
+✔ local issue aggregation catches invalid dates, money and missing document sides (2.585834ms)
+✔ failed reads are unavailable rather than not informed, while preserving draft values and Figma sections (10.570971ms)
+✔ review presents authorized professional additions and links to the new business order (1.742511ms)
+(node:595538) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationSteps.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ step one requires only the Figma fields and optional referral may stay blank (8.318782ms)
+✔ residence accepts one known presentation choice without inventing HTTP country IDs (10.980219ms)
+✔ password length, exact confirmation, email and explicit acceptance are validated locally (0.578402ms)
+✔ validation does not mutate input, leak values in errors, or share form state (1.231545ms)
+✔ registration screens ship in homologation builds and preserve the existing registration (49.392284ms)
+(node:595538) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:595553) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/registrationTrustedContacts.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ draft contains only name, phone and explicit absence without relationship or email (4.54598ms)
+✔ an empty step requires a contact or explicit absence (3.275201ms)
+✔ partially entered contacts get independent field errors, including additional rows (0.978184ms)
+✔ absence ignores but preserves edits and restores validation when unchecked (1.308944ms)
+✔ add requires complete rows and never appends repeated empty rows or when absence is selected (1.337758ms)
+✔ international punctuation is preserved without assuming DDI, length, surname count or uniqueness (0.738209ms)
+✔ copies isolate navigation drafts and errors do not echo names or phones (1.530708ms)
+✔ installed source guard and timed regression reject the vulnerable extglobs (120.678274ms)
+✔ audit accepts only mitigated leaf and transitive effects at the original high threshold (5.533101ms)
+✔ new direct high/critical advisories remain blocking, including in an inherited chain (0.954298ms)
+✔ new picomatch advisory, nested install or changed affected range cannot use the mitigation exception (0.621849ms)
+✔ audit errors, missing reports and inconsistent counts fail closed (1.133188ms)
+✔ source verification fails when the installed mitigation is missing or tampered (18.462667ms)
+(node:595565) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a response from the previous login cannot populate the next session (41.177329ms)
+✔ late refresh cannot restore a logged out account or replace a new login (31.855094ms)
+✔ cross-tab login during refresh is preserved even without a local reset (13.99656ms)
+✔ concurrent expired requests share one refresh and retain idempotency keys (16.976967ms)
+✔ failed refresh expires only the current session (14.057739ms)
+✔ same-account refresh preserves in-flight responses and retries late 401 without another refresh (13.22719ms)
+✔ login checks the submitted email and the API identity before entering (7.83438ms)
+✔ a renewed token rejected by the API expires the session instead of stranding the wizard (13.577217ms)
+✔ missing refresh token returns an incomplete registration to login with its step (14.445775ms)
+✔ an expired session on login is cleared without another login redirect (7.178757ms)
+(node:595579) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/walletPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Wallet mapping: currencies, unavailable values, zero and reserved balances passed.
+✔ tests/wallet-presentation.test.mjs (162.172042ms)
+(node:595590) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/walletModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seven currencies retain missing values instead of fabricated zero balances (8.936688ms)
+✔ balance after operation never invents available funds or accepts overdrafts (0.499147ms)
+✔ only active accounts in the selected confirmed currency are eligible (0.510644ms)
+✔ withdrawal requires deposit balance, same-currency account and withdrawal password (0.997132ms)
+✔ transfer directions have distinct settlement rules and no password requirement (0.53341ms)
+✔ deposit respects configured currency minimum without assuming Figma example values (0.449102ms)
+✔ bank picker loads all pages and drops results from a closed context (2.09643ms)
+✔ consolidated total includes patrimony and never sums native currency balances (1.540119ms)
+(node:595592) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/qa1203-deploy-baseline-y2dkkvt0/src/services/walletModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/qa1203-deploy-baseline-y2dkkvt0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:595592) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ review validates account, currency and balance before asking for password (2.768469ms)
+✔ snapshot freezes reviewed values without password and masks account (21.755086ms)
+✔ changed balance, account or amount invalidates the reviewed operation (1.784339ms)
+✔ first two steps never write; final submit cannot duplicate; success waits for response (100.063535ms)
+✔ failure clears credential, keeps reviewed data and allows retry without false success (15.063192ms)
+✔ changed API balance returns to form and late completion after disposal is ignored (23.513111ms)
+✔ resource reload or error prevents advancing even by keyboard submission (10.991747ms)
+ℹ tests 588
+ℹ suites 0
+ℹ pass 588
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3726.570256

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-03",
+  "previousRelease": "qa-20261127-backend-1501c6a4cf23",
+  "sourceReconciliationCommit": "2a15264",
+  "registrationFixCommit": "01139a40579d46601f6fb3db798c76773059d9e7",
+  "previousSessionFixCommit": "2e67c76",
+  "dependencyFixCommit": "ef9c3b5",
+  "baselineVerification": "All 792 files identical by path and SHA256 to published manual release, after excluding only the new session and document-gate corrections. Existing production changes reconciled into source history; no unrelated local docs staged.",
+  "permissionRepair": {
+    "path": "/data/strategy-v2/releases",
+    "before": "ubuntu:ubuntu 0755",
+    "after": "ubuntu:deploy 2775",
+    "recursive": false,
+    "verified": "deploy user can write; existing release contents and active symlink untouched during repair"
+  },
+  "tests": {
+    "cleanInstall": true,
+    "passed": 588,
+    "failed": 0,
+    "lint": "passed",
+    "build": "passed",
+    "audit": "passed; 0 high, 0 critical; policy unchanged"
+  }
+}
