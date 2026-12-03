@@ -1,0 +1,26 @@
+[
+  {
+    "variation": "nao",
+    "steps": [
+      "own-test-address-reset-for-reproduction"
+    ],
+    "overviewStatus": 403,
+    "overviewCodes": "ProfileIncomplete"
+  },
+  {
+    "variation": "sim",
+    "steps": [
+      "own-test-address-reset-for-reproduction"
+    ],
+    "overviewStatus": 403,
+    "overviewCodes": "ProfileIncomplete"
+  },
+  {
+    "variation": "familiar",
+    "steps": [
+      "own-test-address-reset-for-reproduction"
+    ],
+    "overviewStatus": 403,
+    "overviewCodes": "ProfileIncomplete"
+  }
+]

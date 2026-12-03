@@ -34,3 +34,15 @@ A instalação limpa com `cross-spawn` 7.1.2 passou: 572 testes, lint, build e a
 Inspeção somente leitura confirmou que a versão atual é a release manual `qa-20261127-backend-1501c6a4cf23`, documentada na evidência de 27/11. Permissões, proprietários e symlink não foram alterados. Antes de ativar um build da branch, reconciliar a fonte dessa release com as alterações locais já existentes, para preservar as correções publicadas. Depois, reparar a permissão restrita do deploy e reexecutar a publicação, sem desativar a auditoria.
 
 O usuário não sabe qual e-mail originou o relato do QA. O cenário exato continua explicitamente sem reprodução, sem bloquear a correção e os testes automatizados já concluídos.
+
+## Complemento — bloqueio da etapa 5 reproduzido com três contas fictícias
+
+Sem a senha da conta original, o usuário autorizou três aliases de teste e forneceu os códigos de confirmação. As contas Não PEP, PEP titular e Familiar PEP foram criadas e confirmadas. Perfil pessoal/profissional/financeiro e PEP gravados pelas integrações existentes, com dados fictícios. A consulta documental respondeu 403 ProfileIncomplete antes do endereço nas três, e 200 depois do endereço fictício nas três, preservando a resposta PEP. O endereço criado no teste foi resetado sob guarda exata para restaurar o cenário inicial.
+
+A mesma tela vazia do relato foi reproduzida em HML no navegador com a conta Não PEP. A causa controlada é do fluxo de front: ele exigia a consulta documental antes de exibir o endereço necessário para liberar essa consulta. Não registrar esse 403 esperado como novo defeito de API nem afirmar que a própria declaração PEP impede o avanço.
+
+A correção no worktree permite renderizar o formulário somente nessa condição estruturada e confere o overview após salvar o endereço, antes de upload/reuso. Nos demais erros, mantém bloqueio com Voltar disponível e mensagem sem culpar o país por qualquer falha. As três contas abriram a etapa 5 corrigida no navegador local e voltaram à etapa 4 com as respostas e detalhes PEP preservados. Na conta Não PEP também foram conferidos Continuar da etapa 4 e validação impeditiva quando faltam arquivos.
+
+588 testes, lint, build e diff dos arquivos afetados aprovados. Sem upload, envio final ou aceite de termos. Sessão envelhecida real e demais países não foram validados. Fonte ajustada localmente, patch específico em evidências; sem publicação pelo bloqueio descrito acima e sem incorporar alterações locais alheias num commit de código. [Resultados e capturas](evidence/qa-2026-12-03-pep-registration/results.json).
+
+Panorama após registrar a revalidação do frame Brasil: **279 estados, 275 prontos, 4 em revalidação e 0 em implementação nova registrada; implementação existente 100%, prontos 98,6%**. Não equivale à correção/homologação de todos os apontamentos recentes.

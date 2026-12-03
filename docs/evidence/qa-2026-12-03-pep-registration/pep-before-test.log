@@ -1,0 +1,90 @@
+(node:572975) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ review hydrates successful financial data independently from a failed professional read (28.117495ms)
+(node:572975) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ new contacts use POST and retain IDs on partial failure and retry (11.295965ms)
+✔ failed review reads preserve drafts and report all failed sections together (7.263395ms)
+✔ successful retry clears unavailable state without overwriting hydrated financial edits (7.534608ms)
+✔ an unavailable financial read blocks its editing step without clearing successful occupation (7.963686ms)
+✔ logging in again to the same customer reloads saved data instead of previous-session drafts (5.754797ms)
+✔ an old mounted stage cannot write after logout and a new login to the same customer (5.74266ms)
+✔ new stage 4 writes professional, financial and both preferences before entering documents (8.115393ms)
+✔ server-defaulted currencies do not block professional step or cause a preference write (7.040713ms)
+✔ a financial write failure keeps drafts and retry skips confirmed professional data (6.540247ms)
+✔ a resumed documents deep link returns to stage 4 if professional prerequisites are missing (4.758449ms)
+✔ stage five restores masked document fields and reuses confirmed evidence without writing a masked number (7.191695ms)
+✔ no trusted contact declaration persists and restores on another session (6.970514ms)
+✔ final submission requires explicit truthfulness and sends only the confirmed flag (5.61146ms)
+✔ official profile lock prevents writes and preserves registration drafts (4.659457ms)
+✔ guard consent flag never bypasses actual versioned acceptance (4.877368ms)
+✔ explicit consent saves only legal agreements before submission (5.966138ms)
+✔ a policy version changed after reading requires a fresh acceptance (5.932926ms)
+✔ failed requirements read never submits and keeps review drafts (9.132391ms)
+✔ unconfirmed submission never navigates to success (10.73158ms)
+✔ an already locked submitted registration is never submitted twice (4.542596ms)
+✖ new No PEP registration can enter address step before document access is unlocked (6.135722ms)
+✖ new Holder PEP registration can enter address step before document access is unlocked (10.573812ms)
+✖ new Related PEP registration can enter address step before document access is unlocked (8.928644ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 21
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1281.998879
+
+✖ failing tests:
+
+test at tests/registration-flow.test.mjs:541:3
+✖ new No PEP registration can enter address step before document access is unlocked (6.135722ms)
+  AssertionError [ERR_ASSERTION]: document read cannot hide the address form needed to complete the profile
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///home/jorgenunes/Projetos/Strategy-analytics-v2/tests/registration-flow.test.mjs:552:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/registration-flow.test.mjs:541:3
+✖ new Holder PEP registration can enter address step before document access is unlocked (10.573812ms)
+  AssertionError [ERR_ASSERTION]: document read cannot hide the address form needed to complete the profile
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///home/jorgenunes/Projetos/Strategy-analytics-v2/tests/registration-flow.test.mjs:552:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/registration-flow.test.mjs:541:3
+✖ new Related PEP registration can enter address step before document access is unlocked (8.928644ms)
+  AssertionError [ERR_ASSERTION]: document read cannot hide the address form needed to complete the profile
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///home/jorgenunes/Projetos/Strategy-analytics-v2/tests/registration-flow.test.mjs:552:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

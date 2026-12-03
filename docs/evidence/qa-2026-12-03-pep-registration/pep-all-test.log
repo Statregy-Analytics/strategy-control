@@ -1,0 +1,971 @@
+
+> strategy-analytics@0.0.1 test
+> node --experimental-vm-modules --test tests/*.test.mjs
+
+(node:575531) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/documentWindow.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575531) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ asset upload retries the failed link using the uploaded ID and removes only the selected existing relationship (18.233413ms)
+✔ disposing the editor prevents any late upload or unlink from starting (7.771574ms)
+(node:575532) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/documentWindow.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575532) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ image previews use the bound asset and only request image files (15.040462ms)
+✔ an invalid temporary URL leaves a retryable preview error (5.916387ms)
+✔ a late preview cannot repopulate a disposed gallery (5.686756ms)
+(node:575538) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ asset document reserves its tab before the delayed URL and strips opener/referrer (15.886015ms)
+✔ blocked popup gives feedback without querying a URL (6.380764ms)
+✔ failure closes reserved tab and retry clears the previous error (7.219951ms)
+✔ leaving closes a pending tab and prevents late navigation or further calls (4.621332ms)
+✔ session change discards late failures without exposing errors (5.633832ms)
+✔ duplicate clicks request one URL and open one tab (4.653989ms)
+✔ invalid and external insecure URLs close the pending tab (14.923737ms)
+✔ closing reserved tab manually produces recoverable error (5.42159ms)
+(node:575539) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registration saves all nationalities and birthplace IDs and resumes supported values (6.832553ms)
+✔ nationality limits reject repeated and fourth countries before submission (2.133208ms)
+✔ neighborhood persists independently from complement and has the confirmed length limit (3.571527ms)
+✔ financial writes omit a legacy end date even when the current profile has one (3.786647ms)
+✔ new trusted contacts do not invent relationships or email (0.697154ms)
+✔ shared profiles use explicit scopes and never render arbitrary returned properties (1.420785ms)
+(node:575546) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/countryNames.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575546) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ country ISO labels follow the client language and keep unknown API labels (32.639084ms)
+✔ asset creation delegates currency to the account; editing preserves original currency (2.036946ms)
+✔ profile edit follows official lock including rejected identities and fails closed on unavailable status (0.76757ms)
+✔ bank create and edit strip all obsolete holder fields at the HTTP boundary (7.954617ms)
+✔ confirmed submission clears only its account's remembered registration step (6.23932ms)
+(node:575551) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/clientAssetModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ investment rejects impossible or malformed dates before writing (9.76724ms)
+✔ fixed term requires a real maturity date (2.520543ms)
+✔ optional investment months reject zero and fractional values but accept empty (2.722083ms)
+✔ valid leap dates and decimal amounts survive unchanged; hidden term fields are cleared (0.839767ms)
+(node:575555) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/clientAssetModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ client asset form retains precision and creates only the correct subtype (2.844718ms)
+✔ missing required fields, currency and fractional years fail before writing (1.514398ms)
+✔ editing preserves review status and hidden metadata without archive actions (0.774589ms)
+✔ all four approved asset kinds generate their own detail and validate integer counts (3.111747ms)
+✔ investment summaries use term information rather than the settlement label of a physical asset (1.285802ms)
+(node:575562) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ client assets reader consults all pages and does not turn missing pages into empty assets (18.258181ms)
+✔ asset currencies use catalog IDs, preserve labels and ISO codes, and exclude inactive currencies (4.907654ms)
+✔ asset currencies distinguish an empty catalog from invalid or failed responses (13.50319ms)
+✔ asset currencies reject catalog results after the client session changes (4.967533ms)
+✔ all asset reads and writes stay in the client domain and no archive operation is exposed (4.228997ms)
+(node:575569) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/clientBankCatalog.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ profile bank catalog includes later pages and preserves all API names (13.038016ms)
+✔ an empty valid catalog returns an empty array without extra requests (1.034196ms)
+✔ later-page failures reject the entire load instead of publishing a partial bank catalog (1.536279ms)
+✔ pagination mismatches, repeated pages and truncated catalogs never appear as successful empty data (1.411811ms)
+✔ a changing catalog and duplicated bank IDs stop the load (1.258362ms)
+✔ a session change after the first page prevents subsequent reads and stale results (0.667613ms)
+(node:575575) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/clientTransferModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575575) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ component drops late recipient response and does not submit without current identity (199.859874ms)
+✔ component submits contract once, clears secret after 409 and reports no success (15.716771ms)
+✔ component disposal clears secret and ignores recipient arriving after close (8.926686ms)
+(node:575583) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/clientTransferModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ transfer payload contains only contract fields and requires resolved current recipient (9.434566ms)
+✔ transfer rejects contracts, missing currency, excess funds, missing password and invalid amounts (1.6558ms)
+✔ only Strategy to recipient Deposit waits thirty days (1.247988ms)
+✔ password errors use API codes and never echo server message or secrets (3.623934ms)
+✔ double click creates one request; new successful action creates a new key (3.68461ms)
+✔ ambiguous retry reuses key, changed amount creates another intent, definitive rejection releases key (1.85323ms)
+✔ listing propagates server category/unread/pagination and does not mark anything read (1.1739ms)
+✔ open reads detail first, then registers only previously unread detail (1.127331ms)
+✔ failed read receipt preserves body and offers retry, but failed detail never marks read (0.930657ms)
+✔ navigation or session change during detail read prevents registration for obsolete screen (2.169694ms)
+✔ malformed announcement and invalid dates do not become fake data (3.355176ms)
+✔ recipient errors distinguish own account, unknown ID and transport failure (0.582696ms)
+✔ publication period reads every server page before filtering and paginates the filtered result (2.050484ms)
+✔ period filter never presents partial data when a later page fails (2.014112ms)
+(node:575608) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+✔ loan pagination reads every confirmed page and discards stale contexts (3.621532ms)
+✔ debt totals preserve currencies and unknown values, without assuming principal is outstanding (0.941267ms)
+✔ loan grouping and access use real status/level, never the legacy store default (3.130702ms)
+✔ withdrawal resolves currency ID only from confirmed Free wallet and rejects excess (0.981211ms)
+✔ withdrawal cannot pretend to verify a password the documented DTO cannot receive (1.499669ms)
+✔ collateral draft validates each step and never reaches a fake submitted state (470.55137ms)
+✔ changed loan and wallet templates compile, including gated offer slots (464.191177ms)
+✔ Home counts active loans and keeps currency totals separate without fabricating engine data (3.450041ms)
+(node:575609) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/communicationDirectoryAssets.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575609) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ directory emits draft and view changes without mutating supplied filters or invoking HTTP (196.445191ms)
+✔ unavailable consultation is not an empty confirmed list and invalid pagination cannot create pages (19.412476ms)
+✔ operations preserve zero, reject invalid values and tolerate missing parity and profit (25.264698ms)
+✔ list dates follow the approved short-year presentation without displaying epoch for missing dates (40.491816ms)
+✔ a failed thumbnail can recover when another real image is supplied (31.123206ms)
+✔ BolsasChart initializes and follows incoming series without a shared data snapshot (98.151483ms)
+(node:575615) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ RedesChart initializes and follows incoming series without a shared data snapshot (33.836965ms)
+✔ chart array defaults are isolated for separate component instances (111.430893ms)
+(node:575626) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ double activation starts only one document request and opens one tab (23.204764ms)
+✔ changing contract closes a pending tab and ignores its late URL (10.040739ms)
+✔ an old failure cannot overwrite a new opening or error after changing contract (9.212378ms)
+✔ leaving closes pending tabs, clears sensitive sections and suppresses late errors (10.099457ms)
+✔ a response from the previous session cannot open a document (8.226064ms)
+✔ blocked popups make no temporary-URL request and keep the existing recovery message (8.638584ms)
+✔ invalid URLs close the blank tab and a failed document can be retried (15.651551ms)
+✔ route changes clear document errors and old reads cannot overwrite the new contract (6.19357ms)
+✔ a document-section failure leaves detail and history usable, and retry recovers (9.609463ms)
+✔ leaving preserves a document that already opened successfully (6.905899ms)
+✔ an old document ID cannot start an opening in another contract (5.436216ms)
+✔ session changes suppress stale data and errors in independent reads (10.339316ms)
+✔ closing the blank tab while loading cannot navigate it on completion (5.070824ms)
+✔ leaving for another route never requests contracts for that route's ID or undefined (6.337363ms)
+(node:575627) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/contractDetailPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575627) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ detail model never substitutes global capital, result or unknown metrics for individual balances (31.515974ms)
+✔ detail currency and dates reject invalid values without leaking epoch dates (9.881005ms)
+✔ compositions require real percentages, totals and unique categories (1.015668ms)
+✔ application cannot embed an unapproved source or authentication-bearing origin (1.312ms)
+✔ charts disable unavailable units and comparisons, preserve zero and reset when contract series changes (153.88722ms)
+✔ empty assets, unknown assets and unavailable export remain distinct (45.928312ms)
+✔ PDF export failure permits retry and rejects duplicate concurrent work (38.021949ms)
+✔ late export failures cannot overwrite the next contract (13.228211ms)
+✔ dividend destination changes only after confirmed callback and preserves value after failure (23.409316ms)
+✔ dividend destination guards unknown values, double submissions, stale responses and disposal (16.905544ms)
+✔ dividend absence does not become zero yield or a selected wallet (13.413945ms)
+✔ participant/history props are isolated and a new contract restores the history view (62.71236ms)
+✔ asset dialog closes on contract switch and unavailable values remain dashes (34.311299ms)
+(node:575634) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/contractDirectory.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing or blocked metrics never become zero and currencies never merge (4.485644ms)
+✔ active counter depends on complete supplied list, preserves empty and excludes closed (1.148364ms)
+✔ global contractual capital is never presented as the client's initial entry (0.650721ms)
+✔ all contract pages are fetched once, no incomplete first-page counter (1.600764ms)
+✔ canceled, duplicate and malformed paginated responses cannot replace a list (2.577058ms)
+✔ performance requires valid series and period filter uses supplied dates without mutating them (1.090359ms)
+(node:575641) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/contractRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575641) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ success action closes the offer and uses the existing case-sensitive route name (183.207489ms)
+✔ offer return is blocked while submit is pending and a failed submit never reaches success (21.746043ms)
+(node:575657) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/contractRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575657) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ single, recurring and hybrid requests map only the fields visible in the existing BRL form (6.461882ms)
+✔ request mapping rejects invalid amounts and missing catalog IDs before a write (1.623236ms)
+✔ existing BRL form resolves BRL ID even when the first catalog currency is USD (6.705725ms)
+✔ missing BRL ID and failed catalog cannot post a request (12.812483ms)
+✔ closing the form or changing session while the catalog loads prevents submission (16.894294ms)
+✔ draft is snapshotted before catalog lookup; failed or unconfirmed writes cannot show success (9.042439ms)
+✔ session expiration after successful HTTP response never confirms another user form (17.922362ms)
+(node:575664) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/contractRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 140: each new request starts blank and validation is progressive across the five approved steps (3.472977ms)
+✔ 140: zero, malformed amounts and missing final selections cannot submit (0.783707ms)
+✔ 140: incomplete draft rejects before any request and never shows success (4.839807ms)
+(node:575671) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/documentPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rejection notes come from the matching file review, not another upload of the same type (5.431775ms)
+✔ missing, ambiguous or unrelated reviews never invent or disclose a rejection reason (0.556736ms)
+✔ resubmitted files do not retain old rejection notes (0.440922ms)
+✔ replacement form preserves the existing dates without inventing dates or fields (1.958808ms)
+✔ grouped requirements retain missing uploads, correct file identities and ungrouped attachments (1.523673ms)
+✔ progress requirements remain available when overview has no groups (0.596286ms)
+✔ pending progress requirements are merged even when the overview contains existing files (0.565069ms)
+✔ alternative identification requirements never label each alternative as individually mandatory (0.509236ms)
+✔ front and back retain their identities and side metadata in one current document group (2.440738ms)
+✔ superseded identity files never reappear as actionable ungrouped uploads (1.547645ms)
+✔ optional CPF and NIF appear only with upload capability and never duplicate an overview row (1.37135ms)
+(node:575677) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/emailConfirmation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only a masked address is presented and local validation never submits an empty code (8.197238ms)
+✔ the existing contract receives alphanumeric code unchanged and success clears it (2.598008ms)
+✔ unaccepted or malformed responses are never reported as success (2.555704ms)
+✔ invalid, expired and used verification codes show safe messages without echoing server data (4.039743ms)
+✔ confirmation and resend share the concurrency guard (2.265232ms)
+✔ accepted resend clears the old code and uses elapsed time, including after a background pause (1.195222ms)
+✔ attempt limits block confirmation and resend until Retry-After expires (1.576254ms)
+✔ resend limits preserve the server interval without blocking a valid confirmation (1.229856ms)
+✔ changing address or leaving discards late responses and clears the code/timer (4.175681ms)
+✔ leaving while a request is pending cannot start a cooldown or show stale errors (1.573738ms)
+✔ default browser timers are called without the clock object as receiver (2.386346ms)
+(node:575678) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/homeWalletCards.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ zero home requires confirmed empty assets and cannot erase existing patrimony or unavailable balances (2.16957ms)
+✔ PEP requires an explicit answer and all fields for the selected relationship (2.726057ms)
+✔ document upload mode defaults to both sides and survives draft copies (2.179447ms)
+(node:575696) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ initial loading and errors never show a fabricated zero total (33.178874ms)
+✔ filter change from a later page makes exactly one request for page one (12.298652ms)
+✔ shrinking result corrects the page without rendering that empty page or count (13.20196ms)
+✔ zero pages corrects to page one without ever requesting page zero (7.765819ms)
+✔ disposing invalidates pending reads and prevents later reloads (6.246163ms)
+✔ a changed session cannot publish old rows or an old error (22.518313ms)
+✔ an old page response cannot replace the latest selection (12.656155ms)
+✔ a successful response without pagination keeps the actual collection count (5.13238ms)
+✔ session-invalidated data does not turn into a false successful empty table (10.110617ms)
+(node:575702) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/homePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a complete, accessible and zero portfolio with no executed deposits is empty (4.387901ms)
+✔ the real uninitialized account response is empty only with independent confirmation (2.126591ms)
+✔ loading, denied, failed or missing reads never become zero balances (1.527036ms)
+✔ money, reserves, allocated contracts or an executed deposit prevent the new-account state (1.295541ms)
+✔ malformed totals and unavailable composition do not authorize an empty state (0.728569ms)
+✔ contracts empty state requires available items and an explicit total of zero (1.093132ms)
+✔ periods follow account age; there are no controls before a confirmed deposit (50.417643ms)
+✔ the year follows the customer's timezone rather than the UTC midnight (6.56922ms)
+✔ comparison is hidden only in the first month; month-end anniversaries are clamped (5.727051ms)
+✔ chart excludes time before the first executed deposit, invalid and future points (3.797844ms)
+✔ period filtering is anchored to today, without inventing samples at the range boundary (2.215827ms)
+✔ a flat chart has readable bounds and negative balances remain inside the axis (0.994749ms)
+✔ deposit history confirms none only after a successful complete empty query (2.185551ms)
+✔ history reads every page and uses execution timestamps rather than request dates (2.698566ms)
+✔ a failed execution-date read preserves the fact that a deposit exists, without guessing its date (2.157738ms)
+✔ inconsistent, canceled or duplicated deposit records cannot be interpreted as an empty account (1.821764ms)
+✔ a session change aborts history reading before it can start another request (1.454271ms)
+✔ an unavailable chart needs only one existence query, without scanning deposit history or reading details (0.5542ms)
+(node:575709) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/walletPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575709) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ all four Home cards read the supplied converted amount without summing parts or applying quotes (4.72898ms)
+✔ confirmed zero amounts remain zero in every card (1.182687ms)
+✔ missing or blocked section never falls back to old summaries or a computed total (0.939176ms)
+✔ unavailable or malformed metrics never become zero or suppress other confirmed cards (0.903776ms)
+✔ separate wallet/deposit failures or loading cannot replace a valid backend Home total (162.525369ms)
+✔ Home reload and failure clear old headlines instead of showing stale operational balances (31.833919ms)
+✔ all four rendered card boundaries release one snapshot, independent of slower or failed auxiliary reads (218.60629ms)
+✔ zero balances render R$ 0,00 together; missing metrics remain unavailable instead of invented zero (55.275063ms)
+(node:575710) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/japanesePostalCode.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Japanese postal format preserves leading zeros and normalizes the local keyboard (2.727237ms)
+✔ official nationwide dataset has valid locations and keeps every ambiguous municipality (285.512225ms)
+✔ actual data fills Tokyo, Osaka and a leading-zero Hokkaido code without auth or vendor requests (7.12548ms)
+✔ not found and actual ambiguous codes never pick the first municipality (5.508785ms)
+✔ failed static requests are evicted and allow retry (4.935508ms)
+✔ controller changes only province/city and deduplicates a successful code (1.319586ms)
+✔ controller ignores late responses after a new code, country or unmount invalidation (0.725516ms)
+✔ edits while loading survive and failures do not erase existing address (2.720966ms)
+✔ invalid response and interrupted lookup keep manual entry available (1.729653ms)
+(node:575724) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanPaymentPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575724) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ missing adapter leaves all payment actions unavailable and never creates a session (148.757833ms)
+✔ failed installment consultation can retry independently without exposing raw error (38.652767ms)
+✔ pending quote cannot duplicate and late result cannot open payment for another loan (29.537024ms)
+✔ receipt response after closing the session cannot confirm payment and refresh preserves server status (23.176766ms)
+✔ changing loans releases the old preparation lock without letting its response unlock the new one (23.645778ms)
+(node:575725) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ double activation starts only one document request and opens one tab (15.748692ms)
+✔ changing loan closes a pending tab and ignores its late URL (9.080519ms)
+✔ an old failure cannot overwrite a new opening or error after changing loan (7.51917ms)
+✔ leaving closes pending tabs, clears sensitive sections and suppresses late errors (10.358402ms)
+✔ a response from the previous session cannot open a document (7.371104ms)
+✔ blocked popups make no temporary-URL request and keep the existing recovery message (23.5767ms)
+✔ invalid URLs close the blank tab and a failed document can be retried (6.598346ms)
+✔ route changes clear document errors and old reads cannot overwrite the new loan (7.775696ms)
+✔ a document-section failure leaves detail and history usable, and retry recovers (8.771208ms)
+✔ leaving preserves a document that already opened successfully (12.109551ms)
+✔ an old document ID cannot start an opening in another loan (7.331738ms)
+✔ session changes suppress stale data and errors in independent reads (12.164308ms)
+✔ closing the blank tab while loading cannot navigate it on completion (5.485382ms)
+✔ leaving for another route never requests loans for that route's ID or undefined (8.89375ms)
+(node:575731) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanDocumentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575731) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ document response rejects unknown groups, duplicates and incomplete persisted files (2.507853ms)
+✔ failed upload preserves persisted files; retry appends only confirmed valid records (176.561777ms)
+✔ wrong-group or unconfirmed upload does not show a stored file (41.192501ms)
+✔ removal requires persisted confirmation and preserves the list on failure (16.232692ms)
+✔ pending upload cannot be duplicated and unmounted responses are ignored (19.834395ms)
+✔ missing API adapters and unmet continuation cannot cause an upload or progression (14.597637ms)
+(node:575742) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanOfferPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575742) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ pending toggle filters paid rows and does not mutate supplied installments (185.57753ms)
+✔ payment handlers cannot act without callbacks or send a paid/future single installment (72.588996ms)
+✔ failed statement download preserves selection and retry is possible (20.865888ms)
+✔ new installment projection clears stale selection (20.615792ms)
+✔ installment header follows supplied currency and missing amounts never display as zero (47.449965ms)
+(node:575751) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanOfferPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575751) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ opening an offer cannot display submission success, even if a reader returns a submitted-like property (207.762105ms)
+✔ a pending submission is not sent twice and only a confirmed result enables success (32.192738ms)
+✔ failed writes preserve selection; rejected or changed offers do not reach the writer (24.89675ms)
+✔ switching context invalidates a pending response and missing API adapters make no writes (49.427943ms)
+(node:575753) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanOfferPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ offers do not infer selection permission from a positive quote or bank status (2.962914ms)
+✔ selection is discarded if the same offer id changes monetary terms or permissions (3.708302ms)
+✔ malformed or duplicate offer responses cannot masquerade as an empty result (2.075771ms)
+✔ missing rates remain unavailable while a real zero rate is preserved (29.466017ms)
+✔ collateral quote must match the chosen amount and installments before acceptance (1.058416ms)
+✔ new offer, choice and confirmation templates compile (666.349968ms)
+(node:575766) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575766) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ quote uses supplied amounts, accepts zero discount and does not create a date or fixed discount (158.961059ms)
+✔ selecting a receipt alone never emits submitted or simulates completion (76.18585ms)
+✔ explicit receipt confirmation emits once and pending submission cannot duplicate (31.835804ms)
+✔ missing Pix data or adapter cannot submit, and late receipt response is discarded (43.31523ms)
+✔ payment quote rejects booleans, blank amounts, impossible dates and inconsistent totals (1.408789ms)
+✔ selection rejects paid, unknown, duplicate and boolean installment numbers (1.820752ms)
+✔ payment session binds loan, installments, currency and immutable quote without calculating an offer (1.950072ms)
+✔ payment flow only advances with confirmed submission and resets when session changes (19.497546ms)
+(node:575773) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanRequestDraft.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ property and vehicle drafts never share amounts, owners or spouse identifiers (3.783563ms)
+✔ amount boundaries reject missing, non-finite, string and out-of-range values (1.657104ms)
+✔ request cannot skip amount, reason or required time selection (0.971294ms)
+✔ conditional values are cleared without mutating unrelated values (0.432071ms)
+✔ spouse must be explicitly chosen and CPF validated only when applicable (0.869225ms)
+✔ property requires valid CEP or declaration, number or no-number, and positive area (1.52331ms)
+✔ outstanding payment is separate from complement and required only when financed (1.524294ms)
+✔ vehicle cannot pretend a valid FIPE simulation without a real catalogue (2.205238ms)
+✔ vehicle model catalogue rejects duplicate ids and has no fabricated fallback prices (2.420834ms)
+(node:575774) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/loanSummaryPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing or invalid installment counts never fabricate a discharge percentage (4.711725ms)
+✔ loan principal title keeps its actual currency and preserves unknown balances (32.407247ms)
+✔ unknown loan kinds are not presented as a fabricated collateral type (0.451355ms)
+✔ process labels and decimal rates follow Portuguese presentation without inventing rate periods (0.954598ms)
+✔ login keeps its credentials independent during an attempt and blocks duplicate submissions (130.131061ms)
+(node:575787) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an unexpected authentication failure still clears the password and preserves the address (38.596121ms)
+(node:575794) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/onboardingBlock.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Structured onboarding errors: passed
+✔ tests/onboarding-block.test.mjs (99.186666ms)
+(node:575795) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationPep.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ structured PEP round trip and unrelated profile edit preserve declared data (2.816295ms)
+✔ changing PEP kind clears irrelevant structured fields (1.073839ms)
+(node:575806) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/phoneVerification.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ phone confirmation requires a successful request for the same number (7.881032ms)
+✔ successful confirmation clears the code and requests server progress reload (2.080874ms)
+✔ duplicate sends and disposed results cannot update the view (0.551695ms)
+✔ changed session cannot grant success after verification (0.708354ms)
+✔ errors clear the one-time code and retain retry context without approval (1.162742ms)
+✔ formatted Brazilian and international numbers are normalized for both requests (0.852612ms)
+✔ normalization does not silently accept letters or a missing country prefix (1.107769ms)
+✔ Brazilian mode rejects incomplete numbers and a different calling code (1.44953ms)
+✔ HTTP success without accepted=true cannot open code confirmation (1.737201ms)
+✔ HTTP success without succeeded=true cannot announce verification or reload progress (1.116121ms)
+(node:575814) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/portfolioProjection.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ portfolio separates Free, invested and Applied; includes assets once without trusting ambiguous legacy total (7.148158ms)
+✔ multiple currencies remain separate with no invented FX totals (3.917687ms)
+✔ confirmed empty portfolio shows zero but errors and missing fields never become zero (0.905339ms)
+✔ mismatched currency and duplicate currency blocks are rejected (0.537276ms)
+✔ client exposes available Free and Applied independently of home and never invents assets (1.665157ms)
+(node:575815) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/preferenceEditor.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ disposed editor does not read preferences after a late accepted write (5.8911ms)
+✔ disposed initial load does not read a residential profile from a later session (0.950571ms)
+✔ changed session suppresses old initial preference and catalog results (2.315018ms)
+✔ changed session after write prevents confirmation reads and success publication (5.911028ms)
+✔ unconfirmed accepted preferences disable further writes until a successful reload (3.163916ms)
+✔ disposed editor cannot be revived by a late load callback (0.712028ms)
+✔ loaded preferences from an earlier session cannot be written by the next session (1.103639ms)
+(node:575822) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/preferenceEditor.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a missing preference country reuses only the registered primary residential country on save (14.170409ms)
+✔ country is never guessed from currency, language or an ambiguous address (0.566497ms)
+✔ an existing preference country is preserved and profile errors do not disable the form (1.242525ms)
+✔ loading reads the actual preferences without writing defaults (0.686514ms)
+✔ changing a control persists the complete contract and keeps hidden metadata (9.138773ms)
+✔ failed writes restore confirmed values and allow retrying (1.839216ms)
+✔ concurrent changes cannot overwrite a pending save (1.19573ms)
+✔ a failed read after an accepted save does not claim the old values were preserved (0.947518ms)
+✔ loading failures disable persistence without fabricated values (2.304781ms)
+✔ unmounting discards late responses and unknown controls are not written (1.223573ms)
+[Vue warn]: Property "currencyError" was accessed during render but is not defined on instance.
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+[Vue warn]: Property "discardBankForm" was accessed during render but is not defined on instance.
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+[Vue warn]: Property "currencyOptions" was accessed during render but is not defined on instance.
+  at <QCard text-label="Moeda" >
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+[Vue warn]: Property "currencyLoading" was accessed during render but is not defined on instance.
+  at <QCard text-label="Moeda" >
+  at <QCard key=0 ref="formRef" class="form-card bank-inline-form q-mt-lg"  ... >
+  at <QCard class="tool" >
+  at <App>
+(node:575834) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ save locks before async validation and rejects duplicate submits (14.884374ms)
+✔ archive writes cannot be submitted twice (7.238301ms)
+✔ archived accounts stay hidden when the API returns them after a reload (7.853779ms)
+✔ latest bank list survives an older request failure (4.852907ms)
+✔ loading clears old rows and an old success cannot hide a newer failure (5.605844ms)
+✔ late details after disposal cannot reopen a banking form or publish a notification (6.64394ms)
+✔ changing session during validation prevents any write (12.82872ms)
+✔ successful save clears sensitive form fields and unlocks only after refreshing (7.528348ms)
+✔ a late successful write cannot notify or refresh a disposed or changed session (16.211856ms)
+✔ existing fields are disabled during submission without introducing new actions (39.384182ms)
+✔ inline banking payload preserves account type, splits the digit and excludes holder fields (9.485895ms)
+✔ editing another bank field never silently clears a masked PIX key (5.294077ms)
+(node:575835) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ saved nationality without its catalog description never claims missing personal data (2.954964ms)
+✔ an incomplete catalog keeps known countries and marks unresolved descriptions (3.348396ms)
+✔ catalog recovery restores labels without editing the saved profile (2.021481ms)
+✔ prefer-not-to-say remains translated without catalog and actual catalog labels take precedence (1.203389ms)
+✔ genuine missing nationality and legacy text keep the existing presentation (0.659167ms)
+(node:575849) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/documentWindow.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575849) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ upload and replacement lock before validation and preserve drafts after failure (23.70689ms)
+✔ a definition for an old country cannot replace the current instructions (6.030884ms)
+✔ closing a dialog invalidates definitions, including old errors (14.889644ms)
+✔ a superseded load cannot publish old documents or clear a newer failure (6.889422ms)
+✔ session change during validation prevents upload (10.272826ms)
+✔ successful upload clears the file and closes before refreshing (10.742091ms)
+✔ leaving the view suppresses late upload notifications and refreshes (10.225466ms)
+✔ upload from a requirement preserves its identity in the multipart request (11.948183ms)
+✔ replacement preflight rejects historical or already approved identity without losing the selected file (17.406043ms)
+✔ replacement of the current rejected side uses that file ID after preflight (11.453628ms)
+✔ fiscal and residence files use upload and exact replacement while preserving dates (40.069332ms)
+✔ group saves keep the second file after failure and never resend the accepted first file (7.965822ms)
+✔ a group resubmission replaces each rejected identity side exactly once (8.93402ms)
+✔ level summary failure keeps document loading and uploads independent (20.891632ms)
+(node:575856) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profileDocumentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ approved profile groups exclude fiscal ID, platform and asset files while preserving identity sides and rejection reasons (6.43852ms)
+✔ documentation uses the official account level and counts, independent of legacy approval (0.881904ms)
+✔ level zero shows missing confirmations without falsely granting level one (0.905691ms)
+✔ missing official progress is unavailable rather than locally inferred (0.384872ms)
+✔ attachment icons use MIME or file extension instead of a generic document glyph (0.678616ms)
+✔ a resubmitted single-file row no longer offers the older rejected upload (1.769119ms)
+✔ level one requires the complete profile and both confirmations from PR244 (0.92781ms)
+✔ explicit single-file identity renders once without a missing back; unknown metadata keeps both sides (6.730856ms)
+✔ canonical Complete files render once without legacy metadata (3.135875ms)
+(node:575857) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575857) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ older contract error cannot replace a successful retry (13.349206ms)
+✔ older contract details cannot replace the latest failed retry (7.666799ms)
+✔ superseded pagination does not request additional pages or documents (15.273731ms)
+✔ terms loading remains active when an old request finishes first (4.221528ms)
+✔ older terms error cannot overwrite the latest successful response (4.331883ms)
+✔ disposal and changed sessions stop late data publication and child requests (8.956361ms)
+✔ partial document failure keeps available files and does not block the terms section (8.611063ms)
+✔ real template distinguishes errors and loading from a successful empty section (19.32042ms)
+✔ contract download reserves its tab in the click handler before waiting for its URL (7.519052ms)
+✔ a blocked popup prevents the temporary URL call and reports the existing recovery (5.796655ms)
+✔ leaving Contracts and Terms closes a pending tab and ignores its late URL (6.057386ms)
+✔ session changes close the pending tab without exposing a stale URL or error (4.281706ms)
+✔ invalid URL or API failure closes its reserved tab and allows another attempt (10.280736ms)
+✔ double click starts only one contract URL call (4.408644ms)
+✔ leaving stops an old handler from initiating another download (3.854047ms)
+✔ a profile file uses its blob download and releases the URL without a popup (6.449008ms)
+✔ term text is downloaded as plain text and never executes markup (4.586247ms)
+✔ leaving or changing session prevents a pending profile file from triggering a blob download (9.237391ms)
+✔ a manually closed pending tab is not navigated when the URL arrives (3.778372ms)
+(node:575862) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ documentation: reserves tab synchronously, opens without opener/referrer and preserves file on exit (163.820593ms)
+✔ documentation: blocked popup avoids API request (10.560648ms)
+✔ documentation: failure closes reservation; retry opens once (7.754968ms)
+✔ documentation: duplicate clicks make one URL request (8.656355ms)
+✔ documentation: exit closes pending tab, rejects further actions and ignores late response (9.735382ms)
+✔ documentation: previous-session success cannot open a file (14.083146ms)
+✔ documentation: invalid and insecure external destinations leave no empty tab (21.336271ms)
+✔ documentation: manually closed reservation remains retryable (7.500294ms)
+✔ gallery: reserves tab synchronously, opens without opener/referrer and preserves file on exit (30.502223ms)
+✔ gallery: blocked popup avoids API request (6.683506ms)
+✔ gallery: failure closes reservation; retry opens once (4.895829ms)
+✔ gallery: duplicate clicks make one URL request (14.266815ms)
+✔ gallery: exit closes pending tab, rejects further actions and ignores late response (4.536318ms)
+✔ gallery: previous-session success cannot open a file (6.038825ms)
+✔ gallery: invalid and insecure external destinations leave no empty tab (15.298595ms)
+✔ gallery: manually closed reservation remains retryable (5.896782ms)
+✔ editor: reserves tab synchronously, opens without opener/referrer and preserves file on exit (16.626896ms)
+✔ editor: blocked popup avoids API request (6.21595ms)
+✔ editor: failure closes reservation; retry opens once (6.405156ms)
+✔ editor: duplicate clicks make one URL request (5.364772ms)
+✔ editor: exit closes pending tab, rejects further actions and ignores late response (6.413946ms)
+✔ editor: previous-session success cannot open a file (5.895532ms)
+✔ editor: invalid and insecure external destinations leave no empty tab (14.232297ms)
+✔ editor: manually closed reservation remains retryable (8.599426ms)
+✔ editor: local fictitious file opens without upload and releases its object URL (6.128133ms)
+(node:575881) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profileJobEdit.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ optional empty amounts remain null while explicit zero and precise decimals survive (6.172062ms)
+✔ equivalent numeric formatting does not rewrite either unchanged profile (1.161768ms)
+✔ an intentional clear changes a saved amount to null without erasing metadata (0.85431ms)
+✔ occupation-only changes retain professional metadata and do not rewrite financial data (0.780613ms)
+✔ invalid amounts fail preflight even when occupation also changed (1.901382ms)
+✔ retry after a partial save preserves the draft and skips the confirmed professional write (2.018107ms)
+✔ a failed first write leaves both sections pending, without sending financial data (1.171405ms)
+✔ changing sessions during the first write stops subsequent writes and local confirmation (1.488532ms)
+✔ an error in either work resource shows retry without rendering missing data or zero amounts (28.683687ms)
+✔ loading hides work fields and a successful retry restores actual missing and zero values (4.606671ms)
+(node:575889) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profileSessions.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-td
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+(node:575889) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ an older sessions error cannot replace a newer successful retry (33.940504ms)
+✔ an older sessions success cannot hide the latest failed request (4.981266ms)
+✔ session changes and disposed views ignore late session errors (5.295661ms)
+✔ retry clears only the failed sessions state and restores real masked rows (5.322929ms)
+✔ loading and failure never claim the account has no sessions (38.010993ms)
+✔ a successful empty response keeps the existing empty text and actual sessions remain visible (6.639137ms)
+✔ privacy shows only first name and initials; sensitive fields never enter artwork model (33.714103ms)
+✔ missing data stays unavailable; zero and negative performance remain real values (10.3967ms)
+✔ invalid invitation URLs and metrics cannot enable complete export (4.663691ms)
+✔ tenure uses complete months and image dimensions match delivery formats (4.081422ms)
+(node:575909) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the latest tab cancels a pending navigation even when returning to the current URL (29.850085ms)
+✔ rapid choices and reversed guard completion preserve the last selection (35.591554ms)
+✔ profile tab changes cannot modify the query of another route after leaving (9.573226ms)
+✔ Back and Forward restore tab from query without adding navigation loops (10.742994ms)
+✔ missing or invalid tab falls back to personal when external navigation changes the URL (9.508782ms)
+✔ selecting another tab drops the bank action while preserving unrelated query (5.991277ms)
+✔ a rejected navigation restores the last committed tab and a retry remains possible (6.982291ms)
+✔ an aborted navigation returns the picker to the committed tab without a loop (9.231904ms)
+(node:575915) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ profile terms reuse published consent content and the platform files without moving asset or fiscal files (11.191688ms)
+✔ one terms source failure retains the other source and exposes retry; both failures reject (6.800434ms)
+(node:575928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profileTrustedEdit.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Vue warn]: Failed to resolve component: q-icon
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-badge
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-tooltip
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-select
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-phone-field
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-fields
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-icon
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-badge
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-tooltip
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: q-select
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-phone-field
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+[Vue warn]: Failed to resolve component: profile-fields
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement.
+  at <App>
+✔ empty profile creates a first contact without inventing relationship or email (3.99583ms)
+✔ multiple contacts retain IDs and hidden metadata; unchanged rows are not rewritten (1.03318ms)
+✔ all contacts are validated before any write; existing rows cannot be removed or rebound (6.294936ms)
+✔ retry skips a confirmed update after a later failure and preserves the draft (2.117695ms)
+✔ session change stops the batch and does not confirm another account's data (1.336426ms)
+✔ the real profile template uses only the existing name/phone pair and section actions (450.084014ms)
+✔ appended contacts preserve confirmed creates when retrying a later failure (3.128511ms)
+(node:575934) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/profilePresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing profile data never becomes example identity, money or documents (3.450436ms)
+✔ summary and full profile share real financial values and preserve zero (27.64919ms)
+✔ only masked document numbers are presented and address complement is not a neighborhood (1.362144ms)
+✔ dates preserve the API calendar day and reject malformed values (0.670045ms)
+✔ a level, waived requirement or approved tax document does not unlock identity editing (1.00909ms)
+✔ session rows use real time and device, mask IP and never invent location (9.125494ms)
+✔ editing location preserves country, birthday, names, contacts and personal details (3.151806ms)
+✔ editing basic data keeps secondary names and addresses and never guesses a contact kind (3.58138ms)
+✔ structured contacts display server masks instead of missing data or raw values (1.561441ms)
+✔ editing basic data uses full-profile contacts and preserves them when only personal details change (4.754614ms)
+✔ invalid object contacts or ambiguous primary contacts cannot clear a saved email (1.236237ms)
+✔ basic profile rejects future and impossible birthdays before producing a write payload (1.659518ms)
+✔ birthday validation uses the local calendar day and does not invent requiredness (2.81036ms)
+(node:575942) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registration uses the documented endpoint, envelope and stable key (39.894451ms)
+✔ confirmation and resend are public and transmit the code unchanged (17.919065ms)
+✔ public 401 preserves original error instead of refreshing or redirecting (15.975733ms)
+✔ rate limits and verification errors have safe messages (12.371857ms)
+(node:575948) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CPF has no identification dates while RG retains its own dates (8.251117ms)
+✔ document length follows its definition without prohibiting alphanumeric identifiers (1.337182ms)
+✔ Brazil has all 27 UFs for new drafts; other countries are not given Brazilian states (24.117976ms)
+✔ CPF check digits, repeated digits and malformed input are validated at the field (1.643876ms)
+✔ nationality choices preserve the current selection and exclude other selections (0.740471ms)
+✔ formatting keeps precision, invalid input, zero and international numbers (1.18019ms)
+✔ review distinguishes confirmed uploads from newly selected replacement files (2.841789ms)
+(node:575960) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/clientAssetModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ editing uses an isolated copy and sends the entire ordered property list (5.134892ms)
+✔ removing all sends [] and an omitted draft field preserves the existing list (1.167334ms)
+✔ enforces limit and required bounded names/values before sending (2.574268ms)
+(node:575966) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationDocuments.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CPF resume preserves only the server mask and never submits it as a new CPF (6.100906ms)
+✔ resume displays server mask, issuer, region and dates and only reuses unchanged current evidence (1.756301ms)
+✔ edits or replacement files require a real number and cannot reuse old metadata (1.035125ms)
+✔ file copy preserves receipt identity; a new file is selected, never labeled as sent (1.038272ms)
+✔ other countries, archived records and ambiguous active documents never hydrate (1.193017ms)
+✔ passport selection and date format follow saved server type, never invent front/back mapping (0.527185ms)
+✔ passport resume preserves a different issuing country and changing it invalidates reused evidence (0.860246ms)
+✔ resume restores explicit upload mode from the latest linked evidence, without guessing from count or overwriting chosen files (1.717698ms)
+(node:575972) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationDocuments.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ eight Figma variants keep representative countries explicit without inventing a Canada layout (4.666435ms)
+✔ passport uses exactly number, issuing country, issue date and expiry for every variant (0.796228ms)
+✔ calendar formats distinguish US month/day from day/month and Japanese year/month/day (1.668751ms)
+✔ dates cannot have future issue or expiry earlier than issue; absent required rules are not invented (1.282232ms)
+✔ changing type ignores inactive dates and does not reuse identity values as passport values (1.014567ms)
+✔ variant/type lookup rejects unknown and inherited keys gracefully (0.678741ms)
+✔ file selection preserves one nonempty file and only applies supplied backend limits (0.668741ms)
+✔ draft copies isolate variants and parent edits while retaining File references only in memory (0.696765ms)
+(node:575981) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationEmployment.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the employment draft contains the business fields authorized by design and QA and no invented initial zero (6.218891ms)
+✔ Brazilian currency input preserves cents and grouping without binary floating point (1.243028ms)
+✔ malformed, negative and ambiguous values are rejected rather than rounded or silently coerced (0.865278ms)
+✔ all three monetary fields validate independently and failure preserves the exact draft (1.655222ms)
+✔ free-text occupation is required, employer optional, and both currencies come from the API catalogue (1.325132ms)
+✔ copied drafts preserve user strings and isolate state for navigation (0.58493ms)
+(node:575988) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registration diagnostics retain technical IDs and discard secrets and free text (3.722107ms)
+(node:575989) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:575989) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ review hydrates successful financial data independently from a failed professional read (48.952654ms)
+✔ new contacts use POST and retain IDs on partial failure and retry (14.167869ms)
+✔ failed review reads preserve drafts and report all failed sections together (12.830976ms)
+✔ successful retry clears unavailable state without overwriting hydrated financial edits (7.953047ms)
+✔ an unavailable financial read blocks its editing step without clearing successful occupation (12.538051ms)
+✔ logging in again to the same customer reloads saved data instead of previous-session drafts (8.795653ms)
+✔ an old mounted stage cannot write after logout and a new login to the same customer (9.169915ms)
+✔ new stage 4 writes professional, financial and both preferences before entering documents (10.221003ms)
+✔ server-defaulted currencies do not block professional step or cause a preference write (9.346244ms)
+✔ a financial write failure keeps drafts and retry skips confirmed professional data (6.798996ms)
+✔ a resumed documents deep link returns to stage 4 if professional prerequisites are missing (5.513243ms)
+✔ stage five restores masked document fields and reuses confirmed evidence without writing a masked number (11.263251ms)
+✔ no trusted contact declaration persists and restores on another session (10.01512ms)
+✔ final submission requires explicit truthfulness and sends only the confirmed flag (5.439526ms)
+✔ official profile lock prevents writes and preserves registration drafts (4.334378ms)
+✔ guard consent flag never bypasses actual versioned acceptance (5.504185ms)
+✔ explicit consent saves only legal agreements before submission (5.552012ms)
+✔ a policy version changed after reading requires a fresh acceptance (5.537819ms)
+✔ failed requirements read never submits and keeps review drafts (9.538659ms)
+✔ unconfirmed submission never navigates to success (11.005203ms)
+✔ an already locked submitted registration is never submitted twice (4.463387ms)
+✔ new No PEP registration can enter address step before document access is unlocked (4.179489ms)
+✔ new Holder PEP registration can enter address step before document access is unlocked (5.561071ms)
+✔ new Related PEP registration can enter address step before document access is unlocked (5.408945ms)
+✔ document overview 503 is not treated as an incomplete-profile prerequisite (4.228143ms)
+✔ document overview 403 is not treated as an incomplete-profile prerequisite (3.628059ms)
+✔ deferred document read must succeed after saving address before sending any file (5.676146ms)
+(node:576000) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ personal save maps dates and existing fields while preserving unrelated data without unsupported extras (7.973224ms)
+✔ address creation preserves secondary addresses and does not conflate district with complement (2.376313ms)
+✔ financial save preserves zero absence precision and temporal metadata, rejects implicit currency conversion (1.463447ms)
+✔ professional save preserves metadata and does not invent an occupation (0.809955ms)
+✔ contacts preserve existing relationship and accept new contacts without one (0.934833ms)
+✔ document payload uses the returned schema, real country/type and explicit evidence IDs (1.137736ms)
+✔ catalog uses real countries and existing server values without fake choices (29.89784ms)
+✔ registration write retries an ambiguous failure with the same idempotency key (31.943711ms)
+✔ file retries reuse success and isolate evidence by customer without sending an invented customerId (6.559984ms)
+✔ an address variant without filiation fields preserves existing parents (1.666568ms)
+✔ clearing a personal string uses empty text because the API preserves existing values on null (0.573221ms)
+✔ address resume separates the number and resaving does not duplicate it (2.055199ms)
+✔ address resume keeps commas in the street and recognizes usual number suffixes (0.996687ms)
+✔ address resume leaves ambiguous lines and numbered street names untouched (0.362037ms)
+(node:576000) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ only variants with a separate number field split the API address (0.331788ms)
+✔ professional employer is explicitly editable and preferences preserve all existing metadata (1.364284ms)
+(node:576001) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationPersonal.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ birth date checks leap years, actual calendar dates and the local day boundary (2.963169ms)
+✔ blank fields are not declared mandatory without confirmed rules (3.240731ms)
+✔ catalog readiness requires all four lists without manufacturing options (0.593967ms)
+✔ selections must belong to their supplied catalog and nationality duplicates are rejected (1.484825ms)
+✔ an extra blank nationality is harmless because Figma has no remove action (1.730006ms)
+✔ draft copies preserve exact city and date without sharing lists or adding profile fields (0.900329ms)
+✔ validation preserves draft after failure and does not echo personal data (0.821228ms)
+(node:576008) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationPostalCode.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CEP accepts eight digits with optional hyphen, rejects invalid text without sending a request (5.874505ms)
+✔ lookup fills only the four Figma address fields and preserves number and complement (2.328082ms)
+✔ generic CEP does not erase street or district when the response omits them (0.74161ms)
+✔ not found and unavailable lookup preserve manual data and allow retry (1.124775ms)
+✔ late responses cannot overwrite another CEP or edits made during lookup (0.786093ms)
+✔ unmount or a newer request invalidates old results and old failures (1.972182ms)
+✔ incomplete or mismatched responses never partially fill the address (1.038842ms)
+(node:576008) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ shared legacy lookup sends only CEP without authenticated credentials and bounds request duration (27.547908ms)
+✔ returning to a previously queried CEP after changing it performs a fresh lookup (1.457267ms)
+(node:576020) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationConsentRules.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:576020) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ direct receipt link never claims an unsent registration was sent (18.312719ms)
+✔ receipt survives reload using the actual submitted status (10.054034ms)
+✔ failed receipt read never renders a success confirmation (5.447631ms)
+(node:576022) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationIntegration.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ new international accounts have real state/province choices before an address has been saved (18.913341ms)
+✔ existing regions are preserved and no neighbouring country catalogue is substituted (2.821821ms)
+✔ passport issuing country uses the existing countryId contract independently of residence (1.754923ms)
+(node:576035) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/sessionIsolation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ resume accepts only existing authenticated registration screens without arbitrary destinations (2.453106ms)
+✔ last visited step survives a new login and is isolated by authenticated user (2.055054ms)
+✔ Home and invalid paths never overwrite registration progress and no anonymous progress is stored (0.670822ms)
+✔ explicit safe return takes precedence; corrupted storage and unavailable storage fail safely (0.597062ms)
+(node:576035) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ real authentication restores the same user's stage after logout and login without changing progress (29.871327ms)
+✔ real authentication never sends another account to the previous user's stage (6.623599ms)
+✔ real router records only successful authenticated stage navigation and retains it through Home (6.920852ms)
+✔ expired-session router requires login and preserves only the safe return route (4.139447ms)
+✔ old progress migrates documents to 5 and employment to 4 without changing another account (0.96322ms)
+(node:576042) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationReview.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ review has exactly the five Figma sections without sample data or invented initial values (6.912528ms)
+✔ review explicitly selects fields and never serializes password, codes, tokens or file names (1.03113ms)
+✔ identifier masking never reveals short values in full (0.515715ms)
+✔ review money distinguishes absence from zero and preserves large decimal amounts (0.893435ms)
+✔ opaque catalogue values are replaced by labels or unavailable descriptions (1.130966ms)
+✔ editing a document preserves its selected variant and review does not mutate drafts (5.239708ms)
+✔ absence summarizes the explicit choice and ignores inactive contact drafts (1.170532ms)
+✔ local issue aggregation catches invalid dates, money and missing document sides (2.288661ms)
+✔ failed reads are unavailable rather than not informed, while preserving draft values and Figma sections (1.587053ms)
+✔ review presents authorized professional additions and links to the new business order (1.190688ms)
+(node:576043) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationSteps.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ step one requires only the Figma fields and optional referral may stay blank (4.265249ms)
+✔ residence accepts one known presentation choice without inventing HTTP country IDs (3.512888ms)
+✔ password length, exact confirmation, email and explicit acceptance are validated locally (0.484523ms)
+✔ validation does not mutate input, leak values in errors, or share form state (0.407855ms)
+✔ registration screens ship in homologation builds and preserve the existing registration (22.995386ms)
+(node:576043) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:576065) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationTrustedContacts.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ draft contains only name, phone and explicit absence without relationship or email (3.903882ms)
+✔ an empty step requires a contact or explicit absence (3.094269ms)
+✔ partially entered contacts get independent field errors, including additional rows (1.02173ms)
+✔ absence ignores but preserves edits and restores validation when unchecked (1.234902ms)
+✔ add requires complete rows and never appends repeated empty rows or when absence is selected (1.027879ms)
+✔ international punctuation is preserved without assuming DDI, length, surname count or uniqueness (0.456573ms)
+✔ copies isolate navigation drafts and errors do not echo names or phones (0.590613ms)
+✔ installed source guard and timed regression reject the vulnerable extglobs (69.979415ms)
+✔ audit accepts only mitigated leaf and transitive effects at the original high threshold (1.486864ms)
+✔ new direct high/critical advisories remain blocking, including in an inherited chain (0.392504ms)
+✔ new picomatch advisory, nested install or changed affected range cannot use the mitigation exception (0.375246ms)
+✔ audit errors, missing reports and inconsistent counts fail closed (0.499214ms)
+✔ source verification fails when the installed mitigation is missing or tampered (6.9155ms)
+(node:576078) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a response from the previous login cannot populate the next session (23.176559ms)
+✔ late refresh cannot restore a logged out account or replace a new login (10.32905ms)
+✔ cross-tab login during refresh is preserved even without a local reset (7.529252ms)
+✔ concurrent expired requests share one refresh and retain idempotency keys (5.930871ms)
+✔ failed refresh expires only the current session (6.567476ms)
+✔ same-account refresh preserves in-flight responses and retries late 401 without another refresh (5.687316ms)
+✔ login checks the submitted email and the API identity before entering (5.121279ms)
+✔ a renewed token rejected by the API expires the session instead of stranding the wizard (5.22675ms)
+✔ missing refresh token returns an incomplete registration to login with its step (7.487558ms)
+✔ an expired session on login is cleared without another login redirect (6.719473ms)
+(node:576083) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/walletPresentation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Wallet mapping: currencies, unavailable values, zero and reserved balances passed.
+✔ tests/wallet-presentation.test.mjs (105.699367ms)
+(node:576100) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/walletModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seven currencies retain missing values instead of fabricated zero balances (4.447836ms)
+✔ balance after operation never invents available funds or accepts overdrafts (0.298516ms)
+✔ only active accounts in the selected confirmed currency are eligible (0.299665ms)
+✔ withdrawal requires deposit balance, same-currency account and withdrawal password (0.749601ms)
+✔ transfer directions have distinct settlement rules and no password requirement (0.551813ms)
+✔ deposit respects configured currency minimum without assuming Figma example values (0.601721ms)
+✔ bank picker loads all pages and drops results from a closed context (2.181154ms)
+✔ consolidated total includes patrimony and never sums native currency balances (1.124641ms)
+(node:576105) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/walletModel.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:576105) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ review validates account, currency and balance before asking for password (1.413571ms)
+✔ snapshot freezes reviewed values without password and masks account (16.224527ms)
+✔ changed balance, account or amount invalidates the reviewed operation (0.858972ms)
+✔ first two steps never write; final submit cannot duplicate; success waits for response (72.788099ms)
+✔ failure clears credential, keeps reviewed data and allows retry without false success (11.980824ms)
+✔ changed API balance returns to form and late completion after disposal is ignored (19.705067ms)
+✔ resource reload or error prevents advancing even by keyboard submission (8.956535ms)
+ℹ tests 588
+ℹ suites 0
+ℹ pass 588
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2928.574904

@@ -1,0 +1,40 @@
+(node:573904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:573904) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ review hydrates successful financial data independently from a failed professional read (26.809443ms)
+✔ new contacts use POST and retain IDs on partial failure and retry (6.213656ms)
+✔ failed review reads preserve drafts and report all failed sections together (5.656237ms)
+✔ successful retry clears unavailable state without overwriting hydrated financial edits (6.167028ms)
+✔ an unavailable financial read blocks its editing step without clearing successful occupation (6.483505ms)
+✔ logging in again to the same customer reloads saved data instead of previous-session drafts (6.033979ms)
+✔ an old mounted stage cannot write after logout and a new login to the same customer (5.497925ms)
+✔ new stage 4 writes professional, financial and both preferences before entering documents (6.670713ms)
+✔ server-defaulted currencies do not block professional step or cause a preference write (6.946993ms)
+✔ a financial write failure keeps drafts and retry skips confirmed professional data (6.321912ms)
+✔ a resumed documents deep link returns to stage 4 if professional prerequisites are missing (4.095591ms)
+✔ stage five restores masked document fields and reuses confirmed evidence without writing a masked number (7.196514ms)
+✔ no trusted contact declaration persists and restores on another session (7.131458ms)
+✔ final submission requires explicit truthfulness and sends only the confirmed flag (5.034854ms)
+✔ official profile lock prevents writes and preserves registration drafts (4.773615ms)
+✔ guard consent flag never bypasses actual versioned acceptance (6.082953ms)
+✔ explicit consent saves only legal agreements before submission (4.877332ms)
+✔ a policy version changed after reading requires a fresh acceptance (4.91404ms)
+✔ failed requirements read never submits and keeps review drafts (10.041101ms)
+✔ unconfirmed submission never navigates to success (9.678952ms)
+✔ an already locked submitted registration is never submitted twice (4.273493ms)
+✔ new No PEP registration can enter address step before document access is unlocked (4.284638ms)
+✔ new Holder PEP registration can enter address step before document access is unlocked (4.485713ms)
+✔ new Related PEP registration can enter address step before document access is unlocked (5.480112ms)
+✔ document overview 503 is not treated as an incomplete-profile prerequisite (4.097305ms)
+✔ document overview 403 is not treated as an incomplete-profile prerequisite (4.171615ms)
+✔ deferred document read must succeed after saving address before sending any file (6.534952ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.270642

@@ -1,0 +1,53 @@
+[
+  {
+    "variation": "nao",
+    "steps": [
+      "residence-BR-saved",
+      "personal-saved",
+      "professional-financial-saved",
+      "pep-saved"
+    ],
+    "pepReadback": {
+      "holder": false,
+      "related": false
+    },
+    "addressCount": 0,
+    "country": "BR",
+    "overviewStatus": 403,
+    "overviewCodes": "ProfileIncomplete"
+  },
+  {
+    "variation": "sim",
+    "steps": [
+      "residence-BR-saved",
+      "personal-saved",
+      "professional-financial-saved",
+      "pep-saved"
+    ],
+    "pepReadback": {
+      "holder": true,
+      "related": false
+    },
+    "addressCount": 0,
+    "country": "BR",
+    "overviewStatus": 403,
+    "overviewCodes": "ProfileIncomplete"
+  },
+  {
+    "variation": "familiar",
+    "steps": [
+      "residence-BR-saved",
+      "personal-saved",
+      "professional-financial-saved",
+      "pep-saved"
+    ],
+    "pepReadback": {
+      "holder": false,
+      "related": true
+    },
+    "addressCount": 0,
+    "country": "BR",
+    "overviewStatus": 403,
+    "overviewCodes": "ProfileIncomplete"
+  }
+]

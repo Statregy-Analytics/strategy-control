@@ -1,0 +1,40 @@
+(node:577270) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:577270) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ review hydrates successful financial data independently from a failed professional read (28.415798ms)
+✔ new contacts use POST and retain IDs on partial failure and retry (7.193684ms)
+✔ failed review reads preserve drafts and report all failed sections together (5.83799ms)
+✔ successful retry clears unavailable state without overwriting hydrated financial edits (6.824737ms)
+✔ an unavailable financial read blocks its editing step without clearing successful occupation (7.305732ms)
+✔ logging in again to the same customer reloads saved data instead of previous-session drafts (5.717949ms)
+✔ an old mounted stage cannot write after logout and a new login to the same customer (6.306008ms)
+✔ new stage 4 writes professional, financial and both preferences before entering documents (6.813519ms)
+✔ server-defaulted currencies do not block professional step or cause a preference write (8.012853ms)
+✔ a financial write failure keeps drafts and retry skips confirmed professional data (6.702333ms)
+✔ a resumed documents deep link returns to stage 4 if professional prerequisites are missing (4.291345ms)
+✔ stage five restores masked document fields and reuses confirmed evidence without writing a masked number (8.21091ms)
+✔ no trusted contact declaration persists and restores on another session (7.381498ms)
+✔ final submission requires explicit truthfulness and sends only the confirmed flag (5.434668ms)
+✔ official profile lock prevents writes and preserves registration drafts (4.195864ms)
+✔ guard consent flag never bypasses actual versioned acceptance (4.668934ms)
+✔ explicit consent saves only legal agreements before submission (5.34758ms)
+✔ a policy version changed after reading requires a fresh acceptance (5.458453ms)
+✔ failed requirements read never submits and keeps review drafts (8.691365ms)
+✔ unconfirmed submission never navigates to success (9.965433ms)
+✔ an already locked submitted registration is never submitted twice (4.262287ms)
+✔ new No PEP registration can enter address step before document access is unlocked (4.484503ms)
+✔ new Holder PEP registration can enter address step before document access is unlocked (5.189301ms)
+✔ new Related PEP registration can enter address step before document access is unlocked (5.065408ms)
+✔ document overview 503 is not treated as an incomplete-profile prerequisite (4.287356ms)
+✔ document overview 403 is not treated as an incomplete-profile prerequisite (3.654394ms)
+✔ deferred document read must succeed after saving address before sending any file (4.945159ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 481.213979

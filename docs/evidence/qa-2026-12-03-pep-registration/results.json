@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-03",
+  "cause": "Document overview requested before the residential address exists. Its structured 403 ProfileIncomplete was thrown before ready=true and hid the entire form, including the address that would unlock the read. This is independent of PEP answer.",
+  "accounts": {
+    "created": 3,
+    "emailConfirmed": 3,
+    "loginPassed": 3,
+    "variations": [
+      "No",
+      "Holder",
+      "Related"
+    ],
+    "controlledFictitiousData": true,
+    "registrationVia": "Existing registration/confirmation endpoints; step-1 UI was not the subject of this retest.",
+    "termsAccepted": false,
+    "onboardingSubmitted": false
+  },
+  "liveApi": {
+    "beforeAddress": "3/3 document overview 403 ProfileIncomplete",
+    "afterFictitiousAddress": "3/3 overview 200; PEP answers retained",
+    "reset": "Only the exact fictitious test address was reset to restore original reproduction precondition. 3/3 overview returned 403 again.",
+    "uploads": 0
+  },
+  "browser": {
+    "publishedBefore": "Exact reported empty step-5 card reproduced on HML with No PEP fixture.",
+    "localAfter": "All three fixtures opened complete address/document form in localhost:9010. Back returned to step 4 with each PEP answer and corresponding details restored.",
+    "continue": "No PEP fixture: missing document files rejected without navigation, and step4 Continue returned to usable step5. Holder/Related Continue not submitted in browser; readiness and Back observed.",
+    "sessions": "Fresh login and switching between own test sessions exercised; passage of time and expired-refresh scenario covered by separate regression tests, not a live aged browser session.",
+    "originalQaAccount": "Not accessed or modified."
+  },
+  "fix": {
+    "formGate": "Only explicit ProfileIncomplete from overview is deferred. Other errors are not treated as success.",
+    "writeOrder": "Save address, then successfully reread overview before any upload/reuse. Failed reread keeps draft and prevents navigation/upload.",
+    "fallback": "Read error no longer always blames country; existing Back action remains available in fallback.",
+    "design": "No new fields or actions; reuse existing form and Back action."
+  },
+  "quality": {
+    "fullSuite": {
+      "passed": 588,
+      "failed": 0
+    },
+    "targetedFlow": {
+      "passed": 27,
+      "failed": 0
+    },
+    "lint": "passed",
+    "build": "passed",
+    "testHarness": "Initialize import.meta.env.DEV in route VM tests; existing dev-only route previously made harness fail."
+  },
+  "publication": {
+    "published": false,
+    "reason": "Existing CI upload permission failure and unresolved source alignment of manual Nov27 release. Current fix remains in existing worktree; own patch recorded separately without staging unrelated in-progress code."
+  },
+  "limits": [
+    "No documents uploaded and no final submission or terms acceptance.",
+    "Brazil tested; other residence variants not approved by this reproduction.",
+    "No claim of full Figma comparison or all QA items resolved."
+  ]
+}

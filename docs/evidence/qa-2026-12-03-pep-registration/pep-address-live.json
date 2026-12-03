@@ -1,0 +1,29 @@
+[
+  {
+    "variation": "nao",
+    "steps": [
+      "fictitious-address-saved"
+    ],
+    "addressCount": 1,
+    "pepPreserved": true,
+    "overviewStatus": 200
+  },
+  {
+    "variation": "sim",
+    "steps": [
+      "fictitious-address-saved"
+    ],
+    "addressCount": 1,
+    "pepPreserved": true,
+    "overviewStatus": 200
+  },
+  {
+    "variation": "familiar",
+    "steps": [
+      "fictitious-address-saved"
+    ],
+    "addressCount": 1,
+    "pepPreserved": true,
+    "overviewStatus": 200
+  }
+]
