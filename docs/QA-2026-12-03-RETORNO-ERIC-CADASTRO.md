@@ -56,3 +56,11 @@ O bloqueio de deploy descrito acima foi resolvido. Reparado acesso do grupo depl
 Reteste publicado nas três contas PEP: formulário de etapa5 disponível; Voltar retorna à etapa4 com seleção e dados de PEP restaurados. Na Não PEP, Continuar da etapa4 voltou à etapa5 e, após Sair e novo login em `/login` sem `next`, o cadastro retomou automaticamente etapa5 com os botões disponíveis. Sem envio de arquivos, envio final ou aceite de termos. A sessão envelhecida da conta original e todos os países continuam fora desta validação.
 
 [Proveniência, capturas e limites finais](evidence/qa-2026-12-03-portal-deploy/results.json). Panorama mantido: 279 estados, 275 prontos, 4 em revalidação, 0 itens de implementação nova registrados; implementação existente 100%, prontos 98,6%. Esses números não significam que todos os novos apontamentos do QA foram homologados.
+
+## Feedback de espera do cadastro — publicado em 03/12/2026
+
+A pedido do usuário, adicionado o carregamento existente do Quasar durante consultas, gravações e transições do cadastro. Mensagens por operação (Carregando cadastro, Carregando seus dados, Salvando seus dados, confirmação/abertura da conta), sem novos campos ou ações. Escopo restrito ao cadastro; grupos e tokens independentes impedem um callback antigo de fechar a espera de outra operação. Finally/desmontagem liberam o feedback após erro ou saída.
+
+Commit `75eb45f1fbc6a20a9fe12970da6f50c6c46df09e`. [CI e publicação concluídas](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47140694483), com 594 testes, lint/build e auditoria aprovados. HTML público, servidor e build com o mesmo hash. Reteste publicado em aba própria: Voltar da etapa6 exibiu overlay durante a espera; etapa5 abriu e o overlay saiu, com botão Voltar habilitado. Aba original do usuário não foi recarregada nem alterada, para preservar seu preenchimento.
+
+[Evidências e limites](evidence/qa-2026-12-03-registration-loading/results.json). Sem reenviar arquivos, criar outra conta ou aceitar termos nesta rodada. Status do inventário mantidos: 279 estados; 275 prontos, 4 em revalidação e 0 sem implementação registrada. Implementação existente 100%, sem homologação integral concluída.

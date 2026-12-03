@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-03",
+  "commit": "75eb45f1fbc6a20a9fe12970da6f50c6c46df09e",
+  "scope": "Registration only; existing Quasar Loading plugin/group and primary/dark/white colors. Indeterminate spinner and operation message; no fields or actions added. User explicitly requested loading feedback for latency.",
+  "implementation": [
+    "Initial registration reads, all stage3–7 save operations and route authorization during registration transitions.",
+    "Account creation, email-code confirmation and post-confirmation login.",
+    "150ms delay avoids flashing for fast operations; saves have message priority over overlapping navigation/reads.",
+    "Independent tokens prevent one operation hiding another; only own Quasar group is hidden.",
+    "finally and unmount cleanup restore interface after success, failure or disposal.",
+    "Existing busy guards, idempotent writes and data preservation retained."
+  ],
+  "tests": {
+    "allPassed": 594,
+    "allFailed": 0,
+    "targetedPassed": 42,
+    "lint": "passed",
+    "build": "passed",
+    "diff": "passed"
+  },
+  "localBrowser": {
+    "transition": "Stage6 Back displayed Carregando cadastro… overlay during pending route authorization.",
+    "completion": "Stage5 loaded, overlay absent and Back enabled; no data saved or files sent."
+  },
+  "limits": [
+    "No deliberate backend latency injection.",
+    "No new registration/email confirmation submitted for this loading-only change.",
+    "No document reupload or final submission performed.",
+    "Existing pending full-frame QA items remain separate; no inventory promotion solely for this feedback."
+  ],
+  "publication": {
+    "success": true,
+    "run": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47140694483",
+    "publicHashMatchesBuildAndServer": true
+  },
+  "publishedBrowser": {
+    "transition": "Own background tab on stage6: Back displayed Carregando cadastro… overlay while route verification awaited backend.",
+    "completion": "Destination stage5 form available; overlay removed and Back enabled. No write or document upload performed; user’s original side-panel tab preserved."
+  },
+  "previousFunctionalEvidence": {
+    "6:25690": "docs/evidence/qa-2026-12-03-portal-deploy/results.json"
+  }
+}

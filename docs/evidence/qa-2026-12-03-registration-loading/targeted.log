@@ -1,0 +1,64 @@
+(node:623192) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationFailure.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:623192) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ review hydrates successful financial data independently from a failed professional read (27.055728ms)
+✔ new contacts use POST and retain IDs on partial failure and retry (6.828401ms)
+✔ failed review reads preserve drafts and report all failed sections together (6.66457ms)
+✔ successful retry clears unavailable state without overwriting hydrated financial edits (7.27311ms)
+✔ an unavailable financial read blocks its editing step without clearing successful occupation (4.596984ms)
+✔ logging in again to the same customer reloads saved data instead of previous-session drafts (5.319899ms)
+✔ an old mounted stage cannot write after logout and a new login to the same customer (5.04021ms)
+✔ new stage 4 writes professional, financial and both preferences before entering documents (9.554664ms)
+✔ server-defaulted currencies do not block professional step or cause a preference write (4.739208ms)
+✔ a financial write failure keeps drafts and retry skips confirmed professional data (5.751378ms)
+✔ a resumed documents deep link returns to stage 4 if professional prerequisites are missing (4.563605ms)
+✔ stage five restores masked document fields and reuses confirmed evidence without writing a masked number (8.981651ms)
+✔ no trusted contact declaration persists and restores on another session (4.575065ms)
+✔ final submission requires explicit truthfulness and sends only the confirmed flag (6.266146ms)
+✔ official profile lock prevents writes and preserves registration drafts (5.331799ms)
+✔ guard consent flag never bypasses actual versioned acceptance (5.237167ms)
+✔ explicit consent saves only legal agreements before submission (10.126878ms)
+✔ a policy version changed after reading requires a fresh acceptance (9.101051ms)
+✔ failed requirements read never submits and keeps review drafts (4.702997ms)
+✔ unconfirmed submission never navigates to success (4.981954ms)
+✔ an already locked submitted registration is never submitted twice (5.231881ms)
+✔ new No PEP registration can enter address step before document access is unlocked (4.769172ms)
+✔ new Holder PEP registration can enter address step before document access is unlocked (4.888986ms)
+✔ new Related PEP registration can enter address step before document access is unlocked (4.005973ms)
+✔ document overview 503 is not treated as an incomplete-profile prerequisite (4.608504ms)
+✔ document overview 403 is not treated as an incomplete-profile prerequisite (5.085288ms)
+✔ deferred document read must succeed after saving address before sending any file (6.299975ms)
+✔ slow registration load keeps feedback active and releases it on component disposal (4.093389ms)
+✔ failed registration write closes feedback and restores usable buttons without navigating (5.472773ms)
+(node:623198) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/registrationLoadingState.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ overlapping save, navigation and destination read keep loading until the last operation finishes (1.030498ms)
+✔ late duplicate completion cannot hide a new operation (0.280306ms)
+✔ rejected work releases loading through finally (0.511191ms)
+(node:623199) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/jorgenunes/Projetos/Strategy-analytics-v2/src/services/sessionIsolation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/jorgenunes/Projetos/Strategy-analytics-v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ resume accepts only existing authenticated registration screens without arbitrary destinations (1.494333ms)
+✔ last visited step survives a new login and is isolated by authenticated user (1.232158ms)
+✔ Home and invalid paths never overwrite registration progress and no anonymous progress is stored (0.260889ms)
+✔ explicit safe return takes precedence; corrupted storage and unavailable storage fail safely (0.30428ms)
+✔ real authentication restores the same user's stage after logout and login without changing progress (13.846672ms)
+(node:623199) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ real authentication never sends another account to the previous user's stage (3.574248ms)
+✔ real router records only successful authenticated stage navigation and retains it through Home (3.527067ms)
+✔ expired-session router requires login and preserves only the safe return route (2.718385ms)
+✔ old progress migrates documents to 5 and employment to 4 without changing another account (0.532923ms)
+✔ registration route validation holds feedback until the guard resolves (3.248766ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 336.963679
