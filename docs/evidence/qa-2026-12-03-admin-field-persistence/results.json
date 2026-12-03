@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-03",
+  "customer": "Teste QA PEP familiar",
+  "environment": {
+    "admin": "https://admin.strategyanalytics.com.br",
+    "client": "https://hml.strategyanalytics.com.br"
+  },
+  "editableUiFields": 23,
+  "persistedUiFields": 23,
+  "readonlyFieldsApiProbes": 7,
+  "readonlyFieldsApiProbesPassed": 7,
+  "fields": [
+    {
+      "field": "Nome completo",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim; nome legal do perfil"
+    },
+    {
+      "field": "Data de nascimento",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "E-mail principal",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim, mascarado"
+    },
+    {
+      "field": "Celular",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim durante teste; arquivado continua indevidamente no Admin"
+    },
+    {
+      "field": "Telefone secundário",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim durante teste; arquivado continua indevidamente nas duas telas"
+    },
+    {
+      "field": "País do endereço residencial",
+      "adminUi": "Sim, Austrália confirmada por teclado",
+      "adminReadback": "Sim (AU)",
+      "clientReadback": "Sim (AU)",
+      "clientUi": "Sem campo equivalente no perfil; preferências continuam BR"
+    },
+    {
+      "field": "Endereço / número",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "Complemento",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "Bairro",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "Município",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "UF",
+      "adminUi": "Sim, SP confirmado com Enter",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "CEP",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "Profissão / ocupação",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim"
+    },
+    {
+      "field": "Empresa / empregador",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sem campo equivalente no layout consultado"
+    },
+    {
+      "field": "Renda familiar",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim: 7.200 no teste"
+    },
+    {
+      "field": "Renda individual",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim: 6.100 no teste"
+    },
+    {
+      "field": "Patrimônio declarado",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim: 8.300 no teste"
+    },
+    {
+      "field": "Usuário (nome de exibição)",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Só após novo login em auth/me",
+      "clientUi": "Nome de usuário e nome legal são dados diferentes"
+    },
+    {
+      "field": "Moeda principal",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim: EUR no teste"
+    },
+    {
+      "field": "Moeda secundária",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim: BRL no teste"
+    },
+    {
+      "field": "Idioma",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Sim no seletor; não certifica tradução de todo o site"
+    },
+    {
+      "field": "Fuso horário",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Seletor UTC correto, relógio continua UTC-3"
+    },
+    {
+      "field": "Tema",
+      "adminUi": "Sim",
+      "adminReadback": "Sim",
+      "clientReadback": "Sim",
+      "clientUi": "Paleta do portal não acompanha Light/Dark da API"
+    }
+  ],
+  "restoration": {
+    "date": "2026-12-03",
+    "checks": {
+      "professional": true,
+      "financial": true,
+      "preferences": true,
+      "activeContacts": true,
+      "names": true,
+      "birthDate": true,
+      "personalDetails": true,
+      "addressesBusinessFields": true,
+      "accountSecurity": true
+    },
+    "note": "Comparacao de valores; historico e contatos arquivados mantidos. Campos vazios restaurados com string vazia; timestamps de atualizacao/declaracao gerados pela API nao sao comparados."
+  },
+  "limitations": [
+    "Compliance: observacao isolada bloqueada na validacao local; nenhuma escrita HTTP.",
+    "Sem alteracao de senha, 2FA, status, documentos ou operacoes financeiras.",
+    "Diagnostico; nenhum codigo de produto alterado ou deploy realizado."
+  ],
+  "findings": [
+    "F1 Admin exibe contatos Archived",
+    "F2 Cliente exibe telefone secundario Archived",
+    "F3 Relogio nao aplica timeZoneId",
+    "F4 Paleta nao vinculada ao theme da API",
+    "F5 Sete campos pessoais readonly com API disponivel"
+  ],
+  "contractQuestions": [
+    "Nome auth/me desatualizado na sessao existente, correto apos novo login",
+    "Pais do endereco AU e pais nas preferencias BR",
+    "null preserva e string vazia limpa fuso e nomes dos pais"
+  ]
+}

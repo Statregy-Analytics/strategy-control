@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-03",
+  "account": "Teste QA PEP familiar",
+  "resolved": [
+    "F1",
+    "F2",
+    "F3",
+    "F5"
+  ],
+  "pendingDecisions": [
+    "F4: correspondencia do tema Light/Dark/System com as paletas aprovadas",
+    "pais do endereco versus pais das preferencias",
+    "projecao do nome em auth/me na sessao existente"
+  ],
+  "apiAfterUiSaves": {
+    "gender": true,
+    "maritalStatus": true,
+    "birthCountry": true,
+    "nationalities": true,
+    "birthCity": true,
+    "motherName": true,
+    "fatherName": true,
+    "pepPreserved": true,
+    "activeContactsUnchanged": true
+  },
+  "restoration": {
+    "gender": true,
+    "maritalStatus": true,
+    "nationalityCountryIds": true,
+    "birthCountryId": true,
+    "birthCity": true,
+    "motherName": true,
+    "fatherName": true,
+    "isPoliticallyExposed": true,
+    "isRelatedToPoliticallyExposedPerson": true,
+    "politicalExposure": true,
+    "automaticTimezoneRestored": true,
+    "activeContactsUnchanged": true
+  },
+  "browser": {
+    "published": true,
+    "textFields": [
+      {
+        "field": "Cidade de nascimento",
+        "reopened": true
+      },
+      {
+        "field": "Nome da mãe",
+        "reopened": true
+      },
+      {
+        "field": "Nome do pai",
+        "reopened": true
+      }
+    ],
+    "clientDisplay": {
+      "Celular": "Não informado",
+      "Celular Secundário": "Não informado",
+      "Estado Civil": "Casado(a)",
+      "Gênero": "Outro",
+      "Nacionalidade": "Brazil, Australia",
+      "Naturalidade (Cidade, UF)": "Cidade QA reteste",
+      "Nome Completo da Mãe": "Mae Ficticia QA reteste",
+      "Nome Completo do Pai": "Pai Ficticio QA reteste"
+    },
+    "utcClock": "QUI 16:50:47",
+    "clientTimezoneSelection": {
+      "clock": "QUI 16:50:54",
+      "feedback": "Salvando preferências…"
+    },
+    "clientTimezoneAfterSave": {
+      "clock": "QUI 13:51:15",
+      "feedback": "",
+      "timezone": "Brasília (GMT-3)"
+    },
+    "restoredClient": {
+      "Celular": "Não informado",
+      "Celular Secundário": "Não informado",
+      "Estado Civil": "Solteiro(a)",
+      "Gênero": "Feminino",
+      "Nacionalidade": "Brazil",
+      "Naturalidade (Cidade, UF)": "Cidade Fictícia QA",
+      "Nome Completo da Mãe": "Não informado",
+      "Nome Completo do Pai": "Não informado"
+    },
+    "finalClient": {
+      "archivedSecondaryAbsent": true,
+      "clock": "QUI 13:52:36",
+      "parentsCleared": true
+    },
+    "finalAdmin": {
+      "contacts": {
+        "CELULAR": "Não informado",
+        "TELEFONE SECUNDÁRIO": "Não informado"
+      },
+      "archivedPhonesAbsent": true
+    }
+  },
+  "quality": {
+    "adminTests": {
+      "passed": 500,
+      "failed": 0
+    },
+    "clientTests": {
+      "passed": 596,
+      "failed": 0
+    },
+    "lint": "passed in both projects",
+    "build": "passed in both projects; size warnings",
+    "securityAudit": "passed in both projects; Admin cross-spawn updated 7.0.6 -> 7.1.0; no bypass"
+  },
+  "deployment": {
+    "admin": "qa-20261203-pep-9aacc06a",
+    "adminPatchCommit": "9aacc06a0d50049348e81c223e563dd04cbd572a",
+    "adminPatchBranch": "codex/pep-profile-persistence",
+    "clientCommit": "abab0d2ac2b912702413d15d65bd85656309cf82",
+    "clientRun": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47156460850",
+    "publicHtmlMatchesValidatedBuild": {
+      "admin": true,
+      "client": true
+    }
+  },
+  "limits": [
+    "Document approval, compliance analysis, credentials and financial actions were not changed.",
+    "Birth country has no corresponding client read-only field; API confirmed AU during test.",
+    "No automatic mapping of themes or residence country was invented.",
+    "Existing Admin manual-release baseline preserved; branch contains only this task patch, without committing unrelated dirty work."
+  ],
+  "nullResponseCoverage": "Empty/null contacts and missing personal details covered by assertions; no extra controls.",
+  "finalReleaseSmoke": {
+    "admin": true,
+    "client": true,
+    "editor": true,
+    "unchangedSaveDisabled": true
+  }
+}
