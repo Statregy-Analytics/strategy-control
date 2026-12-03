@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-03",
   "baseline": "docs/evidence/qa-2026-11-16-inventory/classification.json",
   "baselineSha256": "26c2a433d27898a864d7f1a0091a8aa30f218751b023914037090ae0d8652c26",
   "unit": "Frames/estados independentes do Figma, não rotas nem horas",
@@ -11,12 +11,12 @@
   },
   "metrics": {
     "total": 279,
-    "done": 262,
-    "validation": 14,
-    "adjustment": 3,
-    "implemented": 276,
-    "implementedPercent": 98.9,
-    "readyPercent": 93.9
+    "done": 277,
+    "validation": 2,
+    "adjustment": 0,
+    "implemented": 279,
+    "implementedPercent": 100,
+    "readyPercent": 99.3
   },
   "withoutLinkedFigmaReference": {
     "count": 13,
@@ -205,9 +205,10 @@
       ],
       "evidence": [
         "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md",
-        "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json"
+        "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
+        "docs/evidence/qa-2026-11-27-histories-fixed/results.json"
       ],
-      "browser": "histórica; não repetida em 16/11",
+      "browser": "27/11: cabeçalho do perfil refletiu Prospect → Ativo após Compliance OK com RG aprovado; persistiu após recarga e manteve Ativo com Compliance Pendente. Escopo funcional, sem nova aprovação visual integral. Ordem inversa também aprovada: Compliance OK antes da aprovação do RG manteve Prospect; aprovar RG disparou Ativo, persistido após recarga. Correção de autoria retestada: eventos antigos de Compliance mostram Local Admin.",
       "historicalCategory": "Bloqueio backend"
     },
     {
@@ -529,14 +530,15 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Composição e dados reais presentes; UpdateCustomerRequest ainda só kind/birthDate. Escrita pessoal adicional e PEP/observação não são concluídos pela leitura da ficha.",
+      "reason": "Sete campos existentes editaveis no Admin com PATCH real, PEP preservado e restauracao testada; contatos Archived filtrados. Revalidado publicado com PEP familiar.",
       "sources": [
         "src/pages/DataManagement/ClientDetailPage.vue",
         "src/services/clientSectionModel.js"
       ],
       "evidence": [
         "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md",
-        "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json"
+        "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
+        "docs/evidence/qa-2026-12-03-profile-corrections/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -669,14 +671,15 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "Leitura, expansão/recolhimento, vazio e revisão com motivo implementados; este estado visual não certifica a regra de contagem/versões da API.",
+      "reason": "25/11: reteste publicado com conta nova, frente/verso e Arquivo único fictícios. Admin apresentou os conjuntos, aprovou ambos e portal refletiu aprovação após recarga; downloads íntegros. Arquivo único corrigido/publicado no portal e retomada sem reupload validada. Não comprova atomicidade sob falha ou concorrência.",
       "sources": [
         "src/components/Clients/ClientDocumentsPanel.vue",
         "src/pages/DataManagement/ClientDetailPage.vue"
       ],
       "evidence": [
         "docs/QA-2026-10-19-APROVACAO-DOCUMENTOS.md",
-        "docs/QA-2026-11-12-REVISAO-CONSOLIDADA-FRONT.md"
+        "docs/QA-2026-11-12-REVISAO-CONSOLIDADA-FRONT.md",
+        "docs/QA-2026-11-25-RETESTE-ERIC.md"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -1169,6 +1172,7 @@
         "docs/evidence/qa-2026-11-18-contract-selection/results.json"
       ],
       "browser": "parcial histórica; revisão integral pendente",
+      "lastReviewResult": "21/11: cards/lista e navegação de rascunho/contrato criado conferidos após deploy 05db743. Capital Atual e Operações Intradiárias sem valor disponível na massa; não homologados os estados positivos desses dados. Matriz: docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md.",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -1195,6 +1199,7 @@
         "docs/evidence/qa-2026-11-18-contract-selection/results.json"
       ],
       "browser": "parcial histórica; revisão integral pendente",
+      "lastReviewResult": "21/11: cards/lista e navegação de rascunho/contrato criado conferidos após deploy 05db743. Capital Atual e Operações Intradiárias sem valor disponível na massa; não homologados os estados positivos desses dados. Matriz: docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md.",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -1211,12 +1216,13 @@
         "designer",
         "backend"
       ],
-      "reason": "Rascunho/retomada testados. Falta desenho da distribuição após CT05 e modelo de importação. Estratégia/tipos de upload também têm lacunas HTTP; não há aprovação do cadastro integral.",
+      "reason": "Criação comparada; quatro áreas de documentos visíveis e desabilitadas antes de salvar o rascunho.",
       "sources": [
         "src/pages/Contracts/ContractsPage.vue"
       ],
       "evidence": [
-        "docs/QA-2026-11-13-CONTRATOS-CT04-CT07.md"
+        "docs/QA-2026-11-13-CONTRATOS-CT04-CT07.md",
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio designer/produto"
@@ -1235,12 +1241,13 @@
         "designer",
         "backend"
       ],
-      "reason": "Rascunho/retomada testados. Falta desenho da distribuição após CT05 e modelo de importação. Estratégia/tipos de upload também têm lacunas HTTP; não há aprovação do cadastro integral.",
+      "reason": "Seletor de clientes comparado; seleção exige capital inicial e não cria vínculo nesta revisão.",
       "sources": [
         "src/pages/Contracts/ContractsPage.vue"
       ],
       "evidence": [
-        "docs/QA-2026-11-13-CONTRATOS-CT04-CT07.md"
+        "docs/QA-2026-11-13-CONTRATOS-CT04-CT07.md",
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio designer/produto"
@@ -1282,13 +1289,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Leitura, histórico e edição dos dados suportados testados; posição/performance/operações e composição estratégica não estão concluídas na API registrada.",
+      "reason": "Resumo, cards de participantes e documentos comparados; indicadores sem projeção HTTP continuam indisponíveis.",
       "sources": [
         "src/components/Finance/ContractSections.vue"
       ],
       "evidence": [
         "docs/QA-2026-11-13-CONTRATOS-CT04-CT07.md",
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -1306,13 +1314,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Leitura, histórico e edição dos dados suportados testados; posição/performance/operações e composição estratégica não estão concluídas na API registrada.",
+      "reason": "Lista de participantes, percentuais, ações e dados indisponíveis conferidos.",
       "sources": [
         "src/components/Finance/ContractSections.vue"
       ],
       "evidence": [
         "docs/QA-2026-11-13-CONTRATOS-CT04-CT07.md",
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -1330,7 +1339,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "CT09 seleção inicial do participante comparado com contexto completo/screenshot e testado no navegador local e publicado. Dados ausentes e escrita financeira do item138 continuam explícitos; nenhum sucesso simulado.",
+      "reason": "Inclusão integrada com contribuições e senha. Navegação/seleção de carteira/valor retestadas em 24/11; envio real depende de capital atual e índice válidos, ausentes na massa consultada.",
       "sources": [
         "src/components/Contracts/ContractParticipantDialog.vue",
         "src/components/Contracts/ContractWorkspace.vue"
@@ -1338,9 +1347,9 @@
       "evidence": [
         "docs/QA-2026-11-13-CONTRATOS-CT04-CT07.md",
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ct09--inclusão-de-participante-no-contrato-existente-1511",
-        "docs/evidence/qa-2026-11-18-contract-selection/results.json"
+        "docs/QA-2026-11-24-CONTRACT-INTEGRATIONS.md"
       ],
-      "browser": "parcial histórica; revisão integral pendente",
+      "browser": "24/11: conferido em homologação após deploy ede7498; evidências em docs/evidence/qa-2026-11-24-contract-integrations/results.json. Inclusão final e download direto não aprovados.",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -1399,21 +1408,21 @@
       "link": "[1484:73658](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73658)",
       "counted": true,
       "group": "C03",
-      "category": "Ajuste de front",
-      "front": "adjustment",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "designer",
         "backend"
       ],
-      "reason": "Usuário apontou o botão solto Adicionar operação (1484:69938) como possível abertura do CT12 e vai confirmar posição/vínculo com Éric. Candidato registrado; não criada ação em local presumido. Conexão do modal e integração operacional continuam pendentes.",
+      "reason": "Modal e seleção LONG/SHORT conferidos. Registro depende de contrato HTTP; nenhuma operação enviada.",
       "sources": [
         "src/components/Finance/ContractSections.vue"
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
-        "docs/evidence/qa-2026-11-19-scope-clarification/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
-      "browser": "histórica; não repetida em 16/11",
+      "browser": "24/11: interações no navegador local e abertura conferida em homologação após deploy 8e289dd (pipeline 45412663258). CO05 também confirmou título e índice publicados. Nenhuma operação financeira ou comunicado enviado.",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -1477,13 +1486,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Composição disponível e testes registrados; exportação/edição de vínculo e campos/remoção de dívida não são cobertos pelo contrato atual documentado. Status de dívida também requer mapeamento de produto.",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
       "sources": [
         "src/components/Finance/ContractSections.vue",
         "src/services/contractDebtModel.js"
       ],
       "evidence": [
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/evidence/qa-2026-11-27-compliance-debts/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -1501,13 +1511,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Composição disponível e testes registrados; exportação/edição de vínculo e campos/remoção de dívida não são cobertos pelo contrato atual documentado. Status de dívida também requer mapeamento de produto.",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
       "sources": [
         "src/components/Finance/ContractSections.vue",
         "src/services/contractDebtModel.js"
       ],
       "evidence": [
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/evidence/qa-2026-11-27-compliance-debts/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -1525,13 +1536,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Composição disponível e testes registrados; exportação/edição de vínculo e campos/remoção de dívida não são cobertos pelo contrato atual documentado. Status de dívida também requer mapeamento de produto.",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
       "sources": [
         "src/components/Finance/ContractSections.vue",
         "src/services/contractDebtModel.js"
       ],
       "evidence": [
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/evidence/qa-2026-11-27-compliance-debts/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -1549,13 +1561,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Composição disponível e testes registrados; exportação/edição de vínculo e campos/remoção de dívida não são cobertos pelo contrato atual documentado. Status de dívida também requer mapeamento de produto.",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
       "sources": [
         "src/components/Finance/ContractSections.vue",
         "src/services/contractDebtModel.js"
       ],
       "evidence": [
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/evidence/qa-2026-11-27-compliance-debts/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -1573,13 +1586,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Composição disponível e testes registrados; exportação/edição de vínculo e campos/remoção de dívida não são cobertos pelo contrato atual documentado. Status de dívida também requer mapeamento de produto.",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
       "sources": [
         "src/components/Finance/ContractSections.vue",
         "src/services/contractDebtModel.js"
       ],
       "evidence": [
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/evidence/qa-2026-11-27-compliance-debts/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -1598,14 +1612,15 @@
         "designer",
         "backend"
       ],
-      "reason": "Ativo bolsa e vínculos documentais testados; cripto/abertura de inclusão precisam da definição registrada. Tipos do contrato, PATCH do vínculo e exportação Excel/PDF continuam separados.",
+      "reason": "Upload direto e visualização de arquivo fictício comprovados em 24/11. Download direto falhou ao buscar URL temporária; causa de rede/armazenamento ainda precisa confirmação.",
       "sources": [
         "src/components/Finance/ContractSections.vue"
       ],
       "evidence": [
-        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual"
+        "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#contratos--contraste-e-estados-expandidos-rodada-atual",
+        "docs/QA-2026-11-24-CONTRACT-INTEGRATIONS.md"
       ],
-      "browser": "histórica; não repetida em 16/11",
+      "browser": "24/11: conferido em homologação após deploy ede7498; evidências em docs/evidence/qa-2026-11-24-contract-integrations/results.json. Inclusão final e download direto não aprovados.",
       "historicalCategory": "Bloqueio designer/produto"
     },
     {
@@ -2406,12 +2421,12 @@
       "link": "[1484:82147](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-82147)",
       "counted": true,
       "group": "L01",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
-        "designer"
+        "backend"
       ],
-      "reason": "Tabelas oficiais/simuladas corrigidas e testadas com séries controladas e indisponíveis. O frame denominado Ao Lado mostra tabelas empilhadas; esclarecer relação com o controle antes de concluir a comparação do estado inteiro.",
+      "reason": "Revisão visual local em 25/11: Tabelas oficial e simulada empilhadas conforme desenho, preservando rolagem horizontal. Integrações HTTP permanecem separadas. Publicado e conferido em 25/11: Ao Lado mantém tabelas empilhadas, sem gravação de parâmetros. Valores operacionais indisponíveis na massa atual.",
       "sources": [
         "src/components/Workspaces/LogicWorkspace.vue",
         "src/components/Workspaces/LogicPerformance.vue"
@@ -2419,10 +2434,9 @@
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#lógicas--estados-de-performance-e-simulação",
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-19-contract-request/results.json"
+        "docs/evidence/qa-2026-11-25-visual14/publication/results.json"
       ],
-      "browser": "Não repetido nesta rodada; revisão da classificação e evidências anteriores.",
-      "lastReviewResult": "Dúvida de composição Ao Lado versus tabelas empilhadas é do desenho; não classificar como defeito comprovado da API. Evidência anterior das tabelas preservada.",
+      "browser": "parcial histórica; frame integral pendente",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -2514,7 +2528,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "P01 comparado com os filhos completos: cabeçalho/carteiras, solicitações em cards, cinco filtros, histórico e paginação; vazio/loading/erro/repetição independentes, navegação e responsividade testados. Dados ausentes não impedem a composição do frontend.",
+      "reason": "Correção específica comprovada no ambiente publicado: extrato global inicia sem card selecionado; saque permite conta antiga sem moeda e avança ao resumo/senha. Não aprova envio final do saque nem todos os subtipos de transação.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -2522,7 +2536,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-18-transaction-directory/results.json"
+        "docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -2652,12 +2666,12 @@
       "link": "[1484:86740](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-86740)",
       "counted": true,
       "group": "T03",
-      "category": "Ajuste de front",
+      "category": "Revalidação bloqueada — designer/produto",
       "front": "validation",
       "blockers": [
         "designer"
       ],
-      "reason": "A referência recuperada contém apenas título e superfície vazia de prancha, sem estados ou tela de produto. Não criar página nem aprovar um estado inexistente; esclarecer enquadramento do frame no inventário com designer. Os cards reais foram concluídos no P01.",
+      "reason": "Referência recuperada em 03/12 continua somente com título EC01 e contorno vazio, sem componente de solicitação pendente. Não há desenho suficiente para aprovar a comparação visual; nenhuma tela inventada. Depende de completar/indicar referência pelo designer.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -2665,10 +2679,9 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-12-03-last-three/results.json"
       ],
-      "browser": "Não repetido nesta rodada; revisão da classificação e evidências anteriores.",
-      "lastReviewResult": "A referência recuperada contém apenas título e superfície vazia de prancha, sem estados ou tela de produto. Não criar página nem aprovar um estado inexistente; esclarecer enquadramento do frame no inventário com designer. Os cards reais foram concluídos no P01.",
+      "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -3085,12 +3098,10 @@
       "link": "[1484:86920](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-86920)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "V02 Total/Cards comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
+      "blockers": [],
+      "reason": "Carteira Total em cards comparada, moedas e consolidado sem zeros inventados.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3098,7 +3109,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-18-wallet-cards/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3111,13 +3122,10 @@
       "link": "[1484:87711](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-87711)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "reason": "V05: lista Depósito comparada, com máscara recebida, ID, moedas, saldo, tipo/horário da última movimentação e badges. Extrato real do Éric abriu no destino correto; contagem total não é inferida da coleção recentMovements. Estados vazios/erro e celular corrigidos e testados.",
+      "blockers": [],
+      "reason": "Depósito em lista: moeda/saldo juntos e consolidado separado.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3125,7 +3133,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3138,12 +3146,10 @@
       "link": "[1484:88127](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-88127)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "V06 Patrimônio/Cards comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
+      "blockers": [],
+      "reason": "Patrimônio em cards comparado; valores atuais ausentes não inferidos dos declarados.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3151,7 +3157,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-18-wallet-cards/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3164,13 +3170,10 @@
       "link": "[1484:88727](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-88727)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "reason": "V07: lista Patrimônio comparada, com contagem, declaração, slots de valor atual/valorização/variação e olho direto. Consulta de bens usa a moeda persistida, sem criar campos/ações. Dados de mercado e projeção do filtro de tipos permanecem indisponíveis na fonte agregada atual.",
+      "blockers": [],
+      "reason": "Patrimônio em lista: valores por moeda, declarado, consolidado e valorização; bens com texto limitado.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3178,7 +3181,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3191,13 +3194,10 @@
       "link": "[1484:89127](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-89127)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "reason": "V03: lista Total comparada ao contexto completo, com tipo, cliente/IDs, moedas, status, vínculos e olho direto. Busca, filtros, paginação, valores indisponíveis e cotação real testados localmente e publicados; projeções agregadas incompletas e exportação global seguem explícitas.",
+      "blockers": [],
+      "reason": "Total em lista: saldo por moeda e consolidado, ações e vínculos preservados.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3205,7 +3205,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3218,12 +3218,10 @@
       "link": "[1484:89697](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-89697)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "V04 Depósito/Cards comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
+      "blockers": [],
+      "reason": "Depósito em cards comparado, margens e nomes de moedas corrigidos.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3231,7 +3229,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-18-wallet-cards/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3244,13 +3242,10 @@
       "link": "[1484:90218](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-90218)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "reason": "V09: lista Strategy comparada, com contratos, capital base, saldo, rendimento, moedas e status nos slots do desenho. Ícones de contagem 12px/ação 16px preservados; abertura e troca de carteira testadas. Encerrado do Cláudio ainda aparece na resposta financeira e não foi corrigido por regra local.",
+      "blockers": [],
+      "reason": "Strategy em lista: capital base, consolidado, rendimento e saldo por moeda.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3258,7 +3253,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3271,12 +3266,10 @@
       "link": "[1484:90787](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-90787)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "V08 Strategy/Cards recolhido comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
+      "blockers": [],
+      "reason": "Strategy em cards: contratos/parado/total e capital base comparados. Reteste integrado de 27/11 no Admin publicado: cliente sem saldo e contratos exibido, sete moedas zeradas, consolidado/capital base zero; busca sem correspondência é o único vazio testado. Demais classificações visuais anteriores preservadas.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3284,7 +3277,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-18-wallet-cards/results.json"
+        "docs/evidence/qa-2026-11-27-backend/results.json"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -3297,12 +3290,10 @@
       "link": "[1484:91469](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-91469)",
       "counted": true,
       "group": "T03",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "E01 Strategy/Cards expandido comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
+      "blockers": [],
+      "reason": "Publicado e retestado em 25/11: zeros confirmados, mensagens de vínculos vazios e expansão independente em desktop. Card vizinho manteve altura e alinhamento; indicadores indisponíveis com capital continuam dependência HTTP explícita.",
       "sources": [
         "src/pages/TransctionPage.vue",
         "src/components/Finance/WalletDirectory.vue",
@@ -3310,7 +3301,7 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-18-wallet-cards/results.json"
+        "docs/QA-2026-11-25-RETESTE-ERIC.md"
       ],
       "browser": "sem aprovação integral por frame",
       "historicalCategory": "Ajuste de front"
@@ -4131,21 +4122,21 @@
       "link": "[1484:96882](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-96882)",
       "counted": true,
       "group": "M03",
-      "category": "Ajuste de front",
-      "front": "adjustment",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "designer",
         "backend"
       ],
-      "reason": "Entrada Criar Novo Conteúdo → CO03 → editor já conectada no código existente, conforme esclarecimento do usuário. Pendência distinta: inserção de mídia entre blocos e controles H2/H3 citados pelo editor; não foram fornecidos estados abertos desses controles. Não inventar menu. Textarea não equivale a editor completo; confirmar persistência editorial.",
+      "reason": "Insight: inserir/reordenar H2 e parágrafo e prévia exercitados, sem publicar. Persistência editorial depende da API.",
       "sources": [
         "src/components/Workspaces/PublicationWorkspace.vue"
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#definições-do-designer",
-        "docs/evidence/qa-2026-11-19-scope-clarification/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
-      "browser": "histórica; não repetida em 16/11",
+      "browser": "24/11: interações no navegador local e abertura conferida em homologação após deploy 8e289dd (pipeline 45412663258). CO05 também confirmou título e índice publicados. Nenhuma operação financeira ou comunicado enviado.",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4156,21 +4147,21 @@
       "link": "[1484:97193](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-97193)",
       "counted": true,
       "group": "M03",
-      "category": "Ajuste de front",
-      "front": "adjustment",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "designer",
         "backend"
       ],
-      "reason": "Entrada Criar Novo Conteúdo → CO03 → editor já conectada no código existente, conforme esclarecimento do usuário. Pendência distinta: inserção de mídia entre blocos e controles H2/H3 citados pelo editor; não foram fornecidos estados abertos desses controles. Não inventar menu. Textarea não equivale a editor completo; confirmar persistência editorial.",
+      "reason": "Comunicado: índice H2 atualizado pelo editor e composição comparada. Persistência editorial depende da API.",
       "sources": [
         "src/components/Workspaces/PublicationWorkspace.vue"
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#definições-do-designer",
-        "docs/evidence/qa-2026-11-19-scope-clarification/results.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
-      "browser": "histórica; não repetida em 16/11",
+      "browser": "24/11: interações no navegador local e abertura conferida em homologação após deploy 8e289dd (pipeline 45412663258). CO05 também confirmou título e índice publicados. Nenhuma operação financeira ou comunicado enviado.",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4181,22 +4172,21 @@
       "link": "[1484:97530](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-97530)",
       "counted": true,
       "group": "M03",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "designer",
         "backend"
       ],
-      "reason": "CO06: composição, PDF/áudio/anexos sucessivos e celular testados. Índice H2/H3 sem editor de corpo não está definido; reter comparação completa até esclarecer a origem do índice, sem inventar controles.",
+      "reason": "Revisão visual local em 25/11: Editor em duas colunas com dados básicos, PDF, áudio, publicação, índice e notificações. Origem funcional do índice H2/H3 continua indefinida, fora desta aprovação visual. Integrações HTTP permanecem separadas.",
       "sources": [
         "src/components/Workspaces/PublicationWorkspace.vue"
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#definições-do-designer",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Não repetido nesta rodada; revisão da classificação e evidências anteriores.",
-      "lastReviewResult": "CO06: composição, PDF/áudio/anexos sucessivos e celular testados. Índice H2/H3 sem editor de corpo não está definido; reter comparação completa até esclarecer a origem do índice, sem inventar controles.",
+      "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4257,11 +4247,8 @@
       "group": "P01",
       "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "Moeda das contas bancárias ausente na resposta atual.",
-        "Confirmação da senha do saque sem contrato HTTP confirmado."
-      ],
-      "reason": "Saque recomposto com formulário, seletor, revisão, senha e sucesso segundo contextos completos. Estados exercitados no navegador com componente real e dados controlados; consulta/navegação reais conferidas. Escrita financeira permanece dependência HTTP explícita.",
+      "blockers": [],
+      "reason": "Correção específica comprovada no ambiente publicado: extrato global inicia sem card selecionado; saque permite conta antiga sem moeda e avança ao resumo/senha. Não aprova envio final do saque nem todos os subtipos de transação.",
       "sources": [
         "portal:src/system/pages/Wallet/CashWalletPage.vue",
         "portal:src/system/components/wallet/WalletTotal.vue",
@@ -4269,7 +4256,7 @@
       ],
       "evidence": [
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-18-withdrawal/results.json"
+        "docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md"
       ],
       "browser": "diagnóstico de código; envio não exercitado",
       "historicalCategory": "Ajuste de front"
@@ -4284,11 +4271,8 @@
       "group": "P01",
       "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "Moeda das contas bancárias ausente na resposta atual.",
-        "Confirmação da senha do saque sem contrato HTTP confirmado."
-      ],
-      "reason": "Saque recomposto com formulário, seletor, revisão, senha e sucesso segundo contextos completos. Estados exercitados no navegador com componente real e dados controlados; consulta/navegação reais conferidas. Escrita financeira permanece dependência HTTP explícita.",
+      "blockers": [],
+      "reason": "Correção específica comprovada no ambiente publicado: extrato global inicia sem card selecionado; saque permite conta antiga sem moeda e avança ao resumo/senha. Não aprova envio final do saque nem todos os subtipos de transação.",
       "sources": [
         "portal:src/system/pages/Wallet/CashWalletPage.vue",
         "portal:src/system/components/wallet/WalletTotal.vue",
@@ -4296,7 +4280,7 @@
       ],
       "evidence": [
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-18-withdrawal/results.json"
+        "docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md"
       ],
       "browser": "diagnóstico de código; envio não exercitado",
       "historicalCategory": "Ajuste de front"
@@ -4395,14 +4379,15 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Dados reais e tratamento de indisponibilidade implementados; gráfico/comparação/resultados dependem de projeção operacional. Não copiar curva de exemplo.",
+      "reason": "Itens5/6: bloqueios por nivel, estados vazios/lista e destinos do perfil conforme referencias353/359. Nivel0 e navegacao real testados publicados; niveis1-3 controlados.",
       "sources": [
         "portal:src/system/pages/DashboardPage.vue",
         "portal:src/system/components/wallet/WalletTotal.vue"
       ],
       "evidence": [
         "portal:docs/QA-2026-10-19-HOME.md",
-        "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md"
+        "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md",
+        "docs/evidence/qa-2026-12-03-eric-annex/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -4418,12 +4403,13 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "Zero confirmado por consultas independentes, boas-vindas, períodos e navegação para Contratos têm evidências reais. Primeiro depósito não tem sucesso simulado.",
+      "reason": "25/11: conta nova concluiu cadastro. Home publicada exibiu quatro saldos zerados, carregamento conjunto, mostrar/ocultar conjunto e estados vazios. Reteste aprovado para Home zerada; não significa aprovação documental ou conclusão de outros cenários.",
       "sources": [
         "portal:src/system/components/wallet/HomeEmptyState.vue"
       ],
       "evidence": [
-        "portal:docs/QA-2026-10-19-HOME.md"
+        "portal:docs/QA-2026-10-19-HOME.md",
+        "docs/QA-2026-11-25-RETESTE-ERIC.md"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -4483,19 +4469,17 @@
       "link": "[1:34294](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-34294)",
       "counted": true,
       "group": "P05",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "Lista recomposta com visão geral, performance e cards, três temas comparados. Oferta com fundo correto, ícones nativos por etapa, retorno entre passos, sucesso e encerramento corrigidos e testados no navegador. Dados positivos por props controladas; consulta/navegação reais preservadas; sem escrita simulada no produto.",
+      "blockers": [],
+      "reason": "25/11: Oferta publicada: navegação pelos cinco passos, seleção e avanço. Sem envio final de solicitação.",
       "sources": [
         "portal:src/router/routes.js",
         "portal:src/system/pages/contract/ContractsPage.vue"
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-18-review26/results.json"
+        "docs/QA-2026-11-25-REVALIDACAO-18.md"
       ],
       "browser": "fluxo não integrado",
       "historicalCategory": "Ajuste de front"
@@ -4536,17 +4520,16 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "Envio do wizard aprovado integrado ao POST existente, com BRL do catálogo e enum da modalidade confirmado na API. Híbrida testada no navegador local contra homologação; Recorrente e Única no portal publicado. Uma solicitação por modalidade conferida na consulta, valores e seleções corretos. Validação, falha, respostas preservadas, sucesso e retorno exercitados; sem mudar campos ou layout aprovado.",
+      "reason": "25/11: Oferta híbrida publicada: dois campos brancos preenchidos, Prosseguir legível e navegação até etapa 5. Não aprova todos os tamanhos de tela nem envio final.",
       "sources": [
         "portal:src/router/routes.js",
         "portal:src/system/pages/contract/ContractsPage.vue"
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#ainda-é-trabalho-de-frontend",
-        "docs/evidence/qa-2026-11-19-contract-request/results.json"
+        "docs/QA-2026-11-25-REVALIDACAO-18.md"
       ],
-      "browser": "Três modalidades pelo navegador; Recurring/SinglePayment na publicação af63719, Hybrid local contra API HML.",
-      "lastReviewResult": "Bloqueio local removido; fluxo de solicitação e persistência confirmados. Não é criação/contratação financeira.",
+      "browser": "fluxo não integrado",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4632,12 +4615,12 @@
       "link": "[1:45691](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-45691)",
       "counted": true,
       "group": "P04",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "backend"
       ],
-      "reason": "Composição agrupada, performance e distribuição por barras implementadas conforme contextos completos, por propriedades. Passou testes/CI; falta comparação visual desktop/mobile e geometria dos assets. Integração das séries não foi presumida.",
+      "reason": "Revisão visual local em 25/11: Barras, operações, dividendos e aportes renderizados com modelo local. Aplicativo externo e persistência não homologados. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/contract/ContractsPage.vue",
         "portal:src/system/pages/contract/ContractPage.vue"
@@ -4645,10 +4628,9 @@
       "evidence": [
         "docs/QA-2026-11-12-LISTA-CONTRATOS.md",
         "docs/QA-2026-11-12-CONTRATOS-NAVEGACAO.md",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Componentes reais em prévia local com props fictícias; variantes agrupada/separada/App, séries, comparação/período, seis donuts, vazio/indisponível, participante, Escape e modal de ativos vazio.",
-      "lastReviewResult": "Popover corrigido: limite direito 399→378 px, largura 358→337 px, viewport útil 378 px. Tabelas com rolagem interna. Não conclui comparação integral do frame; origem aprovada do App, exportação real, persistência e adapter das projeções continuam pendentes.",
+      "browser": "navegação/dados testados; composição integral pendente",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4659,12 +4641,12 @@
       "link": "[1:46764](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-46764)",
       "counted": true,
       "group": "P04",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "backend"
       ],
-      "reason": "Composição separada com três resumos, performance, seis donuts, dividendos, aportes, aplicativo e resumo implementada. Rota real conectada aos campos confirmados, testes/CI aprovados. Falta conferência visual no navegador; métricas não fornecidas continuam indisponíveis.",
+      "reason": "Revisão visual local em 25/11: Seis composições, operações, dividendos, aportes e participante conferidos com modelo local. Aplicativo externo e persistência não homologados. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/contract/ContractsPage.vue",
         "portal:src/system/pages/contract/ContractPage.vue"
@@ -4672,10 +4654,9 @@
       "evidence": [
         "docs/QA-2026-11-12-LISTA-CONTRATOS.md",
         "docs/QA-2026-11-12-CONTRATOS-NAVEGACAO.md",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Componentes reais em prévia local com props fictícias; variantes agrupada/separada/App, séries, comparação/período, seis donuts, vazio/indisponível, participante, Escape e modal de ativos vazio.",
-      "lastReviewResult": "Popover corrigido: limite direito 399→378 px, largura 358→337 px, viewport útil 378 px. Tabelas com rolagem interna. Não conclui comparação integral do frame; origem aprovada do App, exportação real, persistência e adapter das projeções continuam pendentes.",
+      "browser": "navegação/dados testados; composição integral pendente",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4686,12 +4667,12 @@
       "link": "[1:48631](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-48631)",
       "counted": true,
       "group": "P04",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "backend"
       ],
-      "reason": "Variante App, resumo compacto, banner e modal de ativos implementados por propriedades; callback de exportação protegido. Origem do aplicativo deve ser aprovada, sem incorporar captura financeira de exemplo. Falta validar abertura, geometria e responsividade no navegador e confirmar adapter da variante.",
+      "reason": "Revisão visual local em 25/11: Modal de ativos, tabela e ações conferidos. Conteúdo do aplicativo externo não integra esta aprovação visual. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/contract/ContractsPage.vue",
         "portal:src/system/pages/contract/ContractPage.vue"
@@ -4699,10 +4680,9 @@
       "evidence": [
         "docs/QA-2026-11-12-LISTA-CONTRATOS.md",
         "docs/QA-2026-11-12-CONTRATOS-NAVEGACAO.md",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Componentes reais em prévia local com props fictícias; variantes agrupada/separada/App, séries, comparação/período, seis donuts, vazio/indisponível, participante, Escape e modal de ativos vazio.",
-      "lastReviewResult": "Popover corrigido: limite direito 399→378 px, largura 358→337 px, viewport útil 378 px. Tabelas com rolagem interna. Não conclui comparação integral do frame; origem aprovada do App, exportação real, persistência e adapter das projeções continuam pendentes.",
+      "browser": "navegação/dados testados; composição integral pendente",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4713,12 +4693,12 @@
       "link": "[1:50141](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50141)",
       "counted": true,
       "group": "P04",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
         "backend"
       ],
-      "reason": "Aportes, histórico e popover de participante implementados com dados fornecidos, sem consultar clientes alheios ou criar retratos/IDs/valores. Testes de props/reatividade passaram; falta validar popover, teclado e geometria no navegador e ligar projeção confirmada.",
+      "reason": "Avatares no cabeçalho, legenda lateral, gráfico empilhado e popover comparados com dados fictícios locais. Não comprova integração.",
       "sources": [
         "portal:src/system/pages/contract/ContractsPage.vue",
         "portal:src/system/pages/contract/ContractPage.vue"
@@ -4726,7 +4706,7 @@
       "evidence": [
         "docs/QA-2026-11-12-LISTA-CONTRATOS.md",
         "docs/QA-2026-11-12-CONTRATOS-NAVEGACAO.md",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-11-24-review30/results.json"
       ],
       "browser": "Componentes reais em prévia local com props fictícias; variantes agrupada/separada/App, séries, comparação/período, seis donuts, vazio/indisponível, participante, Escape e modal de ativos vazio.",
       "lastReviewResult": "Popover corrigido: limite direito 399→378 px, largura 358→337 px, viewport útil 378 px. Tabelas com rolagem interna. Não conclui comparação integral do frame; origem aprovada do App, exportação real, persistência e adapter das projeções continuam pendentes.",
@@ -4845,12 +4825,12 @@
       "link": "[1:50960](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50960)",
       "counted": true,
       "group": "P06",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
-        "test-data"
+        "backend"
       ],
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
+      "reason": "Revisão visual local em 25/11: Campos, motivos, dados iniciais e informações do imóvel conferidos por etapas, adaptação aprovada pelo usuário. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/loan/LoanPage.vue",
         "portal:src/system/pages/leverage/LeveragePage.vue",
@@ -4859,10 +4839,9 @@
       ],
       "evidence": [
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-19-contract-request/results.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada.",
+      "browser": "código confirmado; fluxos legados não homologados",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4873,12 +4852,12 @@
       "link": "[1:51347](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-51347)",
       "counted": true,
       "group": "P06",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
-        "test-data"
+        "backend"
       ],
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
+      "reason": "Revisão visual local em 25/11: Campos comuns, proprietário, placa, modelo, FIPE e saldo devedor conferidos por etapas. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/loan/LoanPage.vue",
         "portal:src/system/pages/leverage/LeveragePage.vue",
@@ -4887,10 +4866,9 @@
       ],
       "evidence": [
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-19-contract-request/results.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada.",
+      "browser": "código confirmado; fluxos legados não homologados",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4901,12 +4879,12 @@
       "link": "[1:51728](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-51728)",
       "counted": true,
       "group": "P06",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
-        "test-data"
+        "backend"
       ],
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
+      "reason": "Revisão visual local em 25/11: Valor do crédito/parcela preservado ao alternar. Ofertas principais empilhadas no painel, conforme referência; fluxo por etapas preservado. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/loan/LoanPage.vue",
         "portal:src/system/pages/leverage/LeveragePage.vue",
@@ -4915,10 +4893,9 @@
       ],
       "evidence": [
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-19-contract-request/results.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada.",
+      "browser": "código confirmado; fluxos legados não homologados",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -4929,12 +4906,12 @@
       "link": "[1:52034](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-52034)",
       "counted": true,
       "group": "P06",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Bloqueio backend",
+      "front": "done",
       "blockers": [
-        "test-data"
+        "backend"
       ],
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
+      "reason": "Revisão visual local em 25/11: Motivo, valor, parcelamento e resumo conferidos por etapas com cotação local, sem solicitação real. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/loan/LoanPage.vue",
         "portal:src/system/pages/leverage/LeveragePage.vue",
@@ -4943,10 +4920,9 @@
       ],
       "evidence": [
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-19-contract-request/results.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada.",
+      "browser": "código confirmado; fluxos legados não homologados",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -5416,12 +5392,13 @@
       "link": "[1:54617](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-54617)",
       "counted": true,
       "group": "P06",
-      "category": "Ajuste de front",
+      "category": "Revalidação bloqueada — designer/produto",
       "front": "validation",
       "blockers": [
-        "test-data"
+        "designer",
+        "backend"
       ],
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
+      "reason": "Referência recuperada em 03/12 confirma título de Imóvel com imagem de carro e seis grupos; componente aprovado usa casa e oito grupos. Preservada a tela aprovada conforme instrução do usuário. Designer precisa conciliar imagem/grupos antes de certificar equivalência deste frame. Simulação/envio integrado permanece sem contrato HTTP conforme dependência anterior; não foi inventada integração.",
       "sources": [
         "portal:src/system/pages/loan/LoanPage.vue",
         "portal:src/system/pages/leverage/LeveragePage.vue",
@@ -5430,10 +5407,9 @@
       ],
       "evidence": [
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-19-contract-request/results.json"
+        "docs/evidence/qa-2026-12-03-last-three/results.json"
       ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada.",
+      "browser": "código confirmado; fluxos legados não homologados",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -6118,13 +6094,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Dados reais/edição/retomada testados; tipos documentais elegíveis e identificação de versão vigente continuam no reteste de 12/11. Renda atual, moedas e upload genérico já existem e não são cobrados de novo.",
+      "reason": "Revisão visual local em 25/11: Cinco seções e distribuição dos dados conferidas com perfil local mascarado. SMS secundário e escritas não homologados aqui. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/composables/system/useClientProfile.js"
       ],
       "evidence": [
         "docs/QA-2026-11-04-PERFIL-DOCUMENTACAO-121-130.md",
-        "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md"
+        "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md",
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -6142,13 +6119,14 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Dados reais/edição/retomada testados; tipos documentais elegíveis e identificação de versão vigente continuam no reteste de 12/11. Renda atual, moedas e upload genérico já existem e não são cobrados de novo.",
+      "reason": "Item8: pais/codigo separados, busca mundial, bandeiras,420px e estados visuais testados. Reteste autorizado de SMS passou: request200/accepted, usuario recebeu, confirm200/succeeded, phoneVerified=true e nivel1. O503 anterior era de destinatario ficticio nao permitido, sem falha geral demonstrada.",
       "sources": [
         "portal:src/composables/system/useClientProfile.js"
       ],
       "evidence": [
         "docs/QA-2026-11-04-PERFIL-DOCUMENTACAO-121-130.md",
-        "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md"
+        "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md",
+        "docs/evidence/qa-2026-12-03-eric-annex/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"
@@ -6321,20 +6299,19 @@
       "link": "[1:68461](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68461)",
       "counted": true,
       "group": "P12",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Já correto",
+      "front": "done",
       "blockers": [],
-      "reason": "Teste de tema no perfil não aprova automaticamente os clones de Home/Comunicação/resumo; manter regressão específica por frame, sem afirmar defeito visual novo.",
+      "reason": "Revisão visual local em 25/11: Carteiras, contratos com evolução/composição, comunicações e quatro indicadores de empréstimos conferidos localmente. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/DashboardPage.vue",
         "portal:src/system/pages/CommunicationPage.vue"
       ],
       "evidence": [
         "docs/QA-2026-11-04-PERFIL-DOCUMENTACAO-121-130.md",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Consulta real local de Home/resumo e temas cinza/Aurora; larguras observadas 1280 e 763. Sem teste integral de todos os gráficos/conteúdos dos frames.",
-      "lastReviewResult": "Corrigidos cabeçalho e valores em largura de tablet. Composição aprovada preservada; falta comparação integral e estados positivos de blocos indisponíveis.",
+      "browser": "comparação específica pendente",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -6345,20 +6322,19 @@
       "link": "[1:68794](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68794)",
       "counted": true,
       "group": "P12",
-      "category": "Ajuste de front",
-      "front": "validation",
+      "category": "Já correto",
+      "front": "done",
       "blockers": [],
-      "reason": "Teste de tema no perfil não aprova automaticamente os clones de Home/Comunicação/resumo; manter regressão específica por frame, sem afirmar defeito visual novo.",
+      "reason": "Revisão visual local em 25/11: Tema azul e mesma composição conferidos; gráfico expandido retestado a 390px sem rolagem horizontal interna. Integrações HTTP permanecem separadas.",
       "sources": [
         "portal:src/system/pages/DashboardPage.vue",
         "portal:src/system/pages/CommunicationPage.vue"
       ],
       "evidence": [
         "docs/QA-2026-11-04-PERFIL-DOCUMENTACAO-121-130.md",
-        "docs/evidence/qa-2026-11-19-review17/matrix.json"
+        "docs/evidence/qa-2026-11-25-visual14/results.json"
       ],
-      "browser": "Consulta real local de Home/resumo e temas cinza/Aurora; larguras observadas 1280 e 763. Sem teste integral de todos os gráficos/conteúdos dos frames.",
-      "lastReviewResult": "Corrigidos cabeçalho e valores em largura de tablet. Composição aprovada preservada; falta comparação integral e estados positivos de blocos indisponíveis.",
+      "browser": "comparação específica pendente",
       "historicalCategory": "Ajuste de front"
     },
     {
@@ -6595,10 +6571,12 @@
       "link": "[4:25438](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=4-25438)",
       "counted": true,
       "group": "P13",
-      "category": "Já correto",
+      "category": "Bloqueio backend",
       "front": "done",
-      "blockers": [],
-      "reason": "Matriz consolidada de 12/11 substitui as notas iniciais de prévia: cadastro/código, profissional antes de documentos, consentimentos, submit, retomada e bloqueio/análise têm evidências. Etapa 2 aprovada confirma e-mail; o título legado não autoriza inventar SMS.",
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Login comparado ao Figma e retestado no publicado: saída, novo login e retomada na etapa 6; Voltar abre etapa 5 com endereço e arquivo preservados. 33 regressões de sessão/401/refresh/retomada aprovadas. Avanço após confirmação SMS encontra 400 customers.single_primary_contact no PATCH: API devolve Email e MobilePhone ativos/principais e rejeita a preservação deles. Falha integrada separada do login. Sessão histórica da conta original do QA não reproduzida sem credenciais.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6607,7 +6585,8 @@
       "evidence": [
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
-        "docs/QA-2026-10-23-REENVIO-PERFIL.md"
+        "docs/QA-2026-10-23-REENVIO-PERFIL.md",
+        "docs/evidence/qa-2026-12-03-last-three/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -6623,7 +6602,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "Matriz consolidada de 12/11 substitui as notas iniciais de prévia: cadastro/código, profissional antes de documentos, consentimentos, submit, retomada e bloqueio/análise têm evidências. Etapa 2 aprovada confirma e-mail; o título legado não autoriza inventar SMS.",
+      "reason": "Classificação anterior preservada. Digitação, colagem e foco retestados em homologação/Codex, Edge e desenvolvimento sem reproduzir fechamento. Não certifica cadastro completo nem explica o relato de 23/11. Em 25/11, publicado toast para erros de envio e foco/rolagem no campo inválido; rolagem local validada no publicado. Toast assíncrono aguarda repetição pelo usuário (docs/QA-2026-11-25-RETESTE-ERIC.md).",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6632,7 +6611,8 @@
       "evidence": [
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
-        "docs/QA-2026-10-23-REENVIO-PERFIL.md"
+        "docs/QA-2026-10-23-REENVIO-PERFIL.md",
+        "docs/evidence/qa-2026-11-24-cadastro-item68/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -6698,7 +6678,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "Matriz consolidada de 12/11 substitui as notas iniciais de prévia: cadastro/código, profissional antes de documentos, consentimentos, submit, retomada e bloqueio/análise têm evidências. Etapa 2 aprovada confirma e-mail; o título legado não autoriza inventar SMS.",
+      "reason": "Item29: placeholders, rotulo familiar, alturas39/40, padding20, cores e bordas sem underline conferidos com referencia318; compativel com PEP persistido.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6707,7 +6687,8 @@
       "evidence": [
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
-        "docs/QA-2026-10-23-REENVIO-PERFIL.md"
+        "docs/QA-2026-10-23-REENVIO-PERFIL.md",
+        "docs/evidence/qa-2026-12-03-eric-annex/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -6823,7 +6804,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "Matriz consolidada de 12/11 substitui as notas iniciais de prévia: cadastro/código, profissional antes de documentos, consentimentos, submit, retomada e bloqueio/análise têm evidências. Etapa 2 aprovada confirma e-mail; o título legado não autoriza inventar SMS.",
+      "reason": "Item7: hidratacao do rascunho e endereco residencial unico sem principal corrigidos. Login/retomada,4->5, PDF ficticio->6 e retomada5->6 sem novo upload testados com conta QA PEP nao, incluindo publicado. Nao certifica demais paises HTTP nem envio final.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6832,9 +6813,12 @@
       "evidence": [
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
-        "docs/QA-2026-10-23-REENVIO-PERFIL.md"
+        "docs/QA-2026-10-23-REENVIO-PERFIL.md",
+        "docs/evidence/qa-2026-12-03-eric-annex/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
+      "loadingFeedbackEvidence": "docs/evidence/qa-2026-12-03-registration-loading/results.json",
+      "loadingFeedbackReview": "Carregamento Quasar autorizado pelo usuário e publicado em 75eb45f. Transição6→5 observada com overlay; removido ao liberar formulário. Mantidos status e limites funcionais anteriores.",
       "historicalCategory": "Já correto"
     },
     {

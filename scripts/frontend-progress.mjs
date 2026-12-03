@@ -23,8 +23,12 @@ const items = baseline.items
     const front = update?.front || i.front
     const blockers = update?.blockers || i.blockers
     const category =
-      front !== 'done'
+      front === 'adjustment'
         ? 'Ajuste de front'
+        : front === 'validation'
+          ? blockers.includes('designer')
+            ? 'Revalidação bloqueada — designer/produto'
+            : 'Revalidação pendente'
         : blockers.includes('backend')
           ? 'Bloqueio backend'
           : blockers.includes('designer')
@@ -91,7 +95,7 @@ Atualizado em ${overrides.updatedAt}. Contagem por **telas e estados independent
 | Ainda exigem implementação, complemento ou correção | **${counts.adjustment}** |
 | Com implementação existente (prontas + revalidação) | **${implemented} / ${total} (${metrics.implementedPercent.toFixed(1).replace('.', ',')}%)** |
 
-**Para encerrar o front faltam ${counts.adjustment} itens de implementação/ajuste e ${counts.validation} de revalidação.** “Pronto no frontend” não significa fluxo integrado liberado: dependências de backend/designer podem afetar também telas prontas. Os números não classificam toda pendência como tela nova nem como problema de API. A comparação de Crédito, carteira global e editor editorial que não foi concluída integralmente permanece em revalidação.
+**Para encerrar o front faltam ${counts.adjustment} itens de implementação/ajuste e ${counts.validation} de revalidação.** “Pronto no frontend” não significa fluxo integrado liberado: dependências de backend/designer podem afetar também telas prontas. Os números não classificam toda pendência como tela nova nem como problema de API. Os estados pendentes e os responsáveis pelo desbloqueio estão identificados individualmente no progresso atual; não devem ser interpretados automaticamente como ajustes de código.
 
 Fonte por frame: [progresso atual](FRONTEND-PROGRESS.json). A base anterior permanece histórica; [atualizações com evidências](FRONTEND-PROGRESS-OVERRIDES.json) registram cada mudança. Ao finalizar **cada entrega**, atualizar os IDs comprovados, executar \`node scripts/frontend-progress.mjs\` e informar este panorama na resposta final.
 <!-- frontend-progress:end -->`

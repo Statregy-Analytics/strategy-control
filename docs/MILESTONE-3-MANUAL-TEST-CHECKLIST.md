@@ -1,5 +1,63 @@
 # Marco 3 — checklist manual
 
+## Revalidação dos três estados finais — 03/12/2026
+
+[Relatório atual e responsáveis](QA-2026-12-03-TRES-ESTADOS.md): login encerrado com teste no publicado e 33 regressões aprovadas. Restam dois estados sem decisão visual: EC01 continua vazio no Figma; frame de documentos de imóvel usa carro/seis grupos, divergindo da tela já aprovada (casa/oito). Não foram inventados elementos nem alteradas telas aprovadas. **Novo bloqueio HTTP pós-SMS:** PATCH do perfil rejeita os próprios Email e MobilePhone principais devolvidos pela API com 400 `customers.single_primary_contact`. Endereço e arquivo retomados; erro de avanço separado de sessão/layout. Runtime público já existente testado, sem alteração de produto ou redeploy neste lote. Panorama: 277/279 prontos (99,3%), dois em revalidação por designer, zero ajustes identificados, 100% com implementação existente.
+
+
+## SMS — reteste com destinatário autorizado — 03/12/2026
+
+Envio aceito, recebimento confirmado pelo usuário e código confirmado na API. `phoneVerified=true`, `documentLevel=1`; próximo bloqueio documental. Encerrada a pendência de entrega de SMS deste anexo: o destinatário fictício anterior não era permitido na homologação. [Evidências sanitizadas](evidence/qa-2026-12-03-eric-annex/results.json). Nenhum telefone integral ou código neste checklist.
+
+
+## Anexo do Éric — itens 5, 6, 7, 8 e 29 — publicado em 03/12/2026
+
+[Checklist específico e limites](QA-2026-12-03-ERIC-ITENS-5-6-7-8-29.md). A entrega de persistência anterior não encerrava este anexo. Home por nível, PEP, telefones e retomada do endereço corrigidos. Brasil: login/retomada e avanço5->6 com API real, PDF fictício e reuso do arquivo, incluindo reteste no publicado. Home0 publicada e demais combinações controladas.603 testes/lint/build/auditoria aprovados. **SMS resolvido:** reteste com destinatário autorizado200/accepted, recebimento confirmado e200/succeeded; phoneVerified=true e nível1. O503 anterior era restrição da massa. Migração servidor/banco depende de infraestrutura; não executada. Confirmação SMS positiva em mock não é homologação do provedor.
+
+
+## Correções publicadas — perfil PEP familiar — 03/12/2026
+
+[Entrega e reteste](QA-2026-12-03-CORRECOES-PERFIL-FAMILIAR.md): F1/F2 contatos arquivados, F3 relógio/fuso e F5 sete campos pessoais corrigidos e testados com a conta no publicado. Dados restaurados; PEP preservado. 500 testes Admin e 596 Cliente; lint/build/auditoria aprovados. Permanecem decisões de tema, residência e nome da sessão; sem falha de persistência demonstrada. Nenhum campo ou ação extra criado. Fonte atual: [resultados](evidence/qa-2026-12-03-profile-corrections/results.json).
+
+
+## Validação campo a campo — perfil PEP familiar — 03/12/2026
+
+[Checklist detalhado](QA-2026-12-03-EDICAO-PERFIL-FAMILIAR.md): 23 campos salvos pelo Admin e confirmados na API; sete campos readonly com PATCH disponível testado separadamente. Pendências reais de front: contatos arquivados, relógio/fuso, tema e edição pessoal bloqueada. Dúvidas de contrato: projeção do nome em sessão existente, país do endereço versus preferências e limpeza por string vazia. Valores originais restaurados; telefones fictícios arquivados e histórico preservado. Compliance/documentos/credenciais não aprovados por este teste. Diagnóstico, sem correção/deploy de produto.
+
+
+## Telas CT12, CO04 e CO05 — 24/11/2026
+
+[Implementação e evidências](evidence/qa-2026-11-24-figma-screens/results.json). Prioridade dada pelo usuário: concluir telas antes da revisão completa.
+
+- [x] CT12 abre por Operações Intradiárias; campos, LONG/SHORT, data/hora, aviso, cancelar e fechar conferidos no navegador local.
+- [x] CO04/CO05: inserir títulos/blocos, mover/remover, link seguro, seleção local de documento/imagem, índice H2/H3 e prévias. Prévia do Insight corrigida e cenário repetido.
+- [x] Gravação editorial não disponível retorna aviso; operação intradiária mantém registro desabilitado. Não há sucesso ou persistência simulados.
+- [ ] Revisão final de posição da abertura CT12, controles complementares e fidelidade completa dos editores.
+- [ ] Integração de registro operacional e persistência de blocos/mídia/configurações editoriais.
+
+
+## Integrações de contratos publicadas — 24/11/2026
+
+[Entrega, mensagem e bloqueios atuais](QA-2026-11-24-CONTRACT-INTEGRATIONS.md) · [Reteste publicado](evidence/qa-2026-11-24-contract-integrations/results.json) · [Somente acréscimos visuais para Éric](../output/pdf/Eric-Acrescimos-para-o-Figma.pdf).
+
+- Publicado `ede7498`, pipeline 45405391459 concluído. Upload multipart por tipo, lista e visualização do arquivo fictício persistido conferidos em homologação.
+- Inclusão de participante integrada ao POST existente, com contribuições, índice, senha e solicitação vinculada. Preparação de Éric/Strategy/BRL/R$ 1,00 conferida; não enviada porque capital/índice atuais estão indisponíveis. Data somente leitura. Sem nova movimentação financeira.
+- Download direto falhou; visualização funciona. Causa ainda não comprovada, portanto não cadastrar como bug exclusivamente do backend.
+- 484 testes, lint/build e diff dos fontes aprovados. Revisão desktop concluída; tentativa de viewport móvel não teve efeito e não conta como aprovação móvel.
+- Mantidos 279 estados: 249 prontos, 27 em revalidação e 3 em ajuste; 98,9% com implementação existente, sem aprovação integrada geral.
+
+
+## Reteste após confirmação de publicação — 19/11/2026
+
+PRs #244 e #245: **merge e publicação confirmados pelo usuário a partir do retorno do backend**. Esta atualização substitui a pendência de merge das seções históricas abaixo; não comprova SHA remoto nem deploy do frontend.
+
+- [Documento para Éric com capturas e revisão de design](../output/pdf/Revisao-Eric-PR244-PR245.pdf).
+- [Resultados, testes e limites da rodada](evidence/qa-2026-11-19-backend-alignment/post-publication/results.json).
+- Persistência bancária pelo Admin comprovada: criar em USD, reabrir, alterar tipo mantendo USD, limpar moeda e reabrir sem moeda. Registro fictício arquivado e ausência na listagem confirmada após correção de frontend.
+- Corrigida listagem de contas arquivadas. 77 testes direcionados aprovados; verificação bancária após correção 11/11, lint/build Admin e diff dos arquivos alterados aprovados.
+- Totais, histórico, Strategy e Nível 1 2/3 recapturados. Não homologados: efeitos financeiros, transição 3/3, persistência pelo portal e erros 400/409/503. Troca de abas bancárias do portal exigiu reload; cenário permanece em revalidação, sem classificá-lo como erro de backend.
+- Nenhuma movimentação financeira, commit ou deploy do frontend nesta rodada. O documento está finalizado para revisão de design, sem afirmar homologação integral.
+
 ## Contratos CT04/CT07 — 13/11/2026
 
 - [x] Página completa de cadastro/edição e contrato aberto segundo os frames; integrações reais preservadas.
@@ -62,6 +120,10 @@ Checklist e evidências em [Comunicados e transferências](QA-2026-11-12-COMUNIC
 
 
 Atualizado em 04/11/2026. Rodadas iniciais: Admin em 12/10 e portal em 13/10. Admin localhost:8080; Portal localhost:9010 (origens CORS autorizadas).
+
+## Entrega final planejada — item 5 de preferências e países
+
+Estudo e código isolado em [Preferências e países](ENTREGA-FINAL-PREFERENCIAS-PAISES.md). Não é reabertura das correções urgentes do Admin nem funcionalidade já ativada: sem alteração nas telas ou homologação. Catálogo atual já contém as sete moedas e 249 países; contratos de criação/contexto, fuso automático/selecionado e decisões de idioma/residência ficam no checklist próprio.
 
 ## Reteste histórico — 04/11 — itens 121–130
 
@@ -194,7 +256,14 @@ Em 10/10, Home do Éric, depósito, composição e extrato reais foram aprovados
 
 ## Bugs do backend
 
-Nenhum erro de execução do backend confirmado nesta rodada. Catálogos vazios e vocabulários ausentes são limitações de dados/contrato HTTP, descritas no checklist de implementação. Os erros encontrados no frontend foram corrigidos e não entram nesta tabela.
+Atualização de 19/11/2026: falha integrada confirmada no envio do código; causa interna ainda pendente de diagnóstico.
+
+| ID | Cenário | Retorno observado | Impacto / próximo passo |
+| --- | --- | --- | --- |
+| PHONE-20261121 | Confirmar código e recarregar resumo do perfil | POST confirm: 200/succeeded=true; GET summary após reload: level=0 e phoneVerified=false | Backend verificar persistência/projeção e vínculo usuário-cliente. [Evidência](evidence/qa-2026-11-21-phone-retest/results.json). |
+| PHONE-20261119 (resolvido no envio em 21/11) | POST /api/v1/users/me/phone-verification/request, Éric Vicente, 16:29:23 BRT | HTTP 503; phone_delivery.failed; requestId 01a1f548e8487a7c828268252a398881 | Bloqueia confirmação do celular e reteste real do Nível 1. Backend deve rastrear entrega pelo requestId/correlationId; não atribuir a storage. [Evidência sanitizada](evidence/qa-2026-11-19-backend-alignment/assisted/phone-delivery-error.json). |
+
+Registro histórico da rodada inicial: nenhum erro de execução do backend confirmado naquela rodada. Catálogos vazios e vocabulários ausentes são limitações de dados/contrato HTTP, descritas no checklist de implementação. Os erros encontrados no frontend foram corrigidos e não entram nesta tabela.
 
 ## Registros deixados pela homologação
 
@@ -818,6 +887,25 @@ Integração C11/C12 e testes fictícios: [relatório de imagens patrimoniais](Q
 - [x] 137 testes, lint/build/diff aprovados; consulta do PNG fictício e liberação dos controles conferidas em 8080.
 - [x] Publicado eb53be3; pipeline 39973080495 aprovada. PNG fictício abriu, controles liberaram ao concluir, reprovação cancelada e troca Jorge/Cláudio conferida sem alterações documentais. Concorrência/upload/download cobertos de forma controlada. [Ciclo das ações documentais](QA-2026-10-23-CICLO-DOCUMENTOS.md).
 
+## QA 61–73 — novas carteiras e operações, 26/10/2026
+
+Frontend publicado em 26/10/2026: Admin cd18b24 (pipeline 40420585741) e portal 7ff8d82 (pipeline 40420594548). Ambos os pipelines concluídos com sucesso, incluindo auditoria, testes, lint, build e ativação. Origens públicas responderam HTTP 200 após a publicação. Integração financeira permanece pendente conforme descrito abaixo.
+
+- 61/65: visão com Depósito, Strategy, Patrimônio e Total; seleção dos cards, sete moedas, composição, bens e expansão dos contratos. Total de apresentação soma os três totais já convertidos para a moeda principal; não soma moedas nativas nem reutiliza o total legado que exclui patrimônio.
+- 62: informação de rendimento por idade do lote (70%/85%/100%), dias úteis/base 252 e referência por moeda. Sem cálculo ou crédito financeiro no navegador.
+- 63/66: somente depósito, saque e transferência na criação manual. Formulário lateral, sete moedas, conta compatível, comprovante selecionado localmente pelo admin, observação, resumo e prazos. Transferências não oferecem aprovação/execução manual.
+- 64/68–71: Home com três carteiras, botões abrindo os novos cards únicos; depósito Pix/internacional, saque com conta/moeda/senha e transferência nas duas direções. Sem upload de comprovante no portal.
+- 67: cards do topo, solicitações que exigem atenção e histórico existente; visualizações Cards/Lista por tipo, filtros e expansão. Rótulos de aporte/resgate de contrato e inclusão/remoção patrimonial preparados. Operações legadas ambíguas não foram reclassificadas.
+- 72: padrão anterior preservado; ações do novo painel usam 120×32.
+- 73: implementação e homologação financeira dependem do backend.
+
+As novas views recebem um modelo de apresentação explícito, não um contrato HTTP inventado. A consulta agregada das carteiras, saldos convertidos, rendimento por lote, instruções Pix/bancárias, mínimos, última moeda usada, moeda das contas, Senha de Saque/recuperação, upload vinculado à transação e confirmação das novas operações continuam aguardando o contrato de Jaquiel. Os adaptadores HTTP ainda precisam ser integrados quando esse contrato existir. Botões de confirmação permanecem desabilitados e valores ausentes aparecem como “—”; não declarar esses cenários como homologados de ponta a ponta.
+
+Reteste local sem movimentação financeira: Home e três formulários; máscara BRL/USD e troca de direção/prazo; navegação administrativa, leitura de solicitações/histórico, cards/lista e total incluindo patrimônio com massa sintética isolada. Fixtures de inspeção não fazem parte da aplicação.
+
+Validação final deste lote: admin 196/196 testes e portal 300/300; lint e build aprovados nos dois projetos; git diff --check aprovado no código e testes alterados. Revisão visual em desktop e mobile, incluindo abertura direta da aba bancária/formulário pelo saque e descarte sem gravação. Nenhuma movimentação financeira realizada.
+
+
 ## Reteste visual do admin — QA 93–105 (27/10/2026)
 
 Publicado no admin em 27/10/2026: runtime `c3b1edd`, [deploy 40557196455](https://github.com/Statregy-Analytics/strategy-control/actions/runs/40557196455) concluído com sucesso. Revisão com os componentes reais em página
@@ -878,6 +966,7 @@ sem salvar registros e com todos os rascunhos descartados ao final:
 
 A conferência não exigiu alteração adicional de código. Publicação concluída: auditoria, 190 testes versionados, lint, build, upload e ativação aprovados. Os 198 testes locais incluem oito testes do estudo futuro, não incluídos nesta entrega. Admin e rota /dataManagement responderam HTTP 200; hashes dos arquivos de entrada JS/CSS publicados conferem com o build local.
 
+
 ## Reteste de 29/10 — itens 93 atualizado e 110–118
 
 Publicado em 29/10/2026: Admin `3c50c0d` ([deploy 40878783606](https://github.com/Statregy-Analytics/strategy-control/actions/runs/40878783606)) e Área do Cliente `2c7440c` ([deploy 40878792036](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/40878792036)). Auditoria, testes, lint, build, upload e ativação aprovados nos dois pipelines. Admin em https://admin.strategyanalytics.com.br; Área do Cliente em https://hml.strategyanalytics.com.br. As duas origens e rotas verificadas responderam HTTP 200; entradas JS coincidem com o build do CI e favicon confere byte a byte. O domínio institucional strategyanalytics.com.br não é o destino deste deploy do portal.
@@ -894,6 +983,7 @@ O CPF consta no catálogo e aparece como Aguardando envio, porém não oferece U
 Nenhuma nova dependência de backend foi identificada para 93, 110–116 e 118. O campo Ag/Conta continua exigindo a separação informada pelo usuário para montar os campos HTTP distintos, mas não insere barra automaticamente. Homologação de gravações/uploads não foi refeita nesta revisão visual.
 
 A primeira tentativa de publicação foi interrompida pela auditoria de dependências. Atualizamos o plugin de tradução para 11.2.8 e dependências corrigidas, sem desabilitar a auditoria. Auditoria final: zero vulnerabilidades. CI aprovou 191 testes versionados no admin (os 199 locais incluem oito testes não publicados do estudo de preferências) e 301 no portal. Nenhuma movimentação financeira ou upload de documentos foi executado nesta publicação.
+
 
 ## Reteste visual de 30/10/2026 — itens 96–105, 114 e 119
 
@@ -913,6 +1003,7 @@ Pendência funcional do item 101: “Adicionar característica” permanece desa
 
 Verificação: 205 testes passaram (inclui 8 testes locais preexistentes), lint e build aprovados. `git diff --check -- src` passou; a verificação global aponta whitespace preexistente em `docs/Api/milestone-3-swagger.json`, preservado. Alterações locais, sem commit/publicação nesta rodada. Não foram regravados bens nem aprovados documentos.
 
+
 ## Item 101 — características adicionais do imóvel — 01/11/2026
 
 - Implementado seletor com as oito opções sugeridas pelo backend e Personalizada, somente para imóvel, nos dois projetos.
@@ -922,3 +1013,75 @@ Verificação: 205 testes passaram (inclui 8 testes locais preexistentes), lint 
 - Validação integrada em homologação: Admin gravou opção padrão e portal a leu; portal gravou personalizada e Admin a leu; portal removeu toda a lista. Dados fictícios do teste removidos.
 - Verificação visual dos dois editores e bloqueio de campos vazios/limite de cinco no Admin. Lint e build passaram em ambos; Admin 208 testes e portal 311 testes passaram. Diff de src/tests sem erros de whitespace.
 - Alterações locais, ainda não publicadas nesta rodada.
+
+
+## Adequação aos PRs #244 e #245 — 19/11/2026
+
+Referência: retorno do backend e orientações anexadas pelo usuário. Esta seção registra validações e pré-requisitos, não novos bugs de backend.
+
+### Implementação e verificação local
+
+- [x] Integrar `GET /admin/wallets/clients` por conjunto; manter cards por carteira no consolidado, usando os conjuntos Free/Applied/Patrimony, sem reorganizar o Figma em função do endpoint. Paginação da API é lida integralmente antes do filtro/paginação de apresentação.
+- [x] Integrar `GET /admin/wallets/totals` independente da lista: USD em destaque, BRL, cotação e capital base percentual; falha de cotação não vira saldo zero. Sem “Moedas Criadas”/“Em circulação”.
+- [x] Preservar todas as moedas nos cards, apagar visualmente zeros e omiti-los no saldo por moeda da lista; usar o consolidado enviado pelo backend e omitir a linha quando não disponível. Valor atual e rendimento nulos continuam “—”.
+- [x] Preservar `currencyId` ao editar contas nos dois frontends, oferecer moeda opcional e badge; permitir conta antiga sem moeda e restringir conta com moeda à operação compatível.
+- [x] Não oferecer validar/aprovar/executar em transferências. Em `Initiated`, oferecer somente Cancel quando presente em `availableActions`, mantendo motivo e senha do admin.
+- [x] Incorporar `transferKind`, prazo, origem/destino e logs AssetIncluded/AssetRemoved. Logs não abrem detalhe de transação usando ID do bem. Filtros incluem os tipos e subtipos previstos; não criar dividendo/rendimento fictício.
+- [x] Consultar auditoria de transações como FinancialTransaction; eventos com parentResourceType/parentResourceId levam ao registro principal.
+- [x] Portal: `profileCompleted`, `emailConfirmed` e `phoneVerified` compõem três requisitos para Nível 1. Sem indicador novo, progresso indisponível; não inferir aprovação. Nome completo já usa displayName; transferência exige seis dígitos e informa Completed/Initiated conforme resposta.
+- [x] Leitura no navegador local: totais, histórico, cards Strategy, lista e viewport de 390 px. Identidade visual comparada à referência já recuperada do Figma. Nenhuma escrita financeira realizada.
+- [x] Portal: observado erro de usuário sem vínculo com cliente e retry da seção; os cenários positivos não foram aprovados.
+
+### Merge, publicação e homologação integrada
+
+| Dependência | Estado desta entrega | Condição para concluir |
+| --- | --- | --- |
+| PR #244 | Aguardando merge conforme retorno; não verificado remotamente | Confirmar merge e versão publicada no ambiente-alvo; Client com cadastro incompleto/completo e canais confirmados; destinatário controlado com nome completo. |
+| PR #245 | Aguardando merge conforme retorno; novas leituras já disponíveis no ambiente local | Confirmar merge e publicação no ambiente-alvo; verificar os contratos HTTP novos e os cenários abaixo. |
+| PRs #240–243 | Merge informado pelo backend | Confirmar publicação e executar reteste CT04/CT07 e itens 136–161; não marcar aprovados por resultado de testes do backend. |
+
+- [ ] Após #245 publicado: criar conta com moeda, editar outro campo e reabrir; confirmar que moeda persiste. Criar/editar conta sem moeda e validar compatibilidade; 400/409 devem ter mensagens específicas.
+- [ ] Após #245 publicado: transferência imediata retorna Completed; Strategy → Depósito retorna Initiated/dueAtUtc, reserva valor e permite apenas cancelamento autorizado com motivo/senha. Testar reserva, devolução e conclusão automática com massa financeira controlada.
+- [ ] Após #245 publicado: validar filtros de transação, logs de patrimônio, sub-recursos na auditoria, contratos/bens vinculados e equivalente na moeda principal dos bens com dados reais da versão publicada.
+- [ ] Após #245 publicado: testar 503 exchange_rate.unavailable mantendo lista independente; capital percentual null no total zero e consolidated null sem cotação.
+- [ ] Após #244 publicado: completar as três condições do Nível 1 e confirmar nível recalculado pelo servidor; conferir nome completo do destinatário e senha de seis dígitos, sem registrar credenciais.
+
+[Evidências locais e limites](evidence/qa-2026-11-19-backend-alignment/results.json). A sessão atual do portal não está vinculada a cliente; reteste positivo depende desse pré-requisito. Nenhuma falha de contrato HTTP foi promovida a bug apenas pela ausência de merge/publicação.
+
+Verificação técnica final desta adequação: **478/478 testes no painel e 508/508 no portal**, lint e build aprovados nos dois repositórios. `git diff --check` passou nos arquivos desta entrega. O check global ainda acusa whitespace em alterações externas (`docs/Api/milestone-3-swagger.json` no painel e `PRODUCT.md` no portal), preservadas. Detector visual tentou ler os caminhos WSL pelo launcher Windows e não conseguiu; não foi considerado evidência de aprovação. Sem commit ou deploy nesta entrega.
+
+### Reteste antes do documento para Éric — 19/11/2026
+
+[Evidência detalhada e pendências](evidence/qa-2026-11-19-backend-alignment/retest-before-eric.json).
+O portal carregou as contas após recarregar a sessão; o bloqueio anterior não permanece. Formulário bancário, catálogo de moedas e seleção de USD retestados sem gravação. Corrigida a grade do formulário para cinco campos e ações, com revisão desktop/mobile sem overflow externo. Nível 1 mostrou 2/3 e pendência de celular. No Admin, origem Strategy alterou o destino para Depósito e o prazo para Até 30 dias; nenhuma movimentação enviada.
+
+Testes direcionados: 41/41 Admin e 36/36 portal. Lint/build do portal e diff do arquivo corrigido aprovados. Persistência bancária, efeitos financeiros e transição de nível continuam pendentes; links corretos dos PRs solicitados para conferir merge/publicação. Documento para Éric não finalizado como homologado. Nenhum frame promovido por essa verificação parcial.
+
+### Reteste acompanhado em andamento — transferência imediata e celular
+
+Usuário executou a transferência de R$ 1,00 de Depósito para Strategy no cadastro Éric Vicente. Referência REQ-2026-B9C5BAE8: Processada, sem ações de aprovação; Depósito 50.000 → 49.999 BRL, Strategy parado 0 → 1 BRL, capital em contrato 0,10 BRL preservado. [Evidência](evidence/qa-2026-11-19-backend-alignment/assisted/immediate-result.json).
+
+Conectada confirmação de celular à pendência documental; corrigida entrada com espaços com máscara brasileira e normalização para API, mantendo códigos somente em memória. 14 testes direcionados aprovados. Confirmação real e retorno/cancelamento aguardam participação do usuário. Nenhum novo estado promovido como homologado; PDF aguarda resultados acompanhados.
+## Reteste acompanhado - resultado atualizado em 19/11/2026
+
+PRs #244 e #245 mergeados e publicados conforme confirmação repassada pelo usuário. Frontends ainda locais; não houve deploy nesta rodada.
+
+- REQ-2026-B9C5BAE8: Depósito → Strategy, BRL 1,00, Processada/concluída. Depósito 49.999,00 e Strategy 1,00 parado após operação.
+- REQ-2026-2E9FF17C: retorno BRL 1,00 criado Iniciada (19/11 16:08), prazo 19/12 16:08; cancelado às 16:17 após confirmação do usuário. Auditoria Initiated → Canceled e motivo preservados.
+- Portal após cancelamento: Strategy disponível BRL 1,00. Disponibilidade durante Iniciada não foi aferida; não declarar a reserva numérica homologada. Processamento automático depende de massa vencida.
+- Nível 1 permanece 2/3. Máscara de celular corrigida, digitação sequencial e limite conferidos. Solicitação de código retornou erro. Texto antigo atribuía todo 503 a armazenamento; corrigido para indisponibilidade genérica quando não há código storage. Causa do serviço ainda não determinada; não incluída como bug específico de storage/SMS.
+- Portal mostra confirmação de transferência desabilitada; consulta de disponibilidade não equivale a escrita homologada no portal.
+- Evidências: `docs/evidence/qa-2026-11-19-backend-alignment/assisted/final-result.json`. Documento atualizado em `output/pdf/Revisao-Eric-PR244-PR245.pdf`.
+### Reteste Nível 1 - 21/11/2026
+
+Envio recuperado: HTTP 200, accepted=true. Usuário confirmou código e a API respondeu HTTP 200, succeeded=true às 16:14:14 BRT. Após reload, GET /api/v1/client/profile/summary respondeu level=0, phoneVerified=false, profileCompleted=true e emailConfirmed=true às 16:14:51 BRT. Nível 1 permanece bloqueado por divergência integrada; não é falta de merge/publicação dos PRs #244/#245. [Respostas sanitizadas e IDs](evidence/qa-2026-11-21-phone-retest/results.json).
+
+Frontend corrigido: accepted/succeeded precisam ser true; falso/ausente não é sucesso. Descrição estática alterada para Cadastro, e-mail e celular, evitando confundir requisito com nível alcançado. 10 testes direcionados e lint aprovados. Não houve alteração manual do nível. O contador passa a requisitos de Nível 2 quando level=1; não exigir permanência de 3/3 no card após evolução.
+## Reteste publicado de 21/11/2026 — itens Éric
+
+Consultar `QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md` para os 28 itens e capturas. Passaram a consulta dos totais, a persistência de cancelamento com motivo, a abertura de contrato criado/rascunho e a exibição dos três requisitos do Nível 1. Persistem divergências frontend no saque legado, seleção do extrato, composição de carteiras e detalhes de Contratos; estes itens não estão aprovados e não foram classificados como bugs do backend. Não houve nova movimentação de saldo nem novo SMS nesta rodada. O histórico do teste anterior comprova a confirmação `succeeded=true` seguida de consulta com celular não confirmado; a leitura no portal publicado segue Nível 0.
+
+
+### Implementação após conferência do Éric — 21/11/2026
+
+A matriz QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md foi atualizada após implementar os ajustes. Retestes publicados: solicitações/contadores/vazios, rascunho com composição 20/50/30, detalhe e lista de participantes, extrato sem seleção, prazo no destino, carteira com sete moedas e extrato carregado, conta bancária legada até resumo/senha. Saque final e Nível 1 continuam bloqueados nos termos descritos na matriz. Nenhuma aprovação global de importações, inclusão de participante ou cenários sem massa. Os registros anteriores acima são históricos.

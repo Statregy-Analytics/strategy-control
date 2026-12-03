@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-03",
+  "scope": [
+    "1484:86740",
+    "1:54617",
+    "4:25438"
+  ],
+  "figmaSessionId": "2d2be0f2-451c-4507-945f-3537ea01c38a",
+  "figma": {
+    "1484:86740": {
+      "result": "designer_blocked",
+      "observation": "Only frame title and dashed empty container in fresh design context and screenshot."
+    },
+    "1:54617": {
+      "result": "designer_blocked",
+      "observation": "Imovel title, car illustration, six document groups; approved existing implementation has house and eight groups. No approved screen modified."
+    },
+    "4:25438": {
+      "result": "passed",
+      "observation": "Login composition, fields, links, primary action and glass background compared to fresh screenshot."
+    }
+  },
+  "browser": {
+    "environment": "https://hml.strategyanalytics.com.br",
+    "account": "Authorized fictitious QA PEP nao",
+    "checks": [
+      {
+        "scenario": "Logout renders login with usable inputs",
+        "result": "passed"
+      },
+      {
+        "scenario": "Sign in resumes stored step 6",
+        "result": "passed"
+      },
+      {
+        "scenario": "Back from step 6 renders step 5 with filled address and saved document notice",
+        "result": "passed"
+      },
+      {
+        "scenario": "Continue after SMS confirmation",
+        "result": "backend_blocked",
+        "route": "PATCH /api/v1/client/profile",
+        "status": 400,
+        "code": "customers.single_primary_contact",
+        "requestId": "01a23d132db27789a4d316bc87e19b52",
+        "correlationId": "01a23d132db2788cac91790543be256d"
+      }
+    ]
+  },
+  "apiRead": {
+    "result": "GET profile returns two active primary contacts",
+    "contacts": [
+      {
+        "kind": "Email",
+        "isPrimary": true,
+        "status": "Active",
+        "isVerified": true
+      },
+      {
+        "kind": "MobilePhone",
+        "isPrimary": true,
+        "status": "Active",
+        "isVerified": true
+      }
+    ],
+    "sensitiveValuesOmitted": true
+  },
+  "automated": {
+    "tests": 33,
+    "passed": 33,
+    "failed": 0,
+    "files": [
+      "registration-resume.test.mjs",
+      "registration-failure.test.mjs",
+      "registration-document-resume.test.mjs",
+      "session-isolation.test.mjs",
+      "public-auth.test.mjs"
+    ]
+  },
+  "limits": [
+    "Original historical expired session of QA account not reproduced: no password. Controlled expired-session/failed-refresh cases are automated, not browser time aging.",
+    "Loan mock persistence does not certify integrated simulation.",
+    "No new SMS, final submission, consent, document approval or financial action.",
+    "No runtime changes: existing published runtime inspected; no artificial deployment claimed."
+  ],
+  "checks": {
+    "portalLint": "passed",
+    "portalBuild": "passed",
+    "diffCheckScoped": "passed",
+    "publishedRuntime": "3d3209b9e2339db7644a4f238bdca39dbf5fca17",
+    "publicAndReleaseIndexSha256": "505593ef5b2953eb7f340510b25147e2e9989e7e7dfd1c380ba5dc06339b2fb3",
+    "adminLint": "passed",
+    "adminBuild": "passed",
+    "progressGenerator": "passed",
+    "progressClassification": "Two remaining validation states explicitly designer-blocked"
+  }
+}

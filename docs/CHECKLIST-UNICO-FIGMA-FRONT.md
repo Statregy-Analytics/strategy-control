@@ -1,21 +1,257 @@
+## Atualização atual — 27/11/2026
+
+## Revalidação dos três estados finais — 03/12/2026
+
+[Relatório atual e responsáveis](QA-2026-12-03-TRES-ESTADOS.md): login encerrado com teste no publicado e 33 regressões aprovadas. Restam dois estados sem decisão visual: EC01 continua vazio no Figma; frame de documentos de imóvel usa carro/seis grupos, divergindo da tela já aprovada (casa/oito). Não foram inventados elementos nem alteradas telas aprovadas. **Novo bloqueio HTTP pós-SMS:** PATCH do perfil rejeita os próprios Email e MobilePhone principais devolvidos pela API com 400 `customers.single_primary_contact`. Endereço e arquivo retomados; erro de avanço separado de sessão/layout. Runtime público já existente testado, sem alteração de produto ou redeploy neste lote. Panorama: 277/279 prontos (99,3%), dois em revalidação por designer, zero ajustes identificados, 100% com implementação existente.
+
+
+## SMS — reteste com destinatário autorizado — 03/12/2026
+
+Envio aceito, recebimento confirmado pelo usuário e código confirmado na API. `phoneVerified=true`, `documentLevel=1`; próximo bloqueio documental. Encerrada a pendência de entrega de SMS deste anexo: o destinatário fictício anterior não era permitido na homologação. [Evidências sanitizadas](evidence/qa-2026-12-03-eric-annex/results.json). Nenhum telefone integral ou código neste checklist.
+
+
+## Anexo do Éric — itens 5, 6, 7, 8 e 29 — publicado em 03/12/2026
+
+[Checklist específico e limites](QA-2026-12-03-ERIC-ITENS-5-6-7-8-29.md). A entrega de persistência anterior não encerrava este anexo. Home por nível, PEP, telefones e retomada do endereço corrigidos. Brasil: login/retomada e avanço5->6 com API real, PDF fictício e reuso do arquivo, incluindo reteste no publicado. Home0 publicada e demais combinações controladas.603 testes/lint/build/auditoria aprovados. **SMS resolvido:** reteste com destinatário autorizado200/accepted, recebimento confirmado e200/succeeded; phoneVerified=true e nível1. O503 anterior era restrição da massa. Migração servidor/banco depende de infraestrutura; não executada. Confirmação SMS positiva em mock não é homologação do provedor.
+
+
+## Correções publicadas — perfil PEP familiar — 03/12/2026
+
+[Entrega e reteste](QA-2026-12-03-CORRECOES-PERFIL-FAMILIAR.md): F1/F2 contatos arquivados, F3 relógio/fuso e F5 sete campos pessoais corrigidos e testados com a conta no publicado. Dados restaurados; PEP preservado. 500 testes Admin e 596 Cliente; lint/build/auditoria aprovados. Permanecem decisões de tema, residência e nome da sessão; sem falha de persistência demonstrada. Nenhum campo ou ação extra criado. Fonte atual: [resultados](evidence/qa-2026-12-03-profile-corrections/results.json).
+
+
+## Validação campo a campo — perfil PEP familiar — 03/12/2026
+
+[Checklist detalhado](QA-2026-12-03-EDICAO-PERFIL-FAMILIAR.md): 23 campos salvos pelo Admin e confirmados na API; sete campos readonly com PATCH disponível testado separadamente. Pendências reais de front: contatos arquivados, relógio/fuso, tema e edição pessoal bloqueada. Dúvidas de contrato: projeção do nome em sessão existente, país do endereço versus preferências e limpeza por string vazia. Valores originais restaurados; telefones fictícios arquivados e histórico preservado. Compliance/documentos/credenciais não aprovados por este teste. Diagnóstico, sem correção/deploy de produto.
+
+
+## Carregamento nas transições do cadastro — publicado em 03/12/2026
+
+[Resultados e limites](evidence/qa-2026-12-03-registration-loading/results.json) · [deploy concluído](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47140694483).
+
+Acréscimo de UX solicitado expressamente pelo usuário: reutilizado Quasar Loading, sem novos campos, botões ou composição do cadastro. Feedback para consultas, salvamento, confirmação de e-mail, criação de conta e verificação da sessão nas trocas de etapa. Operações sobrepostas mantêm o overlay até a última terminar; finally e desmontagem removem o feedback em sucesso, falha ou saída da página. Sem porcentagem fictícia de upload.
+
+594 testes, lint/build e auditoria da CI aprovados. Versão pública confirmada por SHA256 do HTML. Navegador publicado: etapa6 Voltar mostrou Carregando cadastro…; na etapa5 o formulário e Voltar ficaram disponíveis e o overlay saiu. Nenhum dado do cadastro foi alterado nesse reteste e a aba original do usuário foi preservada. Erros/desmontagem e concorrência cobertos por testes automatizados; criação/novo código de e-mail e upload não repetidos nesta rodada. Nenhum frame promovido a aprovado integralmente por esse feedback; panorama preservado.
+
+
+## Deploy do cadastro concluído — 03/12/2026
+
+**Substitui o bloqueio de publicação das seções anteriores.** [Resultados e limites](evidence/qa-2026-12-03-portal-deploy/results.json) · [deploy aprovado](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47136619093).
+
+- Permissão reparada somente em `/data/strategy-v2/releases`, sem mudanças recursivas. Auditoria mantida. Base anterior comprovada: 792 arquivos idênticos por caminho/hash à release manual de 27/11. Código reconciliado no commit 2a15264; correção 01139a4 publicada pela CI.
+- Instalação limpa: 588 testes, lint/build e auditoria aprovados. Symlink ativo e SHA256 do HTML público iguais ao build validado.
+- Navegador publicado: Não PEP, PEP titular e Familiar PEP abrem o formulário de etapa5 e voltam à etapa4 preservando escolhas/dados. Não PEP também avança de volta à etapa5 e retoma etapa5 após sair e entrar sem `next` na URL. Não foram enviados documentos nem concluídos cadastros.
+- Não equivale a reproduzir a sessão antiga da conta original do QA, testar passagem real de tempo, todos os países ou toda a entrega. Login e frame Brasil mantidos em revalidação pelos limites registrados; sem promover aprovação completa por um reteste parcial.
+
+
+## Reprodução do bloqueio da etapa 5 nas três respostas PEP — 03/12/2026
+
+[Evidências e limites](evidence/qa-2026-12-03-pep-registration/results.json). Criadas três contas fictícias com aliases autorizados e e-mails confirmados. Todas preservaram corretamente a resposta PEP. Sem endereço, `documents/overview` respondeu 403 ProfileIncomplete nas três; depois de endereço fictício, respondeu 200 nas três. Resetado somente esse endereço de teste para manter o cenário reproduzível.
+
+Tela vazia do print reproduzida no navegador HML com a conta Não PEP. Correção local abriu o formulário nas três contas e manteve Voltar para etapa 4 com os dados correspondentes. Na conta Não PEP, Continuar da etapa 4 voltou à etapa 5 e o envio sem arquivos foi impedido. Sem upload, envio final ou aceite de termos nesta rodada. A conta original do QA não foi acessada.
+
+Corrigida ordem da consulta: deferir somente o 403 estruturado ProfileIncomplete para permitir preencher endereço; salvá-lo antes de conferir o overview e impedir uploads se a nova leitura falhar. Falhas gerais mantêm a ação Voltar existente e não culpam automaticamente o país. 588 testes, lint/build aprovados. Correção no worktree e patch próprio nas evidências, sem publicar alterações locais anteriores. **Ainda sem publicação**, pelo bloqueio de permissão do deploy e necessidade de reconciliar a fonte da release manual de 27/11. Outros países, sessão envelhecida real e demais itens do QA não foram aprovados por este teste.
+
+
+## Retorno do Éric — sessão e retomada do cadastro — 03/12/2026
+
+**Publicação bloqueada:** checks da CI aprovados após atualização de `cross-spawn`; upload recusado por permissão na pasta de releases. Nenhuma ativação. Preservada a release manual de 27/11; reconciliar sua fonte antes de substituir. [Registro completo](QA-2026-12-03-RETORNO-ERIC-CADASTRO.md).
+
+[Evidências e limites](evidence/qa-2026-12-03-registration-session/results.json).
+
+- Item 7/sessão: corrigido 401 após tentativa única de refresh que não encerrava a sessão inválida; retorno ao login preserva a etapa segura em `next`. Leituras de identidade/acesso têm timeout de 15 segundos. Layout não alterado.
+- 572 testes da cópia isolada aprovados, 19 direcionados de sessão/retomada, lint/build e diff aprovados. Não inclui alterações locais anteriores de Home, telefone, PEP ou documentos.
+- Revalidação integral com a conta que originou o relato ainda necessária; falha específica do QA não foi reproduzida. Não chamar os testes automatizados de homologação completa do wizard.
+- Anexo: itens 5/6 (bloqueios da Home), 8 (telefone) e 29 (PEP) têm implementações locais em andamento; não aprovados nem publicados por esta correção. Etapa 5/403 deve ser investigada separadamente de sessão expirada; falta de país e acesso negado não são equivalentes.
+- Região servidor/banco e indisponibilidade de SMS: validar com backend; sem migração ou teste de provedor nesta entrega. Consulta em tempo real a dívidas de Creditas/Itaú é estudo separado de integração com credores, não uma correção de layout, e não foi prometida como viável ou implementada.
+
+
+## Reteste das correções de histórico — 27/11/2026
+
+**Itens 1 e 3 encerrados no cenário reportado:** perfil 23b8042b mostra Local Admin nos eventos antigos de Compliance (14:58:29/14:58:57); SOL-2026-00004 mostra Cliente / criação / Nova e Admin · Local Admin / Nova → Em contato. Consultas no ambiente publicado, sem mutações, alteração de fontes ou deploy. [Evidências](evidence/qa-2026-11-27-histories-fixed/results.json).
+
+**Dívidas aguarda decisão de produto**, não cobrança de bug: duas taxas e conversão; cardinalidade de boletos; catálogo de tipos; tratamento de Canceled. Figma CT19 confirma Automático/Manual e exige não sobrescrever Quitada/Em renegociação/Suspensa no cálculo automático. Exemplo de tipo é Crédito com garantia de imóvel, sem catálogo expandido. Não foram aprovadas propostas em nome do usuário.
+
+**Empréstimos:** simulação confirmada pelo backend como Marco 4, sem rotas/payloads definidos; consulta permanece disponível. Servidores locais não foram iniciados.
+
+
+## Reteste da ordem inversa — 27/11/2026
+
+**Aprovado nas duas ordens.** Em Teste.Teste (8558fa32-31b1-413c-9740-6a3125bb1efe), Compliance OK foi salvo às 17:11:02 sem identificação aprovada: permaneceu Prospect. Envio de PDF fictício como RG às 17:11:42 deixou documento Pendente e cliente Prospect. Aprovação às 17:11:51 disparou Ativo automaticamente às 17:11:53. Recarga confirmou Ativo / OK / RG Aprovado (America/Sao_Paulo).
+
+Complementa o reteste anterior de documento já aprovado → Compliance OK. Nenhum status editado manualmente. Fixture genérica explicitamente fictícia, sem análise de autenticidade de documento real. Sem mudança de código/publicação. Autoria humana no histórico segue pendente.
+
+[Evidências da ordem inversa](evidence/qa-2026-11-27-prospect-active-inverse/results.json).
+
+
+## Reteste de ativação automática — 27/11/2026
+
+**Aprovado:** cliente de teste Teste Vintequadrodoonze (b012b890-102e-4bb0-b373-d8ee3e05e2f5), inicialmente Prospect com RG frente/verso aprovado e Compliance Pendente, passou automaticamente a Ativo ao salvar Compliance OK. Histórico: mudança automática em 15:26:48 (America/Sao_Paulo). Recarga confirmou persistência. Em seguida, Compliance Pendente manteve Ativo, inclusive após recarga. Final: Ativo / OK / RG aprovado.
+
+Encerra a pendência da rodada anterior para a ordem **documento já aprovado → Compliance OK**. Não certifica a ordem inversa nem todos os ramos de bloqueio. Sem edição manual do status, alteração de código ou nova publicação. Autoria humana dos eventos de Compliance segue pendente; evento automático pode ter autoria de sistema.
+
+[Evidências](evidence/qa-2026-11-27-prospect-active/results.json).
+
+
+## Entrega de 27/11 — Compliance/PEP e parcelas de Dívidas
+
+Publicado em homologação: Admin **qa-20261127-compliance-debts-c8645df8fb20**. HTML público conferido por SHA-256. Portal sem alteração nesta rodada.
+
+- **Compliance/PEP:** card canônico e PUT integrados; não exige alerta legado. Situação, classificação PEP, cargo, órgão, período e observação. Validação condicional antes do envio e atualização das seções após salvar. Reteste com cliente fictício: Titular/OK e Relacionado/Alerta gravados; persistência após recarregar; cadastro final OK/Não é PEP. Bloqueado sem observação rejeitado no frontend. Não certifica a transição Prospect → Ativo com aprovação documental.
+- **Dívidas:** criação e atualização das parcelas, leitura na tabela e no detalhe, próximo vencimento no resumo, histórico. Teste fictício: parcela 1/10 → 2/10, vencimento 01/12/2026 → 01/01/2027, saldo zero. Recarregamento confirmou persistência. Registro QA mantido para reteste, sem operação de carteira/cobrança. Dívida cancelada não pode ser editada; principal/parcela zero bloqueados localmente.
+- **Figma preservado:** taxas mensal e anual, modo e dados do boleto permanecem presentes, mas indisponíveis onde não há contrato HTTP compatível. Não foi inventada conversão de taxa nem correspondência Suspensa/Cancelada.
+- **Backend:** nome do autor ausente no histórico de Compliance; completar contrato de taxas/modo/boleto e esclarecer status/data manual/catálogo de tipos. [Nota pronta](NOTA-BACKEND-COMPLIANCE-DIVIDAS-2026-11-27.md).
+- **Qualidade:** 25 testes direcionados, lint, build e diff dos fontes aprovados; revisão visual no publicado. [Evidências](evidence/qa-2026-11-27-compliance-debts/results.json).
+- Inventário histórico: **279 estados, 277 prontos, 2 em revalidação, 0 em implementação/ajuste; 100% com implementação existente**. Não significa homologação integral; a integração de Compliance adicional não aumenta artificialmente o inventário.
+
+
+Admin e portal publicados com integração canônica de Arquivo único, histórico específico de solicitações, apresentação de empréstimos e dados reais nos cards existentes da Home. Reteste Nível 3: quatro operações, seis PDFs válidos, históricos, leitura/filtro de comunicados e carteiras zeradas. [Resultados e limites atuais](QA-2026-11-25-REVALIDACAO-18.md). Usuário decidiu manter exatamente o Figma: nenhuma linha extra de documento e nenhum fluxo removido.
+
+Marco 4 permanece separado de pendências de frontend (editor Compliance/PEP e parcelas de Dívidas). Histórico antigo da SOL-2026-00004 ainda não permite confirmar status inicial/anterior; autoria foi comprovada. Panorama da base histórica: 279 estados, 277 prontos no frontend, 2 em revalidação, 0 sem implementação; 100% de implementação existente **não significa homologação integral ou encerramento das novas integrações**. Registros abaixo são históricos.
+
+## Atualização de 25/11 — rodada dos 18 estados
+
+## Publicação atual — revisão visual de 25/11
+
+Admin e portal publicados; conferência de Home zerada, mostrar/ocultar saldos, Contratos sem registros e LG07 empilhado aprovada. Limites de nível e integrações permanecem separados. [Releases, capturas e verificações](evidence/qa-2026-11-25-visual14/publication/results.json). Os registros abaixo são históricos.
+
+
+Quatro estados encerrados: oferta (2), documentos Brasil e atividade trabalhista/PEP. Restam 14 em revalidação. [Evidências e dependências atuais](QA-2026-11-25-REVALIDACAO-18.md). O contrato publicado de PEP/compliance supera cobranças antigas; editor Admin ainda precisa integração e confirmação dos valores aceitos.
+
+Atualização 25/11, 15h43: aprovação conjunta e Arquivo único retestados no publicado. Corrigida apresentação/restauração de SingleFile no portal; retomada sem reupload validada. [Resultado e dependências atuais](QA-2026-11-25-RETESTE-ERIC.md). Panorama: 279 estados, 261 prontos, 18 em revalidação, 0 sem implementação; 100% de implementação existente, sem equivaler a homologação integral.
+
+Atualização 25/11, 15h33: Home zerada da nova conta aprovada; frente/verso persistidos após recarga e downloads idênticos aos originais. Evidência: [Reteste atual](QA-2026-11-25-RETESTE-ERIC.md). Panorama: 279 estados, 260 prontos, 19 em revalidação, 0 ajustes sem implementação; 100% de implementação existente, sem equivaler a homologação integral.
+
 # Checklist único — telas do Figma e integração
+
+## Publicação e reteste do retorno Éric — 25/11/2026
+
+Admin e portal publicados por release direta dos builds validados. [Resultado atual e mensagem separada para o backend](QA-2026-11-25-RETESTE-ERIC.md). Confirmados zeros sem bens/capital, expansão independente, auditoria real de solicitações, Contratos sem registros e navegação de cinco passos sem envio. Documentos completos, compliance, SMS secundário e Home com quatro zeros continuam em revalidação. 490 testes Admin e 572 Portal aprovados; lint/build aprovados. Nenhum commit/push nesta entrega.
+
+
+## Retorno do Éric — correções de 25/11/2026
+
+[Correções por item, validações e dependências](QA-2026-11-25-RETESTE-ERIC.md). Alterações locais em cadastro, PEP, celulares, documentos, Contratos, solicitação de investimento e estados vazios das carteiras. Esta rodada ainda não está publicada nem homologada integralmente. O retorno reabre oito estados existentes: inventário histórico com **279 estados, 258 prontos, 21 em revalidação e 0 sem implementação existente**. Os novos nós de compliance citados pelo Éric não fazem parte dessa base histórica e continuam pendentes; 100% de implementação existente da base não significa que todas as novas exigências estão entregues.
+
+## Publicação do complemento de empréstimos — 24/11/2026
+
+Publicado em homologação: `8951dd1`; [pipeline concluído](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/45468559340). Testes, lint e build remotos aprovados. Arquivo novo de LoanPage confirmado no domínio publicado. Navegador: controle de Nível 3 preservado; retorno à Home e saldos conferidos. Reteste do detalhe com documentos reais ainda depende de conta elegível. [Evidências](evidence/qa-2026-11-24-revalidation13/results.json). Nenhum dos 13 frames completos promovido por este smoke.
+
+## Complemento frontend dos 13 estados — 24/11/2026
+
+[Implementação e mensagens separadas para backend/Éric](COMPLEMENTO-FRONTEND-13-MENSAGENS.md). Detalhe de empréstimo ligado aos GETs de documentos, URL temporária e histórico; status em português; isolamento entre rota/sessão e erros por seção. 14 testes de ciclo de vida adicionados. Prévia visual fictícia desktop/mobile removida ao terminar. Reteste integrado permanece dependente de conta Nível 3 com documentos; não foi aprovada uma solicitação nem simulado upload.
+
+Mantidos 279 estados: 266 prontos, 13 em revalidação, 0 em ajustes visuais, 100% de implementação existente. O complemento não encerra os frames completos. Nenhuma mudança na mensagem já enviada sobre item 68.
+
+## Revalidação dos 13 estados — 24/11/2026, rodada complementar
+
+[Lista exata por estado e responsável](REVALIDACAO-13-DEPENDENCIAS.md) · [Evidências](evidence/qa-2026-11-24-revalidation13/results.json).
+
+Nenhum estado completo liberado nesta rodada: permanecem 3 definições do Éric, 5 fluxos de empréstimo, 3 variantes de contrato e 2 Homes completas. Figma e OpenAPI atual reconsultados. Conta publicada continua bloqueada no Nível 3; Home tem gráficos indisponíveis e Comunicação exige Nível 2. Detalhe real de contrato carrega dados básicos, mas não projeções/aplicativo.
+
+Correção do diagnóstico anterior: conta Nível 3 e publicação do backend não bastam; há adaptadores de integração frontend ainda não conectados em contratos/ofertas. Dependências HTTP, massa e trabalho frontend discriminados no registro. Item 68 continua encerrado apenas para saldos. Panorama preservado: 279 / 266 prontos / 13 em revalidação / 0 em ajustes visuais; 100% com implementação existente, sem aprovação integrada geral. Sem código alterado nem novo deploy.
+
+## Item 68 — complemento publicado com saldos zero, 24/11/2026
+
+**Encerrado no escopo dos saldos solicitado por Éric.** Na conta autenticada pelo usuário, Depósito e Strategy exibiram R$ 0,00, Patrimônio e Total R$ 850.000,00. Carregamento comum, mostrar/ocultar conjunto e recarga aprovados no domínio de homologação. Combinado ao teste anterior com Strategy positiva, confirma os três critérios do item 68.
+
+[Capturas e resultado](evidence/qa-2026-11-24-item68-zero/results.json). A conta tem patrimônio declarado: não é uma validação do estado completo de conta nova com quatro zeros. Gráficos e Comunicação mantêm dependências próprias. Nenhum código ou saldo alterado; mensagem enviada ao Éric preservada. Panorama: 279 estados, 266 prontos, 13 em revalidação, 0 em ajustes; 100% com implementação existente, sem aprovação integrada geral.
+
+## Cadastro e item 68 — reteste publicado em 24/11/2026
+
+Portal `d2b3fbb` publicado; pipeline 45460807451 concluído com sucesso. [Resposta curta para Éric](RESPOSTA-ERIC-CADASTRO-ITEM68.md) · [Evidências e capturas](evidence/qa-2026-11-24-cadastro-item68/results.json).
+
+- Cadastro: fechamento não reproduzido ao preencher nome em homologação (Codex/Edge) e local. Repetido após publicação no Codex. Sem alteração especulativa no cadastro e sem afirmar causa/correção; criação completa e SMS não fazem parte deste reteste.
+- Item 68: erros da consulta operacional de carteiras isolados dos cards alimentados por Home. Conferidos carregamento comum, ocultar/revelar juntos e Total incluindo Strategy no ambiente publicado. Zeros cobertos por testes automatizados; conta zerada ainda não retestada nesta rodada publicada. Gráficos e Home completa mantêm suas dependências anteriores.
+- 555 testes Portal, lint, build e diff dos arquivos alterados aprovados. Whitespace preexistente em PRODUCT.md preservado fora do commit. Item 133 já publicado e retestado na rodada anterior.
+- Panorama mantido: 279 estados, 266 prontos, 13 em revalidação, 0 em implementação/ajustes; 100% com implementação existente, sem homologação integrada geral.
+
+## Revisão dos 30 estados — 24/11/2026
+
+Correções publicadas: Admin `7e4e948` ([pipeline](https://github.com/Statregy-Analytics/strategy-control/actions/runs/45420022873)) e Portal `2ba1c5e` ([pipeline](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/45420040169)). Ambos concluídos com sucesso. Smoke publicado: colunas da Strategy, quatro áreas de documentos e controle do histórico de aportes. [Três definições para Éric e mensagem pronta](REVISAO-ERIC-DEFINICOES-FIGMA.md).
+
+Revisados os 30 estados: 17 liberados no frontend e 13 permanecem em revalidação. Panorama atual: **279 estados, 266 prontos, 13 em revalidação, 0 em implementação/ajustes; 100% com implementação existente**, sem homologação integrada geral. Esta seção substitui os totais históricos abaixo.
+
+[Resultados por frame e capturas](evidence/qa-2026-11-24-review30/results.json). Correções em contratos, carteiras e aportes do portal. 489 testes Admin e 553 Portal aprovados. Pendências: três definições do designer, cinco fluxos de empréstimo bloqueados por Nível 3, três variantes de contrato com aplicativo/projeções pendentes e duas Homes sem dados completos para comparação. Prévia fictícia não equivale a integração.
+
+
+## Implementação das telas restantes — 24/11/2026
+
+Publicado em homologação: `60997c5` e `8e289dd`, [pipeline concluído](https://github.com/Statregy-Analytics/strategy-control/actions/runs/45412663258). Abertura das três telas e índice do comunicado conferidos no ambiente publicado. 488 testes locais, lint/build e diff dos fontes aprovados.
+
+Prioridade atual do usuário: completar as telas existentes no Figma e revisar depois. CT12 e editores CO04/CO05 implementados; [evidências e limites](evidence/qa-2026-11-24-figma-screens/results.json). Agora todas as 279 telas/estados têm implementação existente: 249 prontos e 30 aguardando revisão, 0 sem implementação. **100% de existência de frontend não significa 100% de fidelidade aprovada nem integração liberada.**
+
+- CT12 disponível em Contrato → Motores e Operações → Adicionar operação; formulário e seleção LONG/SHORT. Registro indisponível até integração HTTP.
+- Insight/Comunicado: blocos de texto, títulos, imagem, vídeo, documento e link; mover/remover, prévia e índice automático H2/H3. Arquivos ficam na prévia local; a gravação editorial não foi inventada.
+- Controles complementares de blocos e posição da abertura CT12 entram na revisão posterior. Nenhum comunicado publicado e nenhuma operação financeira enviada.
+
+
+## Integrações de contratos publicadas — 24/11/2026
+
+[Entrega, mensagem e bloqueios atuais](QA-2026-11-24-CONTRACT-INTEGRATIONS.md) · [Reteste publicado](evidence/qa-2026-11-24-contract-integrations/results.json) · [Somente acréscimos visuais para Éric](../output/pdf/Eric-Acrescimos-para-o-Figma.pdf).
+
+- Publicado `ede7498`, pipeline 45405391459 concluído. Upload multipart por tipo, lista e visualização do arquivo fictício persistido conferidos em homologação.
+- Inclusão de participante integrada ao POST existente, com contribuições, índice, senha e solicitação vinculada. Preparação de Éric/Strategy/BRL/R$ 1,00 conferida; não enviada porque capital/índice atuais estão indisponíveis. Data somente leitura. Sem nova movimentação financeira.
+- Download direto falhou; visualização funciona. Causa ainda não comprovada, portanto não cadastrar como bug exclusivamente do backend.
+- 484 testes, lint/build e diff dos fontes aprovados. Revisão desktop concluída; tentativa de viewport móvel não teve efeito e não conta como aprovação móvel.
+- Mantidos 279 estados: 249 prontos, 27 em revalidação e 3 em ajuste; 98,9% com implementação existente, sem aprovação integrada geral.
+
+
+
+## Complemento visual da Home — 24/11/2026
+
+Detalhes Disponível/Reservado e Em contratos/Parado removidos da área abaixo dos valores dos cards. Agora usam o q-tooltip existente sobre o valor, com acesso por teclado e sem conteúdo/tabstop quando os saldos estão ocultos ou o bloco indisponível. Não altera saldos da API, layout, campos nem ações. 553 testes, lint/build e diff do commit aprovados. Publicado e retestado em homologação: cards sem lista, tooltip por foco e ocultação sem vazamento de detalhes; [evidências e limites](evidence/qa-2026-11-24-home68-tooltip/results.json). Não promove aprovação integral dos frames da Home.
+
+## Reteste dos itens 68 e 133 — 24/11/2026
+
+[Entrega e limites dos testes](QA-2026-11-24-ITENS-68-133.md) · [Evidências](evidence/qa-2026-11-24-home68-cancel133/results.json).
+
+- Item 68 integrado e publicado: Depósito, Strategy, Patrimônio e Total leem `GET /client/home.wallets`, na moeda principal, sem soma ou conversão no front. Zeros reais preservados. Formulários de movimentação mantêm os saldos operacionais na moeda original.
+- Éric: quatro valores e ocultar/exibir conferidos no navegador publicado. Cláudio: valores conferidos na API nesta rodada, sem login no navegador. Total em 390px corrigido e retestado publicado, sem overflow horizontal. Zero, indisponibilidade e falhas independentes testados automaticamente.
+- Item 133: cancelada apenas a solicitação fictícia própria SOL-2026-00003. Motivo obrigatório, status persistido, contadores, filtro Canceladas e ações desabilitadas conferidos. Nenhum contrato criado nem movimentação financeira executada; não exigiu alteração no Admin.
+- Histórico da solicitação continua indisponível no detalhe (DTO sem `history`); motivo aparece na lista. Gráficos/posição/rendimento da Home não foram liberados nem aprovados por esta correção de saldos. Sem novo bloqueio de API demonstrado nos quatro cards ou no cancelamento.
+- Portal publicado nos commits `793a55c` e `83ca74d`; 553 testes, lint, build e auditoria aprovados. [Deploy final](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/45400104889) concluído. Evidência por hash dos assets em `publication.json`.
+
+## Reteste após confirmação de publicação — 19/11/2026
+
+PRs #244 e #245: **merge e publicação confirmados pelo usuário a partir do retorno do backend**. Esta atualização substitui a pendência de merge das seções históricas abaixo; não comprova SHA remoto nem deploy do frontend.
+
+- [Documento para Éric com capturas e revisão de design](../output/pdf/Revisao-Eric-PR244-PR245.pdf).
+- [Resultados, testes e limites da rodada](evidence/qa-2026-11-19-backend-alignment/post-publication/results.json).
+- Persistência bancária pelo Admin comprovada: criar em USD, reabrir, alterar tipo mantendo USD, limpar moeda e reabrir sem moeda. Registro fictício arquivado e ausência na listagem confirmada após correção de frontend.
+- Corrigida listagem de contas arquivadas. 77 testes direcionados aprovados; verificação bancária após correção 11/11, lint/build Admin e diff dos arquivos alterados aprovados.
+- Totais, histórico, Strategy e Nível 1 2/3 recapturados. Não homologados: efeitos financeiros, transição 3/3, persistência pelo portal e erros 400/409/503. Troca de abas bancárias do portal exigiu reload; cenário permanece em revalidação, sem classificá-lo como erro de backend.
+- Nenhuma movimentação financeira, commit ou deploy do frontend nesta rodada. O documento está finalizado para revisão de design, sem afirmar homologação integral.
+
+## Adequação ao retorno do backend — 19/11/2026
+
+Reteste antes do documento para Éric: [resultados observados, correção visual e bloqueios restantes](evidence/qa-2026-11-19-backend-alignment/retest-before-eric.json). A sessão Client voltou a carregar após reload; a edição bancária e o progresso 2/3 foram observados, sem homologar gravações.
+
+Índice da entrega: [cenários e dependências dos PRs #244/#245](MILESTONE-3-MANUAL-TEST-CHECKLIST.md#adequação-aos-prs-244-e-245--19112026) · [evidências e limites](evidence/qa-2026-11-19-backend-alignment/results.json).
+
+Novas rotas de carteiras integradas sem alterar a composição por tipo do Figma; totais e lista carregam independentemente. Moeda bancária preservada na edição; contas antigas sem moeda continuam elegíveis. Transferências respeitam as ações disponíveis; histórico incorpora os novos detalhes e patrimônio. Portal exige cadastro completo no progresso do Nível 1 e senha de seis dígitos na transferência. Não houve deploy nem confirmação remota do merge nesta entrega.
+
+O retorno informa **#244 e #245 aguardando merge**. Leituras novas funcionaram no backend do ambiente local, o que não confirma a publicação nos demais ambientes. Persistência e efeitos financeiros continuam pendentes de versão publicada, sessão Client vinculada e dados controlados. PRs #240–243 foram informados como mergeados; os retestes de contratos permanecem no checklist, sem aprovação por inferência.
+
+Panorama preservado: **279 estados; 258 prontos no frontend, 8 em revalidação e 13 em implementação/ajuste. Implementação existente: 266/279 (95,3%)**, sem homologação integrada concluída. Overrides recebem evidência complementar somente para a composição Strategy observada; nenhum frame foi promovido apenas pelo comunicado.
+
 
 Atualização: 18/11/2026. Este é o índice desta revisão ampla. Evidências anteriores continuam nos documentos vinculados; uma tela existente não é automaticamente considerada revalidada nesta rodada.
 
 <!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em 2026-11-19. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Os 30 agrupamentos/conexões do inventário foram excluídos.
+Atualizado em 2026-12-03. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Os 30 agrupamentos/conexões do inventário foram excluídos.
 
 | Situação | Quantidade |
 | --- | ---: |
 | Total inventariado | **279** |
-| Prontas no frontend | **262** |
-| Implementadas, aguardando revalidação/comparação completa | **14** |
-| Ainda exigem implementação, complemento ou correção | **3** |
-| Com implementação existente (prontas + revalidação) | **276 / 279 (98,9%)** |
+| Prontas no frontend | **277** |
+| Implementadas, aguardando revalidação/comparação completa | **2** |
+| Ainda exigem implementação, complemento ou correção | **0** |
+| Com implementação existente (prontas + revalidação) | **279 / 279 (100,0%)** |
 
-**Para encerrar o front faltam 3 itens de implementação/ajuste e 14 de revalidação.** “Pronto no frontend” não significa fluxo integrado liberado: dependências de backend/designer podem afetar também telas prontas. Os números não classificam toda pendência como tela nova nem como problema de API. A comparação de Crédito, carteira global e editor editorial que não foi concluída integralmente permanece em revalidação.
+**Para encerrar o front faltam 0 itens de implementação/ajuste e 2 de revalidação.** “Pronto no frontend” não significa fluxo integrado liberado: dependências de backend/designer podem afetar também telas prontas. Os números não classificam toda pendência como tela nova nem como problema de API. Os estados pendentes e os responsáveis pelo desbloqueio estão identificados individualmente no progresso atual; não devem ser interpretados automaticamente como ajustes de código.
 
 Fonte por frame: [progresso atual](FRONTEND-PROGRESS.json). A base anterior permanece histórica; [atualizações com evidências](FRONTEND-PROGRESS-OVERRIDES.json) registram cada mudança. Ao finalizar **cada entrega**, atualizar os IDs comprovados, executar `node scripts/frontend-progress.mjs` e informar este panorama na resposta final.
 <!-- frontend-progress:end -->
@@ -1407,7 +1643,7 @@ Legenda vigente: classificação de 16/11 por código e evidências, detalhada e
 | [1484:73324](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73324) | CT09 · MD · Adicionar cliente vinculado · DESIGN GLASS                                        | Pronto no front · C06 |
 | [1484:73364](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73364) | CT10 · MD · Ver detalhes do cliente · DESIGN GLASS                                            | Pronto no front · C02 |
 | [1484:73521](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73521) | CT11 · CP · Motores e operações · Maximizado · DESIGN GLASS                                   | Pronto no front · C02 |
-| [1484:73658](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73658) | CT12 · MD · Adicionar operação intradiária · DESIGN GLASS                                     | Implementação/ajuste pendente · C03 |
+| [1484:73658](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73658) | CT12 · MD · Adicionar operação intradiária · DESIGN GLASS                                     | Pronto no front · C03 |
 | [1484:73745](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73745) | CT13 · CP · Ativos do contrato · Maximizado · DESIGN GLASS                                    | Pronto no front · C05 |
 | [1484:73893](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-73893) | CT14 · PE · Ativos do contrato · Editar ativo / Excluir · DESIGN GLASS                        | Pronto no front · C05 |
 | [1484:74090](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-74090) | CT15 · CP · Dívidas vinculadas · Maximizado · DESIGN GLASS                                    | Pronto no front · C05 |
@@ -1449,7 +1685,7 @@ Legenda vigente: classificação de 16/11 por código e evidências, detalhada e
 | [1484:79941](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-79941) | EC07 · Fechamento soberano · separador                                                        | Pronto no front · L04 |
 | [1484:79981](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-79981) | F03 · Edição da lógica · Simulações + validação                                               | Agregador/conexão — fora do percentual; ver estados filhos |
 | [1484:79982](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-79982) | LG06 · PE · Modo de edição · Simulação abaixo · TELA BASE DE EDIÇÃO · DESIGN GLASS            | Pronto no front · L01 |
-| [1484:82147](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-82147) | LG07 · EC · Simulação ao lado · PAINEL DE ESTADOS DO COMPONENTE · DESIGN GLASS                | Implementado · revalidar · L01 |
+| [1484:82147](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-82147) | LG07 · EC · Simulação ao lado · PAINEL DE ESTADOS DO COMPONENTE · DESIGN GLASS                | Pronto no front · L01 |
 | [1484:83473](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-83473) | LG08 · MD · Validação da lógica · MODAL ISOLADO · DESIGN GLASS                                | Pronto no front · L03 |
 | [1484:83539](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-83539) | F04 · Estados complementares do motor · Histórico completo + configuração minimizada          | Agregador/conexão — fora do percentual; ver estados filhos |
 | [1484:83540](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-83540) | LG09 · SP · Histórico completo do motor · SUBPÁGINA · DESIGN GLASS                            | Pronto no front · L03 |
@@ -1539,9 +1775,9 @@ Legenda vigente: classificação de 16/11 por código e evidências, detalhada e
 | [1484:96758](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-96758) | CO07 · MD · Criar novo redator · MODAL FIXO · ALTURA NATURAL · DESIGN GLASS                   | Pronto no front · M02 |
 | [1484:96838](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-96838) | CO08 · MD · Prévia · Visualização do cliente · MODAL FIXO · DESIGN GLASS                      | Pronto no front · M01 |
 | [1484:96881](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-96881) | F03 · Editores de conteúdo · Insight / Comunicado / Relatório                                 | Agregador/conexão — fora do percentual; ver estados filhos |
-| [1484:96882](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-96882) | CO04 · SP · Criar Insight · EDITOR BASE · DESIGN GLASS                                        | Implementação/ajuste pendente · M03 |
-| [1484:97193](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-97193) | CO05 · SP · Criar Comunicado Oficial · VARIAÇÃO EDITORIAL · DESIGN GLASS                      | Implementação/ajuste pendente · M03 |
-| [1484:97530](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-97530) | CO06 · SP · Criar Relatório · EDITOR ESPECÍFICO · DESIGN GLASS                                | Implementado · revalidar · M03 |
+| [1484:96882](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-96882) | CO04 · SP · Criar Insight · EDITOR BASE · DESIGN GLASS                                        | Pronto no front · M03 |
+| [1484:97193](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-97193) | CO05 · SP · Criar Comunicado Oficial · VARIAÇÃO EDITORIAL · DESIGN GLASS                      | Pronto no front · M03 |
+| [1484:97530](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-97530) | CO06 · SP · Criar Relatório · EDITOR ESPECÍFICO · DESIGN GLASS                                | Pronto no front · M03 |
 | [1484:97906](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-97906) | EC02 · Painel de estados do componente · Editor                                               | Pronto no front · M03 |
 | [2255:282](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2255-282)     | F01 · Configurações › Auditoria · Consulta geral                                              | Agregador/conexão — fora do percentual; ver estados filhos |
 | [2255:283](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2255-283)     | AU01 · SP · Configurações › Auditoria · Consulta geral                                        | Pronto no front · M04 |
@@ -1565,18 +1801,18 @@ Legenda vigente: classificação de 16/11 por código e evidências, detalhada e
 | [1:39818](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-39818)     | [UI] CONTRATOS - OFERTA_CONTRATO - 4                                         | Pronto no front · P05 |
 | [1:41796](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-41796)     | [UI] CONTRATOS - OFERTA_CONTRATO - 5A                                        | Pronto no front · P05 |
 | [1:43678](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-43678)     | [UI] CONTRATOS - OFERTA_CONTRATO - 5A                                        | Pronto no front · P05 |
-| [1:45691](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-45691)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Implementado · revalidar · P04 |
-| [1:46764](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-46764)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Implementado · revalidar · P04 |
-| [1:48631](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-48631)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Implementado · revalidar · P04 |
-| [1:50141](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50141)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Implementado · revalidar · P04 |
+| [1:45691](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-45691)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Pronto no front · P04 |
+| [1:46764](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-46764)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Pronto no front · P04 |
+| [1:48631](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-48631)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Pronto no front · P04 |
+| [1:50141](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50141)     | [UI] CONTRATOS - PAG ESPECIFICA                                              | Pronto no front · P04 |
 | [211:28821](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=211-28821) | [EC] CONTRATOS - PAG ESPECIFICA · Operações · sem registro                   | Pronto no front · P04 |
 | [1:50557](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50557)     | [UI] ALAVANCAGEM                                                             | Pronto no front · P06 |
 | [1:50683](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50683)     | [UI] ALAVANCAGEM - BLOQUEADO                                                 | Pronto no front · P06 |
 | [1:50860](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50860)     | [UI] FLUXO - SOLICITAR EMPRÉSTIMO -                                          | Pronto no front · P06 |
-| [1:50960](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50960)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - GARANTIA IMÓVEL                         | Implementado · revalidar · P06 |
-| [1:51347](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-51347)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - GARANTIA AUTOMÓVEL                      | Implementado · revalidar · P06 |
-| [1:51728](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-51728)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - CONSÓRCIO AUTOMÓVEL                     | Implementado · revalidar · P06 |
-| [1:52034](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-52034)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - COLATERAL                               | Implementado · revalidar · P06 |
+| [1:50960](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-50960)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - GARANTIA IMÓVEL                         | Pronto no front · P06 |
+| [1:51347](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-51347)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - GARANTIA AUTOMÓVEL                      | Pronto no front · P06 |
+| [1:51728](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-51728)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - CONSÓRCIO AUTOMÓVEL                     | Pronto no front · P06 |
+| [1:52034](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-52034)     | [UI] ALAVANCAGEM - PÁG ALAVANCAGEM - COLATERAL                               | Pronto no front · P06 |
 | [1:52217](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-52217)     | [UI] FLUXO - SOLICITAR EMPRÉSTIMO -                                          | Pronto no front · P06 |
 | [1:52330](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-52330)     | [UI] FLUXO - SOLICITAR EMPRÉSTIMO -                                          | Pronto no front · P06 |
 | [1:52424](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-52424)     | [UI] FLUXO - SOLICITAR EMPRÉSTIMO -                                          | Pronto no front · P06 |
@@ -1630,8 +1866,8 @@ Legenda vigente: classificação de 16/11 por código e evidências, detalhada e
 | [1:67249](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-67249)     | [UI] PERFIL - Documentação - Red Blue                                        | Pronto no front · P09 |
 | [1:67951](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-67951)     | [UI] PERFIL - Contratos e Termos - Red Blue                                  | Pronto no front · P10 |
 | [1:68090](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68090)     | [UI] PERFIL - Pág Resumo - Dados Pessoais                                    | Pronto no front · P10 |
-| [1:68461](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68461)     | [UI] HOME - VERSÃO PADRÃO                                                    | Implementado · revalidar · P12 |
-| [1:68794](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68794)     | [UI] HOME - VERSÃO PADRÃO                                                    | Implementado · revalidar · P12 |
+| [1:68461](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68461)     | [UI] HOME - VERSÃO PADRÃO                                                    | Pronto no front · P12 |
+| [1:68794](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68794)     | [UI] HOME - VERSÃO PADRÃO                                                    | Pronto no front · P12 |
 | [1:69127](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-69127)     | [UI] CONTRATOS - GERAL                                                       | Pronto no front · P04 |
 | [1:70897](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-70897)     | [UI] CONTRATOS - GERAL                                                       | Pronto no front · P04 |
 | [1:72668](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-72668)     | [UI] ALAVANCAGEM                                                             | Pronto no front · P06 |
@@ -1681,3 +1917,44 @@ Legenda vigente: classificação de 16/11 por código e evidências, detalhada e
 - Capturas em C:/Users/jlbnu/.codex/visualizations/2026/11/13/01a1d51a-ae33-79d1-87aa-854dbd4884dc/.
 - Sessão exclusiva usada pelos scripts de teste encerrada pela API (204); arquivo temporário de credenciais removido. Sessões do usuário no navegador preservadas.
 - A entrega ampla de todos os frames NÃO está concluída. Os itens abertos na seção Ainda é trabalho de frontend continuam abertos; o limite de consultas do Figma impediu concluir a obtenção dos desenhos restantes. Não encaminhar essas lacunas como falhas do backend.
+
+### Reteste acompanhado em andamento — transferência imediata e celular
+
+Usuário executou a transferência de R$ 1,00 de Depósito para Strategy no cadastro Éric Vicente. Referência REQ-2026-B9C5BAE8: Processada, sem ações de aprovação; Depósito 50.000 → 49.999 BRL, Strategy parado 0 → 1 BRL, capital em contrato 0,10 BRL preservado. [Evidência](evidence/qa-2026-11-19-backend-alignment/assisted/immediate-result.json).
+
+Conectada confirmação de celular à pendência documental; corrigida entrada com espaços com máscara brasileira e normalização para API, mantendo códigos somente em memória. 14 testes direcionados aprovados. Confirmação real e retorno/cancelamento aguardam participação do usuário. Nenhum novo estado promovido como homologado; PDF aguarda resultados acompanhados.
+## Reteste acompanhado - resultado atualizado em 19/11/2026
+
+PRs #244 e #245 mergeados e publicados conforme confirmação repassada pelo usuário. Frontends ainda locais; não houve deploy nesta rodada.
+
+- REQ-2026-B9C5BAE8: Depósito → Strategy, BRL 1,00, Processada/concluída. Depósito 49.999,00 e Strategy 1,00 parado após operação.
+- REQ-2026-2E9FF17C: retorno BRL 1,00 criado Iniciada (19/11 16:08), prazo 19/12 16:08; cancelado às 16:17 após confirmação do usuário. Auditoria Initiated → Canceled e motivo preservados.
+- Portal após cancelamento: Strategy disponível BRL 1,00. Disponibilidade durante Iniciada não foi aferida; não declarar a reserva numérica homologada. Processamento automático depende de massa vencida.
+- Nível 1 permanece 2/3. Máscara de celular corrigida, digitação sequencial e limite conferidos. Solicitação de código retornou erro. Texto antigo atribuía todo 503 a armazenamento; corrigido para indisponibilidade genérica quando não há código storage. Causa do serviço ainda não determinada; não incluída como bug específico de storage/SMS.
+- Portal mostra confirmação de transferência desabilitada; consulta de disponibilidade não equivale a escrita homologada no portal.
+- Evidências: `docs/evidence/qa-2026-11-19-backend-alignment/assisted/final-result.json`. Documento atualizado em `output/pdf/Revisao-Eric-PR244-PR245.pdf`.
+### Diagnóstico do celular - 19/11/2026, 16:29 BRT
+
+Atualiza a causa antes desconhecida do bloqueio: POST `/api/v1/users/me/phone-verification/request` retornou HTTP **503** com **`phone_delivery.failed`**. Falha de entrega reportada pela API; fornecedor/configuração/causa interna ainda dependem dos logs do backend. Nível 1 segue 2/3, sem aprovação integrada. [Evidência com requestId e correlationId, sem dados pessoais](evidence/qa-2026-11-19-backend-alignment/assisted/phone-delivery-error.json). Nenhum frame promovido com base nesta falha.
+### Reteste Nível 1 - 21/11/2026
+
+Envio recuperado: HTTP 200, accepted=true. Usuário confirmou código e a API respondeu HTTP 200, succeeded=true às 16:14:14 BRT. Após reload, GET /api/v1/client/profile/summary respondeu level=0, phoneVerified=false, profileCompleted=true e emailConfirmed=true às 16:14:51 BRT. Nível 1 permanece bloqueado por divergência integrada; não é falta de merge/publicação dos PRs #244/#245. [Respostas sanitizadas e IDs](evidence/qa-2026-11-21-phone-retest/results.json).
+
+Frontend corrigido: accepted/succeeded precisam ser true; falso/ausente não é sucesso. Descrição estática alterada para Cadastro, e-mail e celular, evitando confundir requisito com nível alcançado. 10 testes direcionados e lint aprovados. Não houve alteração manual do nível. O contador passa a requisitos de Nível 2 quando level=1; não exigir permanência de 3/3 no card após evolução.
+## Publicação e conferência dos itens do Éric — 21/11/2026
+
+Índice atual: [matriz dos 28 itens, publicação, reteste e capturas](QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md). Esta revisão prevalece sobre afirmações genéricas anteriores de conclusão dos blocos 131–164.
+
+Admin 05db743 e Portal e6d18e7 publicados com pipelines concluídos. Os PRs backend #244/#245 não aguardam mais merge/publicação segundo confirmação recebida. Reteste publicado revelou ajustes nos itens 131, 135, 142, 143–144, 149–163; cenários restantes do 134 e dados das operações de 145/147 continuam explícitos na matriz. O 132 é condicional à existência de uma única página de configurações.
+
+Panorama recalculado: 279 telas/estados; 246 prontos no frontend, 14 aguardando revalidação e 19 precisando implementação/ajustes. Implementação existente: 260/279 (93,2%), não homologação concluída. A redução resulta da conferência mais precisa dos critérios enviados pelo Éric; não de remoção de funcionalidades.
+
+Comunicação ao designer revisada a pedido do usuário: usar somente output/pdf/Eric-Acrescimos-para-o-Figma.pdf (2 páginas: confirmação do celular e campo Moeda no formulário bancário). A matriz técnica permanece interna; não integra o documento para Éric. Não foram alterados estados de implementação nesta revisão documental.
+
+### Entrega após implementação — 21/11/2026
+
+A matriz [itens do Éric](QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md) foi atualizada após publicação do Admin 276fea9 e portal 87a765f. Panorama vigente: 279 estados; 249 prontos no frontend, 27 em revalidação e 3 em implementação/ajustes; implementação existente 98,9%. O registro anterior de 19 ajustes foi superado por esta implementação. Permanecem explícitos saque/senha, Nível 1, inclusão operacional de participante, importações/exportações e cenários sem dados; não é homologação integral.
+
+### Revisão visual de 25/11 — lote de 14
+
+12 estados revalidados visualmente; EC01 vazio e documentos de imóvel com referências conflitantes permanecem em revalidação. Cadastro e empréstimos por etapas preservados. [Evidências e limites da revisão](QA-2026-11-25-REVALIDACAO-18.md#resultado-da-revisão-visual-dos-14--2511). Correções publicadas em 25/11; Home zerada, Contratos e LG07 conferidos no ambiente. Comunicação/Empréstimos limitados pelos níveis 2/3. Aprovação visual não encerra integração HTTP.

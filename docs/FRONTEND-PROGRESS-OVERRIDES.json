@@ -1,7 +1,17 @@
 {
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-03",
   "method": "Estados de implementação atualizados apenas onde existe evidência específica; done significa front pronto, não ausência de dependência HTTP. validation é implementação existente que precisa revalidação/comparação. adjustment inclui completar/corrigir código e não significa necessariamente uma tela do zero.",
   "items": {
+    "4:25513": {
+      "front": "done",
+      "reason": "Classificação anterior preservada. Digitação, colagem e foco retestados em homologação/Codex, Edge e desenvolvimento sem reproduzir fechamento. Não certifica cadastro completo nem explica o relato de 23/11. Em 25/11, publicado toast para erros de envio e foco/rolagem no campo inválido; rolagem local validada no publicado. Toast assíncrono aguarda repetição pelo usuário (docs/QA-2026-11-25-RETESTE-ERIC.md).",
+      "evidence": "docs/evidence/qa-2026-11-24-cadastro-item68/results.json"
+    },
+    "1:29678": {
+      "front": "done",
+      "reason": "Itens5/6: bloqueios por nivel, estados vazios/lista e destinos do perfil conforme referencias353/359. Nivel0 e navegacao real testados publicados; niveis1-3 controlados.",
+      "evidence": "docs/evidence/qa-2026-12-03-eric-annex/results.json"
+    },
     "1484:79229": {
       "front": "done",
       "reason": "Componentes e variantes comparados no navegador com as referências recuperadas; persistência operacional permanece dependência da API.",
@@ -89,24 +99,6 @@
       "reason": "Composição e adapter corrigidos e exercitados; bloqueios bancários/operacionais registrados, sem sucesso simulado.",
       "evidence": "docs/evidence/qa-2026-11-16-front-functional/api-and-tests.json",
       "blockers": []
-    },
-    "1:28279": {
-      "front": "done",
-      "reason": "Saque recomposto com formulário, seletor, revisão, senha e sucesso segundo contextos completos. Estados exercitados no navegador com componente real e dados controlados; consulta/navegação reais conferidas. Escrita financeira permanece dependência HTTP explícita.",
-      "evidence": "docs/evidence/qa-2026-11-18-withdrawal/results.json",
-      "blockers": [
-        "Moeda das contas bancárias ausente na resposta atual.",
-        "Confirmação da senha do saque sem contrato HTTP confirmado."
-      ]
-    },
-    "251:28194": {
-      "front": "done",
-      "reason": "Saque recomposto com formulário, seletor, revisão, senha e sucesso segundo contextos completos. Estados exercitados no navegador com componente real e dados controlados; consulta/navegação reais conferidas. Escrita financeira permanece dependência HTTP explícita.",
-      "evidence": "docs/evidence/qa-2026-11-18-withdrawal/results.json",
-      "blockers": [
-        "Moeda das contas bancárias ausente na resposta atual.",
-        "Confirmação da senha do saque sem contrato HTTP confirmado."
-      ]
     },
     "1:28349": {
       "front": "done",
@@ -282,14 +274,6 @@
         "backend"
       ]
     },
-    "1:34294": {
-      "front": "done",
-      "reason": "Lista recomposta com visão geral, performance e cards, três temas comparados. Oferta com fundo correto, ícones nativos por etapa, retorno entre passos, sucesso e encerramento corrigidos e testados no navegador. Dados positivos por props controladas; consulta/navegação reais preservadas; sem escrita simulada no produto.",
-      "evidence": "docs/evidence/qa-2026-11-18-review26/results.json",
-      "blockers": [
-        "backend"
-      ]
-    },
     "1:36148": {
       "front": "done",
       "reason": "Lista recomposta com visão geral, performance e cards, três temas comparados. Oferta com fundo correto, ícones nativos por etapa, retorno entre passos, sucesso e encerramento corrigidos e testados no navegador. Dados positivos por props controladas; consulta/navegação reais preservadas; sem escrita simulada no produto.",
@@ -297,14 +281,6 @@
       "blockers": [
         "backend"
       ]
-    },
-    "1:37994": {
-      "front": "done",
-      "reason": "Envio do wizard aprovado integrado ao POST existente, com BRL do catálogo e enum da modalidade confirmado na API. Híbrida testada no navegador local contra homologação; Recorrente e Única no portal publicado. Uma solicitação por modalidade conferida na consulta, valores e seleções corretos. Validação, falha, respostas preservadas, sucesso e retorno exercitados; sem mudar campos ou layout aprovado.",
-      "evidence": "docs/evidence/qa-2026-11-19-contract-request/results.json",
-      "blockers": [],
-      "browser": "Três modalidades pelo navegador; Recurring/SinglePayment na publicação af63719, Hybrid local contra API HML.",
-      "lastReviewResult": "Bloqueio local removido; fluxo de solicitação e persistência confirmados. Não é criação/contratação financeira."
     },
     "1:39818": {
       "front": "done",
@@ -533,44 +509,24 @@
       "evidence": "docs/evidence/qa-2026-11-17-loan-offers/results.json"
     },
     "1:50960": {
-      "front": "validation",
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
-      "evidence": "docs/evidence/qa-2026-11-19-contract-request/results.json",
-      "blockers": [
-        "test-data"
-      ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Campos, motivos, dados iniciais e informações do imóvel conferidos por etapas, adaptação aprovada pelo usuário. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:51347": {
-      "front": "validation",
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
-      "evidence": "docs/evidence/qa-2026-11-19-contract-request/results.json",
-      "blockers": [
-        "test-data"
-      ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Campos comuns, proprietário, placa, modelo, FIPE e saldo devedor conferidos por etapas. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:51728": {
-      "front": "validation",
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
-      "evidence": "docs/evidence/qa-2026-11-19-contract-request/results.json",
-      "blockers": [
-        "test-data"
-      ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Valor do crédito/parcela preservado ao alternar. Ofertas principais empilhadas no painel, conforme referência; fluxo por etapas preservado. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:52034": {
-      "front": "validation",
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
-      "evidence": "docs/evidence/qa-2026-11-19-contract-request/results.json",
-      "blockers": [
-        "test-data"
-      ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Motivo, valor, parcelamento e resumo conferidos por etapas com cotação local, sem solicitação real. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:54430": {
       "front": "done",
@@ -582,13 +538,12 @@
     },
     "1:54617": {
       "front": "validation",
-      "reason": "Usuário confirmou que as telas da Área do Cliente estão validadas e devem permanecer como estão, com empréstimos por etapas. Mantida a implementação existente, sem nova composição ou campos. Reclassificação de escopo, não novo teste: comparação detalhada dos estados e integração comercial continuam sem nova evidência nesta rodada.",
-      "evidence": "docs/evidence/qa-2026-11-19-contract-request/results.json",
       "blockers": [
-        "test-data"
+        "designer",
+        "backend"
       ],
-      "browser": "Acesso real ao catálogo mostra bloqueio Nível 3; conta Éric consta no Nível 0.",
-      "lastReviewResult": "Teste integrado pendente por massa: conta Éric no Nível 0 e área exige Nível 3. Não é falha nova de API comprovada; composição aprovada preservada."
+      "reason": "Referência recuperada em 03/12 confirma título de Imóvel com imagem de carro e seis grupos; componente aprovado usa casa e oito grupos. Preservada a tela aprovada conforme instrução do usuário. Designer precisa conciliar imagem/grupos antes de certificar equivalência deste frame. Simulação/envio integrado permanece sem contrato HTTP conforme dependência anterior; não foi inventada integração.",
+      "evidence": "docs/evidence/qa-2026-12-03-last-three/results.json"
     },
     "37:27142": {
       "front": "done",
@@ -717,110 +672,34 @@
       "evidence": "docs/evidence/qa-2026-11-17-credit-directory/results.json"
     },
     "1484:96882": {
-      "front": "adjustment",
-      "reason": "Entrada Criar Novo Conteúdo → CO03 → editor já conectada no código existente, conforme esclarecimento do usuário. Pendência distinta: inserção de mídia entre blocos e controles H2/H3 citados pelo editor; não foram fornecidos estados abertos desses controles. Não inventar menu. Textarea não equivale a editor completo; confirmar persistência editorial.",
-      "evidence": "docs/evidence/qa-2026-11-19-scope-clarification/results.json",
+      "front": "done",
+      "reason": "Insight: inserir/reordenar H2 e parágrafo e prévia exercitados, sem publicar. Persistência editorial depende da API.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json",
       "blockers": [
         "designer",
         "backend"
-      ]
+      ],
+      "browser": "24/11: interações no navegador local e abertura conferida em homologação após deploy 8e289dd (pipeline 45412663258). CO05 também confirmou título e índice publicados. Nenhuma operação financeira ou comunicado enviado."
     },
     "1484:97193": {
-      "front": "adjustment",
-      "reason": "Entrada Criar Novo Conteúdo → CO03 → editor já conectada no código existente, conforme esclarecimento do usuário. Pendência distinta: inserção de mídia entre blocos e controles H2/H3 citados pelo editor; não foram fornecidos estados abertos desses controles. Não inventar menu. Textarea não equivale a editor completo; confirmar persistência editorial.",
-      "evidence": "docs/evidence/qa-2026-11-19-scope-clarification/results.json",
+      "front": "done",
+      "reason": "Comunicado: índice H2 atualizado pelo editor e composição comparada. Persistência editorial depende da API.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json",
       "blockers": [
         "designer",
         "backend"
-      ]
+      ],
+      "browser": "24/11: interações no navegador local e abertura conferida em homologação após deploy 8e289dd (pipeline 45412663258). CO05 também confirmou título e índice publicados. Nenhuma operação financeira ou comunicado enviado."
     },
     "1484:97530": {
-      "front": "validation",
-      "reason": "CO06: composição, PDF/áudio/anexos sucessivos e celular testados. Índice H2/H3 sem editor de corpo não está definido; reter comparação completa até esclarecer a origem do índice, sem inventar controles.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
-      "browser": "Não repetido nesta rodada; revisão da classificação e evidências anteriores.",
-      "lastReviewResult": "CO06: composição, PDF/áudio/anexos sucessivos e celular testados. Índice H2/H3 sem editor de corpo não está definido; reter comparação completa até esclarecer a origem do índice, sem inventar controles."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Editor em duas colunas com dados básicos, PDF, áudio, publicação, índice e notificações. Origem funcional do índice H2/H3 continua indefinida, fora desta aprovação visual. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1484:97906": {
       "front": "done",
       "reason": "Painel editorial: composição, ativos nativos, estados de publicação, notificações e histórico real de arquivado conferidos; campos bloqueados e ações impedidas sem sucesso fictício. Agendamento/gravação editorial ampliada dependem do contrato HTTP e do estado aberto do designer.",
       "evidence": "docs/evidence/qa-2026-11-17-editor/results.json"
-    },
-    "1484:89127": {
-      "front": "done",
-      "reason": "V03: lista Total comparada ao contexto completo, com tipo, cliente/IDs, moedas, status, vínculos e olho direto. Busca, filtros, paginação, valores indisponíveis e cotação real testados localmente e publicados; projeções agregadas incompletas e exportação global seguem explícitas.",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "evidence": "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
-    },
-    "1484:87711": {
-      "front": "done",
-      "reason": "V05: lista Depósito comparada, com máscara recebida, ID, moedas, saldo, tipo/horário da última movimentação e badges. Extrato real do Éric abriu no destino correto; contagem total não é inferida da coleção recentMovements. Estados vazios/erro e celular corrigidos e testados.",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "evidence": "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
-    },
-    "1484:88727": {
-      "front": "done",
-      "reason": "V07: lista Patrimônio comparada, com contagem, declaração, slots de valor atual/valorização/variação e olho direto. Consulta de bens usa a moeda persistida, sem criar campos/ações. Dados de mercado e projeção do filtro de tipos permanecem indisponíveis na fonte agregada atual.",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "evidence": "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
-    },
-    "1484:90218": {
-      "front": "done",
-      "reason": "V09: lista Strategy comparada, com contratos, capital base, saldo, rendimento, moedas e status nos slots do desenho. Ícones de contagem 12px/ação 16px preservados; abertura e troca de carteira testadas. Encerrado do Cláudio ainda aparece na resposta financeira e não foi corrigido por regra local.",
-      "blockers": [
-        "backend",
-        "designer"
-      ],
-      "evidence": "docs/evidence/qa-2026-11-17-wallet-directory/results.json"
-    },
-    "1484:86920": {
-      "front": "done",
-      "reason": "V02 Total/Cards comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
-      "evidence": "docs/evidence/qa-2026-11-18-wallet-cards/results.json",
-      "blockers": [
-        "backend"
-      ]
-    },
-    "1484:89697": {
-      "front": "done",
-      "reason": "V04 Depósito/Cards comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
-      "evidence": "docs/evidence/qa-2026-11-18-wallet-cards/results.json",
-      "blockers": [
-        "backend"
-      ]
-    },
-    "1484:88127": {
-      "front": "done",
-      "reason": "V06 Patrimônio/Cards comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
-      "evidence": "docs/evidence/qa-2026-11-18-wallet-cards/results.json",
-      "blockers": [
-        "backend"
-      ]
-    },
-    "1484:90787": {
-      "front": "done",
-      "reason": "V08 Strategy/Cards recolhido comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
-      "evidence": "docs/evidence/qa-2026-11-18-wallet-cards/results.json",
-      "blockers": [
-        "backend"
-      ]
-    },
-    "1484:91469": {
-      "front": "done",
-      "reason": "E01 Strategy/Cards expandido comparado com contexto completo e screenshot; componentes reais testados localmente e cinco estados revalidados publicados. Campos agregados/valor atual da participação sem fonte continuam indisponíveis.",
-      "evidence": "docs/evidence/qa-2026-11-18-wallet-cards/results.json",
-      "blockers": [
-        "backend"
-      ]
     },
     "1484:69985": {
       "front": "done",
@@ -832,7 +711,8 @@
       "sources": [
         "src/pages/Contracts/ContractsPage.vue",
         "src/components/Contracts/ContractSelection.vue"
-      ]
+      ],
+      "lastReviewResult": "21/11: cards/lista e navegação de rascunho/contrato criado conferidos após deploy 05db743. Capital Atual e Operações Intradiárias sem valor disponível na massa; não homologados os estados positivos desses dados. Matriz: docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md."
     },
     "1484:70685": {
       "front": "done",
@@ -844,28 +724,31 @@
       "sources": [
         "src/pages/Contracts/ContractsPage.vue",
         "src/components/Contracts/ContractSelection.vue"
-      ]
+      ],
+      "lastReviewResult": "21/11: cards/lista e navegação de rascunho/contrato criado conferidos após deploy 05db743. Capital Atual e Operações Intradiárias sem valor disponível na massa; não homologados os estados positivos desses dados. Matriz: docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md."
     },
     "1484:73324": {
       "front": "done",
-      "reason": "CT09 seleção inicial do participante comparado com contexto completo/screenshot e testado no navegador local e publicado. Dados ausentes e escrita financeira do item138 continuam explícitos; nenhum sucesso simulado.",
-      "evidence": "docs/evidence/qa-2026-11-18-contract-selection/results.json",
+      "reason": "Inclusão integrada com contribuições e senha. Navegação/seleção de carteira/valor retestadas em 24/11; envio real depende de capital atual e índice válidos, ausentes na massa consultada.",
+      "evidence": "docs/QA-2026-11-24-CONTRACT-INTEGRATIONS.md",
       "blockers": [
         "backend"
       ],
       "sources": [
         "src/components/Contracts/ContractParticipantDialog.vue",
         "src/components/Contracts/ContractWorkspace.vue"
-      ]
+      ],
+      "browser": "24/11: conferido em homologação após deploy ede7498; evidências em docs/evidence/qa-2026-11-24-contract-integrations/results.json. Inclusão final e download direto não aprovados."
     },
     "1484:73658": {
-      "front": "adjustment",
-      "reason": "Usuário apontou o botão solto Adicionar operação (1484:69938) como possível abertura do CT12 e vai confirmar posição/vínculo com Éric. Candidato registrado; não criada ação em local presumido. Conexão do modal e integração operacional continuam pendentes.",
-      "evidence": "docs/evidence/qa-2026-11-19-scope-clarification/results.json",
+      "front": "done",
+      "reason": "Modal e seleção LONG/SHORT conferidos. Registro depende de contrato HTTP; nenhuma operação enviada.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json",
       "blockers": [
         "designer",
         "backend"
-      ]
+      ],
+      "browser": "24/11: interações no navegador local e abertura conferida em homologação após deploy 8e289dd (pipeline 45412663258). CO05 também confirmou título e índice publicados. Nenhuma operação financeira ou comunicado enviado."
     },
     "1484:76065": {
       "front": "done",
@@ -898,14 +781,9 @@
       "evidence": "docs/evidence/qa-2026-11-18-logic-structural/results.json"
     },
     "1484:82147": {
-      "front": "validation",
-      "reason": "Tabelas oficiais/simuladas corrigidas e testadas com séries controladas e indisponíveis. O frame denominado Ao Lado mostra tabelas empilhadas; esclarecer relação com o controle antes de concluir a comparação do estado inteiro.",
-      "evidence": "docs/evidence/qa-2026-11-19-contract-request/results.json",
-      "browser": "Não repetido nesta rodada; revisão da classificação e evidências anteriores.",
-      "lastReviewResult": "Dúvida de composição Ao Lado versus tabelas empilhadas é do desenho; não classificar como defeito comprovado da API. Evidência anterior das tabelas preservada.",
-      "blockers": [
-        "designer"
-      ]
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Tabelas oficial e simulada empilhadas conforme desenho, preservando rolagem horizontal. Integrações HTTP permanecem separadas. Publicado e conferido em 25/11: Ao Lado mantém tabelas empilhadas, sem gravação de parâmetros. Valores operacionais indisponíveis na massa atual.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/publication/results.json"
     },
     "1484:94677": {
       "front": "done",
@@ -917,11 +795,6 @@
       "reason": "EC02 revalidado como referência de componentes, sem criar página extra: etapas padrão/atual, seleção de tipo/cliente, ações habilitadas/desabilitadas, retorno/descarte. Criar/editar operação comercial continua dependendo de contrato confirmado da API.",
       "evidence": "docs/evidence/qa-2026-11-18-credit-directory/results.json"
     },
-    "1484:85378": {
-      "front": "done",
-      "reason": "P01 comparado com os filhos completos: cabeçalho/carteiras, solicitações em cards, cinco filtros, histórico e paginação; vazio/loading/erro/repetição independentes, navegação e responsividade testados. Dados ausentes não impedem a composição do frontend.",
-      "evidence": "docs/evidence/qa-2026-11-18-transaction-directory/results.json"
-    },
     "1484:86742": {
       "front": "done",
       "reason": "Validar ligado ao fluxo existente de observação opcional seguido da confirmação por senha; retenção em erro, repetição, descarte e permissão/versão protegidos e testados.",
@@ -929,13 +802,11 @@
     },
     "1484:86740": {
       "front": "validation",
-      "reason": "A referência recuperada contém apenas título e superfície vazia de prancha, sem estados ou tela de produto. Não criar página nem aprovar um estado inexistente; esclarecer enquadramento do frame no inventário com designer. Os cards reais foram concluídos no P01.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
       "blockers": [
         "designer"
       ],
-      "browser": "Não repetido nesta rodada; revisão da classificação e evidências anteriores.",
-      "lastReviewResult": "A referência recuperada contém apenas título e superfície vazia de prancha, sem estados ou tela de produto. Não criar página nem aprovar um estado inexistente; esclarecer enquadramento do frame no inventário com designer. Os cards reais foram concluídos no P01."
+      "reason": "Referência recuperada em 03/12 continua somente com título EC01 e contorno vazio, sem componente de solicitação pendente. Não há desenho suficiente para aprovar a comparação visual; nenhuma tela inventada. Depende de completar/indicar referência pelo designer.",
+      "evidence": "docs/evidence/qa-2026-12-03-last-three/results.json"
     },
     "1:32479": {
       "front": "done",
@@ -962,39 +833,24 @@
       ]
     },
     "1:45691": {
-      "front": "validation",
-      "reason": "Composição agrupada, performance e distribuição por barras implementadas conforme contextos completos, por propriedades. Passou testes/CI; falta comparação visual desktop/mobile e geometria dos assets. Integração das séries não foi presumida.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
-      "blockers": [
-        "backend"
-      ],
-      "browser": "Componentes reais em prévia local com props fictícias; variantes agrupada/separada/App, séries, comparação/período, seis donuts, vazio/indisponível, participante, Escape e modal de ativos vazio.",
-      "lastReviewResult": "Popover corrigido: limite direito 399→378 px, largura 358→337 px, viewport útil 378 px. Tabelas com rolagem interna. Não conclui comparação integral do frame; origem aprovada do App, exportação real, persistência e adapter das projeções continuam pendentes."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Barras, operações, dividendos e aportes renderizados com modelo local. Aplicativo externo e persistência não homologados. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:46764": {
-      "front": "validation",
-      "reason": "Composição separada com três resumos, performance, seis donuts, dividendos, aportes, aplicativo e resumo implementada. Rota real conectada aos campos confirmados, testes/CI aprovados. Falta conferência visual no navegador; métricas não fornecidas continuam indisponíveis.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
-      "blockers": [
-        "backend"
-      ],
-      "browser": "Componentes reais em prévia local com props fictícias; variantes agrupada/separada/App, séries, comparação/período, seis donuts, vazio/indisponível, participante, Escape e modal de ativos vazio.",
-      "lastReviewResult": "Popover corrigido: limite direito 399→378 px, largura 358→337 px, viewport útil 378 px. Tabelas com rolagem interna. Não conclui comparação integral do frame; origem aprovada do App, exportação real, persistência e adapter das projeções continuam pendentes."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Seis composições, operações, dividendos, aportes e participante conferidos com modelo local. Aplicativo externo e persistência não homologados. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:48631": {
-      "front": "validation",
-      "reason": "Variante App, resumo compacto, banner e modal de ativos implementados por propriedades; callback de exportação protegido. Origem do aplicativo deve ser aprovada, sem incorporar captura financeira de exemplo. Falta validar abertura, geometria e responsividade no navegador e confirmar adapter da variante.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
-      "blockers": [
-        "backend"
-      ],
-      "browser": "Componentes reais em prévia local com props fictícias; variantes agrupada/separada/App, séries, comparação/período, seis donuts, vazio/indisponível, participante, Escape e modal de ativos vazio.",
-      "lastReviewResult": "Popover corrigido: limite direito 399→378 px, largura 358→337 px, viewport útil 378 px. Tabelas com rolagem interna. Não conclui comparação integral do frame; origem aprovada do App, exportação real, persistência e adapter das projeções continuam pendentes."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Modal de ativos, tabela e ações conferidos. Conteúdo do aplicativo externo não integra esta aprovação visual. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:50141": {
-      "front": "validation",
-      "reason": "Aportes, histórico e popover de participante implementados com dados fornecidos, sem consultar clientes alheios ou criar retratos/IDs/valores. Testes de props/reatividade passaram; falta validar popover, teclado e geometria no navegador e ligar projeção confirmada.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
+      "front": "done",
+      "reason": "Avatares no cabeçalho, legenda lateral, gráfico empilhado e popover comparados com dados fictícios locais. Não comprova integração.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json",
       "blockers": [
         "backend"
       ],
@@ -1026,18 +882,14 @@
       ]
     },
     "1:68461": {
-      "front": "validation",
-      "reason": "Teste de tema no perfil não aprova automaticamente os clones de Home/Comunicação/resumo; manter regressão específica por frame, sem afirmar defeito visual novo.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
-      "browser": "Consulta real local de Home/resumo e temas cinza/Aurora; larguras observadas 1280 e 763. Sem teste integral de todos os gráficos/conteúdos dos frames.",
-      "lastReviewResult": "Corrigidos cabeçalho e valores em largura de tablet. Composição aprovada preservada; falta comparação integral e estados positivos de blocos indisponíveis."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Carteiras, contratos com evolução/composição, comunicações e quatro indicadores de empréstimos conferidos localmente. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:68794": {
-      "front": "validation",
-      "reason": "Teste de tema no perfil não aprova automaticamente os clones de Home/Comunicação/resumo; manter regressão específica por frame, sem afirmar defeito visual novo.",
-      "evidence": "docs/evidence/qa-2026-11-19-review17/matrix.json",
-      "browser": "Consulta real local de Home/resumo e temas cinza/Aurora; larguras observadas 1280 e 763. Sem teste integral de todos os gráficos/conteúdos dos frames.",
-      "lastReviewResult": "Corrigidos cabeçalho e valores em largura de tablet. Composição aprovada preservada; falta comparação integral e estados positivos de blocos indisponíveis."
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Tema azul e mesma composição conferidos; gráfico expandido retestado a 390px sem rolagem horizontal interna. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
     },
     "1:73288": {
       "front": "done",
@@ -1054,6 +906,196 @@
       "browser": "Perfil resumido publicado: Cinza/Aurora; largura efetiva 1280, clientWidth=scrollWidth=1268; abas e paginação conferidas.",
       "lastReviewResult": "Comparação dos temas e regressão do resumo encerradas, sem alterar a tela aprovada.",
       "blockers": []
+    },
+    "1484:71334": {
+      "front": "done",
+      "reason": "Criação comparada; quatro áreas de documentos visíveis e desabilitadas antes de salvar o rascunho.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:72006": {
+      "front": "done",
+      "reason": "Seletor de clientes comparado; seleção exige capital inicial e não cria vínculo nesta revisão.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:72188": {
+      "front": "done",
+      "reason": "Resumo, cards de participantes e documentos comparados; indicadores sem projeção HTTP continuam indisponíveis.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:73154": {
+      "front": "done",
+      "reason": "Lista de participantes, percentuais, ações e dados indisponíveis conferidos.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:85378": {
+      "front": "done",
+      "reason": "Correção específica comprovada no ambiente publicado: extrato global inicia sem card selecionado; saque permite conta antiga sem moeda e avança ao resumo/senha. Não aprova envio final do saque nem todos os subtipos de transação.",
+      "evidence": "docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md"
+    },
+    "1484:86920": {
+      "front": "done",
+      "reason": "Carteira Total em cards comparada, moedas e consolidado sem zeros inventados.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:87711": {
+      "front": "done",
+      "reason": "Depósito em lista: moeda/saldo juntos e consolidado separado.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:88127": {
+      "front": "done",
+      "reason": "Patrimônio em cards comparado; valores atuais ausentes não inferidos dos declarados.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:88727": {
+      "front": "done",
+      "reason": "Patrimônio em lista: valores por moeda, declarado, consolidado e valorização; bens com texto limitado.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:89127": {
+      "front": "done",
+      "reason": "Total em lista: saldo por moeda e consolidado, ações e vínculos preservados.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:89697": {
+      "front": "done",
+      "reason": "Depósito em cards comparado, margens e nomes de moedas corrigidos.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:90218": {
+      "front": "done",
+      "reason": "Strategy em lista: capital base, consolidado, rendimento e saldo por moeda.",
+      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+    },
+    "1484:90787": {
+      "front": "done",
+      "reason": "Strategy em cards: contratos/parado/total e capital base comparados. Reteste integrado de 27/11 no Admin publicado: cliente sem saldo e contratos exibido, sete moedas zeradas, consolidado/capital base zero; busca sem correspondência é o único vazio testado. Demais classificações visuais anteriores preservadas.",
+      "evidence": "docs/evidence/qa-2026-11-27-backend/results.json"
+    },
+    "1:28279": {
+      "front": "done",
+      "reason": "Correção específica comprovada no ambiente publicado: extrato global inicia sem card selecionado; saque permite conta antiga sem moeda e avança ao resumo/senha. Não aprova envio final do saque nem todos os subtipos de transação.",
+      "evidence": "docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md"
+    },
+    "251:28194": {
+      "front": "done",
+      "reason": "Correção específica comprovada no ambiente publicado: extrato global inicia sem card selecionado; saque permite conta antiga sem moeda e avança ao resumo/senha. Não aprova envio final do saque nem todos os subtipos de transação.",
+      "evidence": "docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md"
+    },
+    "1484:74946": {
+      "reason": "Upload direto e visualização de arquivo fictício comprovados em 24/11. Download direto falhou ao buscar URL temporária; causa de rede/armazenamento ainda precisa confirmação.",
+      "evidence": "docs/QA-2026-11-24-CONTRACT-INTEGRATIONS.md",
+      "front": "done",
+      "browser": "24/11: conferido em homologação após deploy ede7498; evidências em docs/evidence/qa-2026-11-24-contract-integrations/results.json. Inclusão final e download direto não aprovados."
+    },
+    "1932:387": {
+      "front": "done",
+      "reason": "25/11: reteste publicado com conta nova, frente/verso e Arquivo único fictícios. Admin apresentou os conjuntos, aprovou ambos e portal refletiu aprovação após recarga; downloads íntegros. Arquivo único corrigido/publicado no portal e retomada sem reupload validada. Não comprova atomicidade sob falha ou concorrência.",
+      "evidence": "docs/QA-2026-11-25-RETESTE-ERIC.md"
+    },
+    "1484:91469": {
+      "front": "done",
+      "reason": "Publicado e retestado em 25/11: zeros confirmados, mensagens de vínculos vazios e expansão independente em desktop. Card vizinho manteve altura e alinhamento; indicadores indisponíveis com capital continuam dependência HTTP explícita.",
+      "evidence": "docs/QA-2026-11-25-RETESTE-ERIC.md"
+    },
+    "1:31985": {
+      "front": "done",
+      "reason": "25/11: conta nova concluiu cadastro. Home publicada exibiu quatro saldos zerados, carregamento conjunto, mostrar/ocultar conjunto e estados vazios. Reteste aprovado para Home zerada; não significa aprovação documental ou conclusão de outros cenários.",
+      "evidence": "docs/QA-2026-11-25-RETESTE-ERIC.md"
+    },
+    "1:34294": {
+      "front": "done",
+      "reason": "25/11: Oferta publicada: navegação pelos cinco passos, seleção e avanço. Sem envio final de solicitação.",
+      "evidence": "docs/QA-2026-11-25-REVALIDACAO-18.md"
+    },
+    "1:37994": {
+      "front": "done",
+      "reason": "25/11: Oferta híbrida publicada: dois campos brancos preenchidos, Prosseguir legível e navegação até etapa 5. Não aprova todos os tamanhos de tela nem envio final.",
+      "evidence": "docs/QA-2026-11-25-REVALIDACAO-18.md"
+    },
+    "1:65981": {
+      "front": "done",
+      "reason": "Revisão visual local em 25/11: Cinco seções e distribuição dos dados conferidas com perfil local mascarado. SMS secundário e escritas não homologados aqui. Integrações HTTP permanecem separadas.",
+      "evidence": "docs/evidence/qa-2026-11-25-visual14/results.json"
+    },
+    "9:25789": {
+      "front": "done",
+      "reason": "Item29: placeholders, rotulo familiar, alturas39/40, padding20, cores e bordas sem underline conferidos com referencia318; compativel com PEP persistido.",
+      "evidence": "docs/evidence/qa-2026-12-03-eric-annex/results.json"
+    },
+    "6:25690": {
+      "front": "done",
+      "reason": "Item7: hidratacao do rascunho e endereco residencial unico sem principal corrigidos. Login/retomada,4->5, PDF ficticio->6 e retomada5->6 sem novo upload testados com conta QA PEP nao, incluindo publicado. Nao certifica demais paises HTTP nem envio final.",
+      "evidence": "docs/evidence/qa-2026-12-03-eric-annex/results.json",
+      "loadingFeedbackEvidence": "docs/evidence/qa-2026-12-03-registration-loading/results.json",
+      "loadingFeedbackReview": "Carregamento Quasar autorizado pelo usuário e publicado em 75eb45f. Transição6→5 observada com overlay; removido ao liberar formulário. Mantidos status e limites funcionais anteriores."
+    },
+    "1484:74090": {
+      "front": "done",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
+      "evidence": "docs/evidence/qa-2026-11-27-compliance-debts/results.json",
+      "blockers": [
+        "backend"
+      ]
+    },
+    "1484:74204": {
+      "front": "done",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
+      "evidence": "docs/evidence/qa-2026-11-27-compliance-debts/results.json",
+      "blockers": [
+        "backend"
+      ]
+    },
+    "1484:74335": {
+      "front": "done",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
+      "evidence": "docs/evidence/qa-2026-11-27-compliance-debts/results.json",
+      "blockers": [
+        "backend"
+      ]
+    },
+    "1484:74524": {
+      "front": "done",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
+      "evidence": "docs/evidence/qa-2026-11-27-compliance-debts/results.json",
+      "blockers": [
+        "backend"
+      ]
+    },
+    "1484:74680": {
+      "front": "done",
+      "reason": "27/11: parcelas integradas na lista, criação, detalhe e edição, com gravação e leitura após recarregar em homologação. Figma preservado. Taxas mensal/anual independentes, modo, boleto e correspondência de status ainda dependem do contrato HTTP; não são homologados integralmente.",
+      "evidence": "docs/evidence/qa-2026-11-27-compliance-debts/results.json",
+      "blockers": [
+        "backend"
+      ]
+    },
+    "1484:68035": {
+      "front": "done",
+      "reason": "Composição e dados reais presentes; UpdateCustomerRequest ainda só kind/birthDate. Escrita pessoal adicional e PEP/observação não são concluídos pela leitura da ficha.",
+      "browser": "27/11: cabeçalho do perfil refletiu Prospect → Ativo após Compliance OK com RG aprovado; persistiu após recarga e manteve Ativo com Compliance Pendente. Escopo funcional, sem nova aprovação visual integral. Ordem inversa também aprovada: Compliance OK antes da aprovação do RG manteve Prospect; aprovar RG disparou Ativo, persistido após recarga. Correção de autoria retestada: eventos antigos de Compliance mostram Local Admin.",
+      "evidence": "docs/evidence/qa-2026-11-27-histories-fixed/results.json"
+    },
+    "4:25438": {
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Login comparado ao Figma e retestado no publicado: saída, novo login e retomada na etapa 6; Voltar abre etapa 5 com endereço e arquivo preservados. 33 regressões de sessão/401/refresh/retomada aprovadas. Avanço após confirmação SMS encontra 400 customers.single_primary_contact no PATCH: API devolve Email e MobilePhone ativos/principais e rejeita a preservação deles. Falha integrada separada do login. Sessão histórica da conta original do QA não reproduzida sem credenciais.",
+      "evidence": "docs/evidence/qa-2026-12-03-last-three/results.json"
+    },
+    "1994:284": {
+      "front": "done",
+      "reason": "Sete campos existentes editaveis no Admin com PATCH real, PEP preservado e restauracao testada; contatos Archived filtrados. Revalidado publicado com PEP familiar.",
+      "evidence": "docs/evidence/qa-2026-12-03-profile-corrections/results.json"
+    },
+    "1:66213": {
+      "front": "done",
+      "reason": "Item8: pais/codigo separados, busca mundial, bandeiras,420px e estados visuais testados. Reteste autorizado de SMS passou: request200/accepted, usuario recebeu, confirm200/succeeded, phoneVerified=true e nivel1. O503 anterior era de destinatario ficticio nao permitido, sem falha geral demonstrada.",
+      "evidence": "docs/evidence/qa-2026-12-03-eric-annex/results.json",
+      "blockers": [
+        "backend"
+      ]
     }
   }
 }
