@@ -1097,7 +1097,12 @@ Consultar [matriz por item, testes e limites](QA-2026-12-04-ERIC-FRONT.md).506 t
 - [ ] Persistência dos três fundos nomeados: catálogo da API ainda legado.
 - [ ] Upload bancário integrado: tipo correto e role pendentes, não aprovado por mock.
 - [ ] Conjuntos de12 mercados: API só B3 e sem composição/último uso.
-- [ ] Conteúdo do PDF em nova janela e clique no erro de composição após hotfix: sem validação completa de navegador.
+- [x] Conteúdo do PDF e clique no erro de composição após hotfix: retestados no navegador publicado em34d5542. PDF renderiza/fecha/reabre; modal fecha na recusa, erro por card/campo em português, correção limpa erro e rascunho salva. Ver complemento do relatório.
 - [ ] Frame1:54617: decisão do designer; telas aprovadas preservadas.
 
 Não foram inseridos bugs de frontend na tabela de backend. O erro pós-SMS customers.single_primary_contact mantém evidência de03/12, sem novo reteste neste lote.
+
+
+### Encerramento das duas lacunas de navegador — 04/12/2026
+
+507 testes Admin e lint/build/auditoria aprovados; commit34d5542 publicado com hash conferido. PDF do comprovante e PDF preparado no slot contratual renderizaram página e texto fictício no visualizador reutilizado, sem popup silencioso. Erro real da composição mostrou card/campos e confirmação fechada; preenchimento100/0/0 removeu mensagem e permitiu salvar o rascunho. Nenhum novo bloqueio do backend identificado nestes dois cenários. Demais limites HTTP permanecem explícitos no relatório.

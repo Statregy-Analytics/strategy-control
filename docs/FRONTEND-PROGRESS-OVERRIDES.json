@@ -917,7 +917,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "CT04 revalidado com pendências por campo/card e confirmação de opcionais. Contrato fictício finalizado200 com composição100/0/0, sem ativos/documentos, sem débito. Arquivos preparados localmente e enviados após ID; conjuntos ampliados dependem da API. Hotfix estratégico testado automaticamente, sem novo clique após último deploy.",
+      "reason": "CT04: composição vazia recusada pela API, modal de confirmação fecha e banner/card/campos exibem orientação localizada. Correção100/0/0 limpa erro e salva o mesmo rascunho; retestado no navegador publicado34d5542. Contrato fictício anterior finalizou sem ativos/documentos e sem débito. Conjuntos ampliados continuam dependência da API.",
       "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1484:72006": {

@@ -12,7 +12,7 @@
   ],
   "quality": {
     "admin": {
-      "tests": 506,
+      "tests": 507,
       "failures": 0,
       "lint": "passed",
       "build": "passed",
@@ -28,10 +28,10 @@
   },
   "publication": {
     "admin": {
-      "commit": "86eadf7",
+      "commit": "34d5542",
       "sourceBranch": "codex/qa-eric-2026-12-04",
-      "release": "/var/www/strategy-control/releases/qa-20261204-eric-86eadf7",
-      "publicBuildAndServerIndexSha256": "1e5e88cf8551915015baae0b728fb839dec8b7324b53165d10998685dbcb0f78",
+      "release": "/var/www/strategy-control/releases/qa-20261204-eric-34d5542",
+      "publicBuildAndServerIndexSha256": "87e852db2d5152c0ff2375f4f4875be1677196c56285d54b4a38339436ef7540",
       "method": "Publicação manual do build validado, preservando a base de runtime anterior e alterações não relacionadas; não é deploy limpo de main."
     },
     "portal": {
@@ -55,10 +55,8 @@
       "Cliente: bloqueio real de Comunicados por nível; console sem erros/avisos."
     ],
     "limits": [
-      "Visualização do conteúdo PDF em nova aba não confirmada: janela não apareceu no inventário do navegador.",
       "Cadastro de conta nova, novo SMS real, aceite de termos e movimentações financeiras não executados neste lote.",
-      "Gravação dos conjuntos e upload bancário não aprovados por mocks.",
-      "Hotfix final da composição: 506 testes/build e hash público conferidos; clique no erro retornado pela API não repetido no navegador após esse último deploy."
+      "Gravação dos conjuntos e upload bancário não aprovados por mocks."
     ]
   },
   "integratedFictitiousContract": {
@@ -131,5 +129,34 @@
     "addedIndependentStates": 14,
     "remainingDesignerFrame": "1:54617"
   },
-  "sensitiveData": "Sem senhas, tokens, códigos SMS ou números integrais de telefone/documento."
+  "sensitiveData": "Sem senhas, tokens, códigos SMS ou números integrais de telefone/documento.",
+  "browserRetest": {
+    "date": "2026-12-04",
+    "environment": "https://admin.strategyanalytics.com.br",
+    "testedCommit": "34d5542",
+    "pdf": {
+      "initialFailure": "Visualizar abriu window.open(blob) sem nova aba ou conteúdo visível no navegador integrado.",
+      "fix": "Reutilizado PdfPreview existente em modal com TitleCard; mesma ação Visualizar, sem novos campos/ações de negócio. Mesmo componente neutro nos arquivos contratuais locais.",
+      "receipt": "PDF fictício renderizou imagem Página1de1 e texto FICTITIOUS QA DOCUMENT - NO LEGAL VALIDITY. Fechamento e reabertura passaram; screenshot inspecionado.",
+      "contractSlot": "Antes de criar contrato, PDF preparado localmente; Visualizar renderizou a mesma página/texto. Modal fechado e arquivo local removido; nenhum upload remoto nesse teste.",
+      "consoleErrorsOrWarnings": []
+    },
+    "composition": {
+      "testDraftId": "1efb58cd-70c0-4681-81e0-21f5a5ef9bca",
+      "testData": "QA 04-12 navegador composicao - FICTICIO SEM VALIDADE; BRL1; origem valor atribuído, cliente QA PEP familiar.",
+      "initialFailure": "API recusou composição vazia; card/campos marcados, mas modal opcional cobria a orientação e mensagem técnica em inglês persistia após correção.",
+      "fix": "Confirmação fecha ao terminar tentativa mesmo com falha; erros mapeados usam apenas orientação localizada por card/campo, sem banner técnico duplicado.",
+      "publishedRetest": [
+        "Rascunho retomado após reload da versão34d5542.",
+        "Esvaziados os três percentuais e confirmada criação sem ativos/documentos.",
+        "Recusa da API mostrou banner e card Universo de Ativos do Contrato › Composição Estratégica, três campos marcados, modal já fechado.",
+        "Screenshot inspecionado: borda/card e campos de composição marcados.",
+        "Preenchimento100/0/0 removeu erro; contagem DOM do banner0 e mensagem técnica em inglês0.",
+        "Salvar Rascunho retornou Contrato salvo; URL manteve o mesmo ID."
+      ],
+      "finalState": "Rascunho com composição100/0/0; não finalizado neste reteste."
+    },
+    "remainingBrowserGapForTheseTwoChecks": false,
+    "scopeLimit": "Não homologa upload bancário na API nem todas as dependências HTTP do relatório."
+  }
 }

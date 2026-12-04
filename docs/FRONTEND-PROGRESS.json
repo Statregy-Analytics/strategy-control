@@ -1228,7 +1228,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "CT04 revalidado com pendências por campo/card e confirmação de opcionais. Contrato fictício finalizado200 com composição100/0/0, sem ativos/documentos, sem débito. Arquivos preparados localmente e enviados após ID; conjuntos ampliados dependem da API. Hotfix estratégico testado automaticamente, sem novo clique após último deploy.",
+      "reason": "CT04: composição vazia recusada pela API, modal de confirmação fecha e banner/card/campos exibem orientação localizada. Correção100/0/0 limpa erro e salva o mesmo rascunho; retestado no navegador publicado34d5542. Contrato fictício anterior finalizou sem ativos/documentos e sem débito. Conjuntos ampliados continuam dependência da API.",
       "sources": [
         "src/pages/Contracts/ContractsPage.vue"
       ],
@@ -7090,7 +7090,7 @@
         "src/components/Finance/ReceiptUpload.vue"
       ],
       "link": "[2599:406](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2599-406)",
-      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "reason": "Ação Visualizar corrigida reutilizando PdfPreview no modal padrão: página e texto do PDF fictício renderizados no navegador publicado34d5542. Fechar/reabrir conferidos no comprovante e abertura no slot contratual preparado localmente. Gravação HTTP não aprovada por este teste.",
       "evidence": [
         "docs/evidence/qa-2026-12-04-eric/results.json"
       ],
@@ -7244,7 +7244,7 @@
         "src/components/Contracts/ContractFileManager.vue"
       ],
       "link": "[2608:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2608-281)",
-      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "reason": "Ação Visualizar corrigida reutilizando PdfPreview no modal padrão: página e texto do PDF fictício renderizados no navegador publicado34d5542. Fechar/reabrir conferidos no comprovante e abertura no slot contratual preparado localmente. Gravação HTTP não aprovada por este teste.",
       "evidence": [
         "docs/evidence/qa-2026-12-04-eric/results.json"
       ],
