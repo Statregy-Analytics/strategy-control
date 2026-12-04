@@ -29,6 +29,8 @@ export function useContractWorkspace(props, emit, notify) {
     debts = useFinanceResource(),
     history = useFinanceResource(),
     presets = useFinanceResource(),
+    regions = useFinanceResource(),
+    pending = useFinanceResource(),
     contributions = useFinanceResource()
   const resources = {
     detail,
@@ -39,6 +41,8 @@ export function useContractWorkspace(props, emit, notify) {
     debts,
     history,
     presets,
+    regions,
+    pending,
     contributions,
   }
   let active = true,
@@ -100,7 +104,13 @@ export function useContractWorkspace(props, emit, notify) {
       }
     })
   const loadPresets = () =>
-    presets.load(async () => (await financeGet('admin/contracts/catalog/asset-sets')).data || [])
+    presets.load(async () => (await financeGet('admin/contracts/catalog/market-sets')).data || [])
+  const loadRegions = () =>
+    regions.load(
+      async () => (await financeGet('admin/contracts/catalog/market-regions')).data || [],
+    )
+  const loadPending = () =>
+    draft.value ? loadSection(pending, 'pending-items') : Promise.resolve()
   watch(
     () => catalog.state.data,
     (value) => {
@@ -177,10 +187,12 @@ export function useContractWorkspace(props, emit, notify) {
     editing.value = !value
     loadCatalog()
     loadPresets()
+    loadRegions()
     if (value) {
       const d = await loadDetail()
       if (!d || !current(r)) return
       editing.value = d.registrationStatus === 'Draft'
+      loadPending()
       loadAssets().then(() => {
         if (current(r) && !assetsChanged.value)
           stagedAssets.value = [...(assets.state.data?.items || [])]
@@ -192,7 +204,7 @@ export function useContractWorkspace(props, emit, notify) {
       loadContributions()
     }
   }
-  async function save(finalize = false, afterDraftSaved) {
+  async function save(finalize = false, afterDraftSaved, draftFiles = []) {
     if (busy.value) return false
     const r = revision
     const wasDraft = draft.value
@@ -284,9 +296,11 @@ export function useContractWorkspace(props, emit, notify) {
               : {}),
           }
       payload.strategicComposition = compositionPayload(form.value.strategicComposition)
+      if (draft.value && draftFiles.length) payload.files = draftFiles
       if (draft.value && assetsChanged.value)
         payload.assetUniverse = {
           presetSetId: null,
+          marketSetId: form.value.marketSetId || null,
           assetIds: stagedAssets.value.map((a) => a.assetId || a.id),
           assets: null,
         }
@@ -319,6 +333,7 @@ export function useContractWorkspace(props, emit, notify) {
       await loadAssets()
       if (!current(r)) return false
       resetForm()
+      await loadPending()
       editing.value = !detail.state.data || detail.state.data.registrationStatus === 'Draft'
       loadDocuments()
       loadEngines()
@@ -397,6 +412,8 @@ export function useContractWorkspace(props, emit, notify) {
     loadHistory,
     loadContributions,
     loadPresets,
+    loadRegions,
+    loadPending,
     save,
     writeSection,
   }

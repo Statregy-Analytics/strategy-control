@@ -379,3 +379,17 @@ test('field-specific API failure uses localized card guidance without a stale te
   )
   h.dispose()
 })
+
+
+test('draft writes keep staged file references and a selected market set with the existing draft ID', async () => {
+  const h = await setup({ existing: true })
+  fill(h)
+  h.form.value.marketSetId = 'market-set'
+  h.assetsChanged.value = true
+  const files = [{ stagedFileId: 'staged-file', type: 'ScannedContract', visibleToClient: false }]
+  assert.equal(await h.save(false, undefined, files), true)
+  assert.equal(h.writes[0].method, 'put')
+  assert.equal(h.writes[0].payload.assetUniverse.marketSetId, 'market-set')
+  assert.deepEqual(h.writes[0].payload.files, files)
+  h.dispose()
+})

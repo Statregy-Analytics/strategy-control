@@ -23,7 +23,9 @@ export async function uploadTransactionReceipt(
   ])
   const types = Array.isArray(catalog.data) ? catalog.data : catalog.data?.items || []
   const type = types.find(
-    (row) => normalized(row.name) === 'comprovante bancario' && row.isActive !== false,
+    (row) =>
+      (row.code === 'COMPROVANTE_BANCARIO' || normalized(row.name) === 'comprovante bancario') &&
+      row.isActive !== false,
   )
   if (!type)
     throw Error(

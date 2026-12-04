@@ -7,7 +7,7 @@ import {
   missingContractOptionals,
   contractApiIssues,
 } from '../src/services/contractValidation.js'
-import { marketSetSelection, recentMarketSets } from '../src/services/contractMarketSets.js'
+import { marketSetSelection, recentMarketSets, normalizeMarketRegions } from '../src/services/contractMarketSets.js'
 test('bank entry masks typing and paste, enforces 4 plus 13, and permits X only as final digit', () => {
   assert.deepEqual(bankAccountEntry('0001 / 123456-7'), {
     branch: '0001',
@@ -104,4 +104,22 @@ test('API composition requirement points to the existing universe card without l
   assert.equal(issue.card, 'Universo de Ativos do Contrato')
   assert.equal(issue.label, 'Composição Estratégica')
   assert.equal(issue.message.includes('private'), false)
+})
+
+
+test('server market IDs and exchange counts are preserved without deriving HTTP IDs from Figma labels', () => {
+  const regions = normalizeMarketRegions([
+    { id: 'japan-id', code: 'JAPAN', name: 'Japão', displayOrder: 9, exchangeCount: 1, exchanges: [{ name: 'Tóquio' }] },
+    { id: 'usa-id', code: 'UNITED_STATES', name: 'EUA', displayOrder: 6, exchangeCount: 4, exchanges: [{ name: 'NASDAQ' }, { name: 'NYSE' }, { name: 'NYSE American' }, { name: 'CBOE' }] },
+  ])
+  const selection = marketSetSelection(['JAPAN','UNITED_STATES'], regions)
+  assert.deepEqual(selection.regionIds, ['usa-id','japan-id'])
+  assert.equal(selection.exchangeCount, 5)
+  assert.equal(selection.name, 'EUA + Japão')
+})
+test('bank validation accepts optional check digit and enforces combined account length', () => {
+  assert.equal(validBankAccountEntry({ branch: '0001', accountNumber: '1234567890123', accountDigit: null }), true)
+  assert.equal(validBankAccountEntry({ branch: '0001', accountNumber: '1234567890123', accountDigit: 'X' }), false)
+  assert.equal(validBankAccountEntry({ branch: '000', accountNumber: '1' }), false)
+  assert.equal(validBankAccountEntry(bankAccountEntry('00011')), true)
 })

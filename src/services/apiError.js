@@ -1,5 +1,8 @@
 import { characteristicErrors } from './realEstateCharacteristics.js'
 const messagesByCode = {
+  'customers.bank_branch_invalid': 'Informe uma agência com quatro dígitos.',
+  'customers.bank_account_number_invalid': 'Informe uma conta numérica com até 13 caracteres incluindo o dígito.',
+  'customers.bank_account_digit_invalid': 'O dígito deve ser um número ou X.',
   'customers.invalid_bank_account_currency': 'Selecione uma moeda ativa para a conta.',
   'transaction.bank_account_currency_mismatch':
     'A moeda da operação deve ser a mesma da conta bancária.',

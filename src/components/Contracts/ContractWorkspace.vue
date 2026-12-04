@@ -381,8 +381,12 @@
               </p>
               <contract-market-sets
                 :state="presets.state"
+                :regions="regions.state"
+                :create-set="createMarketSet"
                 :busy="presetBusy"
                 @retry="loadPresets"
+                @retry-regions="loadRegions"
+                @created="loadPresets"
                 @use="usePreset"
               />
               <div class="contract-toolbar">
@@ -450,6 +454,7 @@
                 @staged="stagedDocumentCount = $event"
                 @loaded="stagedDocumentCount = $event || 0"
                 upload-slots
+                :stage-before-save="draft"
                 @changed="loadHistory"
               />
             </contract-panel>
@@ -1044,7 +1049,7 @@ import ParticipantDetailPanel from './ParticipantDetail.vue'
 import ContractParticipantDialog from './ContractParticipantDialog.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
-import { contractPendingFields, missingContractOptionals } from 'src/services/contractValidation'
+import { contractPendingFields, missingContractOptionals, contractApiIssues } from 'src/services/contractValidation'
 import ContractMarketSets from './ContractMarketSets.vue'
 import MoneyInput from 'src/components/Form/MoneyInput.vue'
 import CurrencySelect from 'src/components/Finance/CurrencySelect.vue'
@@ -1053,7 +1058,7 @@ import CustomerDocumentSelect from 'src/components/Finance/CustomerDocumentSelec
 import ResourceState from 'src/components/Finance/ResourceState.vue'
 import { useContractWorkspace } from 'src/composables/useContractWorkspace'
 import {
-  financeGet,
+  financeWrite,
   money,
   dateLabel,
   financeLabel,
@@ -1103,6 +1108,8 @@ const {
   history,
   contributions,
   presets,
+  regions,
+  pending,
   resetForm,
   loadDetail,
   loadCatalog,
@@ -1113,6 +1120,7 @@ const {
   loadHistory,
   loadContributions,
   loadPresets,
+  loadRegions,
   save,
   writeSection,
 } = useContractWorkspace(props, emit, $q.notify)
@@ -1172,6 +1180,14 @@ watch(
   },
   { deep: true },
 )
+watch(
+  () => pending.state.data,
+  (value) => {
+    if (!value) return
+    serverIssues.value = contractApiIssues({ response: { data: { errors: value.items || [] } } })
+    if (serverIssues.value.length) validationAttempt.value = 'warning'
+  },
+)
 const optionalMissing = computed(() =>
   missingContractOptionals(stagedAssets.value.length, stagedDocumentCount.value),
 )
@@ -1194,7 +1210,11 @@ async function requestSave(finalize, confirmed = false) {
     return
   }
   try {
-    await save(finalize, (contractId) => fileManager.value?.flush(contractId))
+    await save(
+      finalize,
+      (contractId) => fileManager.value?.flush(contractId),
+      fileManager.value?.draftFiles() || [],
+    )
   } finally {
     optionalConfirmation.value = false
     draftWarning.value = false
@@ -1555,18 +1575,34 @@ function removeStagedAsset(a) {
   stagedAssets.value = stagedAssets.value.filter((x) => (x.assetId || x.id) !== (a.assetId || a.id))
   assetsChanged.value = true
 }
+async function createMarketSet(selection) {
+  const result = await financeWrite('post', 'admin/contracts/catalog/market-sets', {
+    name: selection.name,
+    regionIds: selection.regionIds,
+  })
+  if (!result?.id) throw Error('unconfirmed')
+  await loadPresets()
+  return result
+}
 async function usePreset(preset) {
   if (presetBusy.value) return
   presetBusy.value = preset.id
   try {
-    const result = (await financeGet(`admin/contracts/catalog/asset-sets/${preset.id}`)).data
-    if (!active) return
-    const merged = new Map(stagedAssets.value.map((a) => [a.assetId || a.id, a]))
-    for (const a of result.assets || []) merged.set(a.assetId || a.id, a)
-    stagedAssets.value = [...merged.values()]
-    assetsChanged.value = true
+    if (draft.value) {
+      form.value.marketSetId = preset.id
+      assetsChanged.value = true
+      $q.notify({ type: 'positive', message: 'Conjunto selecionado para o contrato.' })
+    } else {
+      await writeSection(
+        'post',
+        'assets',
+        { marketSetId: preset.id, presetSetId: null, assetIds: null, assets: null },
+        loadAssets,
+      )
+    }
+    await loadPresets()
   } catch {
-    if (active) error.value = 'Não foi possível consultar o conjunto. Tente novamente.'
+    if (active) error.value = 'Não foi possível aplicar o conjunto. Tente novamente.'
   } finally {
     if (active) presetBusy.value = null
   }

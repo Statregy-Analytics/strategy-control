@@ -6,7 +6,7 @@ export function bankAccountEntry(input) {
   const branch = clean.slice(0, 4).replace(/X/g, '')
   let account = clean.slice(4).slice(0, 13)
   account = account.replace(/X(?=.)/g, '')
-  const number = account.length > 1 ? account.slice(0, -1) : ''
+  const number = account.length > 1 ? account.slice(0, -1) : account
   const digit = account.length > 1 ? account.slice(-1) : null
   return {
     branch,
@@ -18,7 +18,8 @@ export function bankAccountEntry(input) {
 export function validBankAccountEntry(form) {
   return (
     /^\d{4}$/.test(form.branch || '') &&
-    /^\d{1,12}$/.test(form.accountNumber || '') &&
-    /^[0-9X]$/.test(form.accountDigit || '')
+    /^\d{1,13}$/.test(form.accountNumber || '') &&
+    (!form.accountDigit || /^[0-9X]$/.test(form.accountDigit)) &&
+    String(form.accountNumber || '').length + String(form.accountDigit || '').length <= 13
   )
 }

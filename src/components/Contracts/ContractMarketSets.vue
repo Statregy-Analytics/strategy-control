@@ -19,7 +19,8 @@
         <div>
           <strong>{{ row.name }}</strong>
           <p>
-            {{ row.marketCodes?.length ?? '—' }} mercados · {{ row.exchangeCount ?? '—' }} bolsas
+            {{ row.marketCount ?? row.markets?.length ?? row.marketCodes?.length ?? '—' }} mercados
+            · {{ row.exchangeCount ?? '—' }} bolsas
           </p>
           <small
             >Criado em {{ dateLabel(row.createdAtUtc) }} · último uso em
@@ -41,28 +42,30 @@
       Marque os mercados que entram no conjunto. Ao juntar, o conjunto fica salvo na lista de cima,
       para os próximos contratos.
     </p>
-    <div class="market-grid">
-      <label
-        v-for="market in contractMarkets"
-        :key="market.code"
-        :class="{ 'market-selected': codes.includes(market.code) }"
-        ><div>
-          <q-checkbox
-            dark
-            color="white"
-            v-model="codes"
-            :val="market.code"
-            :disable="creating"
-            :aria-label="market.name"
-            dense
-          /><strong>{{ market.name }}</strong>
-        </div>
-        <p>
-          {{ market.exchanges.length }} {{ market.exchanges.length === 1 ? 'bolsa' : 'bolsas' }}
-        </p>
-        <small>{{ market.exchanges.join(', ') }}</small></label
-      >
-    </div>
+    <resource-state :state="regionState" @retry="$emit('retry-regions')"
+      ><div class="market-grid">
+        <label
+          v-for="market in markets"
+          :key="market.code"
+          :class="{ 'market-selected': codes.includes(market.code) }"
+          ><div>
+            <q-checkbox
+              dark
+              color="white"
+              v-model="codes"
+              :val="market.code"
+              :disable="creating"
+              :aria-label="market.name"
+              dense
+            /><strong>{{ market.name }}</strong>
+          </div>
+          <p>
+            {{ market.exchanges.length }} {{ market.exchanges.length === 1 ? 'bolsa' : 'bolsas' }}
+          </p>
+          <small>{{ market.exchanges.join(', ') }}</small></label
+        >
+      </div></resource-state
+    >
     <footer>
       <span
         >{{ selection.marketCount }} mercados marcados · {{ selection.exchangeCount }} bolsas</span
@@ -95,20 +98,28 @@ import {
   contractMarkets,
   marketSetSelection,
   recentMarketSets,
+  normalizeMarketRegions,
 } from 'src/services/contractMarketSets'
 import { dateLabel } from 'src/services/financeService'
 const props = defineProps({
   state: { type: Object, required: true },
+  regions: { type: Object, default: null },
   busy: { type: String, default: null },
   createSet: { type: Function, default: null },
 })
-const emit = defineEmits(['retry', 'use', 'created'])
+const emit = defineEmits(['retry', 'retry-regions', 'use', 'created'])
 const codes = ref([]),
   name = ref(''),
   filter = ref('recent'),
   creating = ref(false),
   error = ref('')
-const selection = computed(() => marketSetSelection(codes.value)),
+const markets = computed(() =>
+    props.regions ? normalizeMarketRegions(props.regions.data || []) : contractMarkets,
+  ),
+  regionState = computed(
+    () => props.regions || { data: markets.value, loading: false, error: null },
+  ),
+  selection = computed(() => marketSetSelection(codes.value, markets.value)),
   rows = computed(() => recentMarketSets(props.state.data || [])),
   visibleRows = computed(() => (filter.value === 'all' ? rows.value : rows.value.slice(0, 5)))
 watch(selection, (next, previous) => {

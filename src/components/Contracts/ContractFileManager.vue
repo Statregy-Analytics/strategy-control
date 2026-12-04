@@ -13,7 +13,7 @@
             >{{ fileFor(item.value).fileName }} ·
             {{
               fileFor(item.value).pending
-                ? 'selecionado para envio ao salvar'
+                ? 'enviado; aguardando salvar contrato'
                 : 'enviado em ' +
                   new Date(fileFor(item.value).uploadedAtUtc).toLocaleDateString('pt-BR')
             }}</small
@@ -129,7 +129,11 @@ import ContractDocuments from './ContractDocuments.vue'
 import LocalFilePreview from 'src/components/Entity/LocalFilePreview.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
-const props = defineProps({ contractId: { type: String, default: '' }, uploadSlots: Boolean })
+const props = defineProps({
+  contractId: { type: String, default: '' },
+  uploadSlots: Boolean,
+  stageBeforeSave: Boolean,
+})
 const documentTypes = [
   { label: 'Contrato Digitalizado', value: 'ScannedContract' },
   { label: 'Documento Complementar', value: 'SupplementaryDocument' },
@@ -214,6 +218,15 @@ function removeSlot(row) {
 async function flush(contractId) {
   for (const row of [...queued.value]) {
     if (!active) throw Error('Envio encerrado.')
+    if (row.stagedFileId) {
+      if (row.replacementId)
+        await financeWrite(
+          'delete',
+          `admin/contracts/${contractId}/files/${encodeURIComponent(row.replacementId)}`,
+        )
+      queued.value = queued.value.filter((item) => item !== row)
+      continue
+    }
     const data = new FormData()
     data.append('file', row.file)
     data.append('type', row.type)
@@ -228,17 +241,50 @@ async function flush(contractId) {
   await load()
   changed()
 }
-defineExpose({ flush })
+const draftFiles = () =>
+  queued.value
+    .filter((row) => row.stagedFileId)
+    .map((row) => ({ stagedFileId: row.stagedFileId, type: row.type, visibleToClient: false }))
+defineExpose({ flush, draftFiles })
 async function upload() {
   if (!file.value || saving.value) return
-  if (!props.contractId) {
-    queued.value = [
-      ...queued.value.filter((row) => row.type !== type.value),
-      { type: type.value, file: file.value, fileName: file.value.name, pending: true },
-    ]
-    file.value = null
-    open.value = false
-    changed()
+  if (!props.contractId || props.stageBeforeSave) {
+    saving.value = true
+    error.value = ''
+    uploadKey ||= crypto.randomUUID()
+    try {
+      const data = new FormData()
+      data.append('file', file.value)
+      const response = await api.post('/api/v1/admin/contracts/staged-files', data, {
+        headers: { 'Idempotency-Key': uploadKey },
+      })
+      const result = response.data?.data ?? response.data
+      if (!result?.stagedFileId || response.data?.success === false)
+        throw Error('O envio não foi confirmado.')
+      if (!active) return
+      queued.value = [
+        ...queued.value.filter((row) => row.type !== type.value),
+        {
+          type: type.value,
+          file: file.value,
+          fileName: result.fileName || file.value.name,
+          stagedFileId: result.stagedFileId,
+          uploadedAtUtc: result.uploadedAtUtc,
+          replacementId,
+          pending: true,
+        },
+      ]
+      replacementId = null
+      uploadKey = null
+      file.value = null
+      open.value = false
+      changed()
+    } catch (e) {
+      if (active)
+        error.value = getApiErrorMessage(e, 'Não foi possível enviar o arquivo. Tente novamente.')
+    } finally {
+      if (active) saving.value = false
+    }
     return
   }
   saving.value = true
