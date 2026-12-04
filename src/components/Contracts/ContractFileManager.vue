@@ -113,6 +113,7 @@
         </q-form>
       </q-card>
     </q-dialog>
+    <local-file-preview :file="previewFile" @close="previewFile = null" />
     <p v-if="actionError" role="alert" class="text-negative">{{ actionError }}</p>
   </section>
 </template>
@@ -125,6 +126,7 @@ import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { getApiErrorMessage } from 'src/services/apiError'
 import { createDocumentWindow } from 'src/services/documentWindow'
 import ContractDocuments from './ContractDocuments.vue'
+import LocalFilePreview from 'src/components/Entity/LocalFilePreview.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
 const props = defineProps({ contractId: { type: String, default: '' }, uploadSlots: Boolean })
@@ -197,12 +199,10 @@ watch(() => props.contractId, load, { immediate: true })
 function selectDrop(event) {
   if (!saving.value) file.value = event.dataTransfer?.files?.[0] || null
 }
-const previewUrls = new Set()
+const previewFile = ref(null)
 function viewSlot(row) {
   if (!row.pending) return view(row)
-  const url = URL.createObjectURL(row.file)
-  previewUrls.add(url)
-  window.open(url, '_blank', 'noopener,noreferrer')
+  previewFile.value = row.file
 }
 function removeSlot(row) {
   if (row.pending) {
@@ -352,7 +352,7 @@ function remove(row) {
 onScopeDispose(() => {
   active = false
   files.reset()
-  for (const url of previewUrls) URL.revokeObjectURL(url)
+  previewFile.value = null
   queued.value = []
   documentWindow.dispose()
 })

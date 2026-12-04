@@ -1193,8 +1193,9 @@ async function requestSave(finalize, confirmed = false) {
     optionalConfirmation.value = true
     return
   }
-  const result = await save(finalize, (contractId) => fileManager.value?.flush(contractId))
-  if (result) {
+  try {
+    await save(finalize, (contractId) => fileManager.value?.flush(contractId))
+  } finally {
     optionalConfirmation.value = false
     draftWarning.value = false
   }

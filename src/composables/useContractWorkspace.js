@@ -331,10 +331,12 @@ export function useContractWorkspace(props, emit, notify) {
     } catch (e) {
       if (current(r)) serverIssues.value = contractApiIssues(e)
       if (current(r))
-        error.value = getApiErrorMessage(
-          e,
-          'Não foi possível salvar o contrato. Revise os dados e tente novamente.',
-        )
+        error.value = serverIssues.value.length
+          ? ''
+          : getApiErrorMessage(
+              e,
+              'Não foi possível salvar o contrato. Revise os dados e tente novamente.',
+            )
       return false
     } finally {
       if (current(r)) busy.value = false

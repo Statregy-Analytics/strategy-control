@@ -33,16 +33,18 @@
     </div>
     <small>Anexe o comprovante bancário em PDF, PNG ou JPEG.</small>
     <p v-if="error" role="alert">{{ error }}</p>
+    <local-file-preview :file="previewFile" @close="previewFile = null" />
   </div>
 </template>
 <script setup>
-import { ref, watch, onScopeDispose } from 'vue'
+import { ref, watch } from 'vue'
+import LocalFilePreview from 'src/components/Entity/LocalFilePreview.vue'
 import { receiptAccept, validReceiptFile } from 'src/services/receiptFile'
 const props = defineProps({ modelValue: { type: Object, default: null }, disabled: Boolean })
 const emit = defineEmits(['update:modelValue'])
 const picker = ref(null),
   error = ref('')
-let url
+const previewFile = ref(null)
 function choose(file) {
   error.value = ''
   if (file && !validReceiptFile(file)) {
@@ -51,18 +53,15 @@ function choose(file) {
   }
   emit('update:modelValue', file)
 }
-function revoke() {
-  if (url) URL.revokeObjectURL(url)
-  url = null
-}
 function view() {
-  if (!props.modelValue) return
-  revoke()
-  url = URL.createObjectURL(props.modelValue)
-  window.open(url, '_blank', 'noopener,noreferrer')
+  previewFile.value = props.modelValue
 }
-watch(() => props.modelValue, revoke)
-onScopeDispose(revoke)
+watch(
+  () => props.modelValue,
+  () => {
+    previewFile.value = null
+  },
+)
 </script>
 <style scoped>
 .receipt-native {

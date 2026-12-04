@@ -357,3 +357,25 @@ test('queued contract files must succeed after draft gets its ID and before fina
   assert.equal(h.writes.at(-1).path.endsWith('/finalize'), true)
   h.dispose()
 })
+
+test('field-specific API failure uses localized card guidance without a stale technical banner', async () => {
+  const h = await setup()
+  fill(h)
+  assert.equal(
+    await h.save(true, async () => {
+      throw {
+        response: {
+          data: { errors: [{ field: 'strategicComposition', message: 'private technical text' }] },
+        },
+      }
+    }),
+    false,
+  )
+  assert.equal(h.serverIssues.value[0].field, 'strategicComposition')
+  assert.equal(h.error.value, '')
+  assert.equal(
+    h.writes.some((row) => row.path.endsWith('/finalize')),
+    false,
+  )
+  h.dispose()
+})
