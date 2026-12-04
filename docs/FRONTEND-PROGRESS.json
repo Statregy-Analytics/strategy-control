@@ -1228,7 +1228,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "CT04: composição vazia recusada pela API, modal de confirmação fecha e banner/card/campos exibem orientação localizada. Correção100/0/0 limpa erro e salva o mesmo rascunho; retestado no navegador publicado34d5542. Contrato fictício anterior finalizou sem ativos/documentos e sem débito. Conjuntos ampliados continuam dependência da API.",
+      "reason": "CT04: arquivos antecipados em staged-files vinculados ao mesmo rascunho, pending-items por campo/card e conjuntos reais com marketSetId integrados e testados no publicado. Correção mantém pendência de campo não alterado. Outros cenários financeiros antigos não foram promovidos por este reteste.",
       "sources": [
         "src/pages/Contracts/ContractsPage.vue"
       ],
@@ -6587,12 +6587,10 @@
       "link": "[4:25513](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=4-25513)",
       "counted": true,
       "group": "P13",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "Celular obrigatório ao lado do e-mail; validação internacional e preservação em memória para a etapa 2. AuthRegisterRequest ainda não aceita celular.",
+      "blockers": [],
+      "reason": "phoneNumber integrado ao registro público. Conta fictícia criada e dois códigos confirmados; flags da API comprovadas. Layout aprovado preservado.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6602,7 +6600,7 @@
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
         "docs/QA-2026-10-23-REENVIO-PERFIL.md",
-        "docs/evidence/qa-2026-12-04-eric/results.json"
+        "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -6615,12 +6613,10 @@
       "link": "[4:25620](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=4-25620)",
       "counted": true,
       "group": "P13",
-      "category": "Bloqueio backend",
+      "category": "Já correto",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "Dois campos de código, destinos mascarados, confirmação condicionada aos dois fatores e intervalo de 60s. API permite SMS apenas autenticado; envio simultâneo antes da confirmação de e-mail continua dependência HTTP. Testes do transporte isolado não representam entrega de SMS real.",
+      "blockers": [],
+      "reason": "Confirmação conjunta code/phoneCode integrada; expiração, reenvio e sucesso com códigos reais testados no navegador local9010 contra homologação. Publicação607 testes; conclusão das sete etapas é cenário separado.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6630,7 +6626,7 @@
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
         "docs/QA-2026-10-23-REENVIO-PERFIL.md",
-        "docs/evidence/qa-2026-12-04-eric/results.json"
+        "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -7007,18 +7003,16 @@
       "counted": true,
       "group": "P13",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
+      "blockers": [],
       "sources": [
         "portal:src/system/components/registration/RegistrationEmailStep.vue"
       ],
       "link": "[416:24234](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=416-24234)",
-      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "reason": "Integração com API real concluída nesta devolutiva: consultar resultados específicos e limites no relatório de integração04/12. Interface aprovada preservada.",
       "evidence": [
-        "docs/evidence/qa-2026-12-04-eric/results.json"
+        "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
-      "category": "Bloqueio backend"
+      "category": "Já correto"
     },
     {
       "id": "2599:281",
@@ -7121,18 +7115,16 @@
       "counted": true,
       "group": "P11",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
+      "blockers": [],
       "sources": [
         "portal:src/system/components/setting/ThemeOptions.vue"
       ],
       "link": "[1:68244](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68244)",
-      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "reason": "Integração com API real concluída nesta devolutiva: consultar resultados específicos e limites no relatório de integração04/12. Interface aprovada preservada.",
       "evidence": [
-        "docs/evidence/qa-2026-12-04-eric/results.json"
+        "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
-      "category": "Bloqueio backend"
+      "category": "Já correto"
     },
     {
       "id": "2600:281",
@@ -7217,18 +7209,16 @@
       "counted": true,
       "group": "C01",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
+      "blockers": [],
       "sources": [
         "src/components/Contracts/ContractFileManager.vue"
       ],
       "link": "[2601:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2601-281)",
-      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "reason": "Integração com API real concluída nesta devolutiva: consultar resultados específicos e limites no relatório de integração04/12. Interface aprovada preservada.",
       "evidence": [
-        "docs/evidence/qa-2026-12-04-eric/results.json"
+        "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
-      "category": "Bloqueio backend"
+      "category": "Já correto"
     },
     {
       "id": "2608:281",
@@ -7237,18 +7227,16 @@
       "counted": true,
       "group": "C01",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
+      "blockers": [],
       "sources": [
         "src/components/Contracts/ContractFileManager.vue"
       ],
       "link": "[2608:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2608-281)",
-      "reason": "Ação Visualizar corrigida reutilizando PdfPreview no modal padrão: página e texto do PDF fictício renderizados no navegador publicado34d5542. Fechar/reabrir conferidos no comprovante e abertura no slot contratual preparado localmente. Gravação HTTP não aprovada por este teste.",
+      "reason": "Integração com API real concluída nesta devolutiva: consultar resultados específicos e limites no relatório de integração04/12. Interface aprovada preservada.",
       "evidence": [
-        "docs/evidence/qa-2026-12-04-eric/results.json"
+        "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
-      "category": "Bloqueio backend"
+      "category": "Já correto"
     },
     {
       "id": "2608:348",
@@ -7257,18 +7245,16 @@
       "counted": true,
       "group": "C01",
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
+      "blockers": [],
       "sources": [
         "src/components/Contracts/ContractMarketSets.vue"
       ],
       "link": "[2608:348](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2608-348)",
-      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "reason": "Integração com API real concluída nesta devolutiva: consultar resultados específicos e limites no relatório de integração04/12. Interface aprovada preservada.",
       "evidence": [
-        "docs/evidence/qa-2026-12-04-eric/results.json"
+        "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
-      "category": "Bloqueio backend"
+      "category": "Já correto"
     }
   ]
 }

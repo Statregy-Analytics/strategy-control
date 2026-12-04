@@ -1,3 +1,9 @@
+## Integração atual — devolutiva do backend — 04/12/2026
+
+[Resultados por fluxo, publicação e limites](QA-2026-12-04-INTEGRACAO-BACKEND.md) · [Evidências](evidence/qa-2026-12-04-backend-update/results.json).
+
+Cadastro com confirmação conjunta e reenvio real testados; API confirmou e-mail/celular. Contratos com estágio de arquivo, vínculo no mesmo rascunho, pendências e conjuntos reais integrados. Temas persistidos e restaurados; contatos principais e nome atual da sessão retestados.510 testes Admin/607 Cliente. Comprovante bancário upload201; depósito completo aguarda moeda definida nos registros antigos do Éric. Designer1:54617 mantido; fluxos não retestados discriminados no relatório. Panorama292/291/1/0; implementação100%, prontos99,7%, sem declarar homologação global.
+
 ## Entrega atual — Éric — 04/12/2026
 
 [Correções, testes, publicação e responsáveis](QA-2026-12-04-ERIC-FRONT.md) · [Evidências sanitizadas](evidence/qa-2026-12-04-eric/results.json).

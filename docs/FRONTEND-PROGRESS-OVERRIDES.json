@@ -4,11 +4,9 @@
   "items": {
     "4:25513": {
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "Celular obrigatório ao lado do e-mail; validação internacional e preservação em memória para a etapa 2. AuthRegisterRequest ainda não aceita celular.",
-      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
+      "blockers": [],
+      "reason": "phoneNumber integrado ao registro público. Conta fictícia criada e dois códigos confirmados; flags da API comprovadas. Layout aprovado preservado.",
+      "evidence": "docs/evidence/qa-2026-12-04-backend-update/results.json"
     },
     "1:29678": {
       "front": "done",
@@ -917,7 +915,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "CT04: composição vazia recusada pela API, modal de confirmação fecha e banner/card/campos exibem orientação localizada. Correção100/0/0 limpa erro e salva o mesmo rascunho; retestado no navegador publicado34d5542. Contrato fictício anterior finalizou sem ativos/documentos e sem débito. Conjuntos ampliados continuam dependência da API.",
+      "reason": "CT04: arquivos antecipados em staged-files vinculados ao mesmo rascunho, pending-items por campo/card e conjuntos reais com marketSetId integrados e testados no publicado. Correção mantém pendência de campo não alterado. Outros cenários financeiros antigos não foram promovidos por este reteste.",
       "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1484:72006": {
@@ -1117,11 +1115,9 @@
     },
     "4:25620": {
       "front": "done",
-      "blockers": [
-        "backend"
-      ],
-      "reason": "Dois campos de código, destinos mascarados, confirmação condicionada aos dois fatores e intervalo de 60s. API permite SMS apenas autenticado; envio simultâneo antes da confirmação de e-mail continua dependência HTTP. Testes do transporte isolado não representam entrega de SMS real.",
-      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
+      "blockers": [],
+      "reason": "Confirmação conjunta code/phoneCode integrada; expiração, reenvio e sucesso com códigos reais testados no navegador local9010 contra homologação. Publicação607 testes; conclusão das sete etapas é cenário separado.",
+      "evidence": "docs/evidence/qa-2026-12-04-backend-update/results.json"
     },
     "1484:69032": {
       "front": "done",

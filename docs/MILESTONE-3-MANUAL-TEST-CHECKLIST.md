@@ -1,3 +1,7 @@
+## Estado atual — integração de04/12/2026
+
+[Entrega atual, evidências e limites](QA-2026-12-04-INTEGRACAO-BACKEND.md). Clientes607 e Admin510 testes aprovados, publicação final comprovada. **customers.single_primary_contact encerrado:** PATCH com Email e MobilePhone principais200; confirmação conjunta de e-mail/SMS também comprovada. Estágio de arquivos, conjuntos e três temas integrados. Depósito completo aguarda moeda definida nos registros antigos do Éric. As seções abaixo são históricas quando houver resultado atualizado neste relatório.
+
 # Marco 3 — checklist manual
 
 ## Revalidação dos três estados finais — 03/12/2026
@@ -1106,3 +1110,24 @@ Não foram inseridos bugs de frontend na tabela de backend. O erro pós-SMS cust
 ### Encerramento das duas lacunas de navegador — 04/12/2026
 
 507 testes Admin e lint/build/auditoria aprovados; commit34d5542 publicado com hash conferido. PDF do comprovante e PDF preparado no slot contratual renderizaram página e texto fictício no visualizador reutilizado, sem popup silencioso. Erro real da composição mostrou card/campos e confirmação fechada; preenchimento100/0/0 removeu mensagem e permitiu salvar o rascunho. Nenhum novo bloqueio do backend identificado nestes dois cenários. Demais limites HTTP permanecem explícitos no relatório.
+
+
+## Integração do retorno do backend — 04/12/2026
+
+[Relatório atual](QA-2026-12-04-INTEGRACAO-BACKEND.md).
+
+- [x] Registro com celular e confirmação conjunta real; par expirado recusado, reenvio aceito e contador de1min. API confirma os dois canais verificados.
+- [x] Estágio de arquivo201, files no rascunho e vínculo persistido no mesmo ID, inclusive navegador publicado.
+- [x] Pendências campo/card e rascunho salvo com pendências; mudança de conjunto não apaga composição não corrigida.
+- [x]12 mercados, criar201, deduplicar200, nome preservado e aplicar conjunto.
+- [x] Comprovante bancário encontrado pelo código e upload fictício201.
+- [x] Dois contatos principais juntos200; nome de login atualizado em auth/me sem novo login e restaurado.
+- [x] Três temas persistidos; Grafite manteve seleção após reload no portal e Horizonte foi restaurado.
+- [x] Validações bancárias de4/13/dígito opcional no navegador, sem gravar conta incompleta; moeda do payload corrigida com testes do serviço.
+- [ ] Dados: moedas nulas nas contas antigas do Éric; depósito completo não enviado. Não é bug frontend nem erroHTTP novo comprovado.
+- [ ] Dados: ativos dos conjuntos aguardam planilhas por bolsa.
+- [ ] Contrato anterior: role do anexo avulso de transação não especificado/não retestado; separado do receiptDocumentId.
+- [ ] Designer: frame1:54617.
+- [ ] Não retestados: sete etapas completas do alias, criação bancária integrada e409 por moeda divergente.
+
+Não foram inseridos erros de frontend na tabela de bugs do backend. Portal607 e Admin510 testes, lint/build/auditoria aprovados. Publicação final e hashes registrados no relatório/evidência.

@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-04",
+  "scope": "Integração da devolutiva do backend: cadastro, contratos, mercados, comprovante, perfil e temas.",
+  "apiContract": "OpenAPI consultado em04/12; sem presumir publicação pelo texto do backend.",
+  "quality": {
+    "admin": {
+      "tests": 510,
+      "failures": 0,
+      "lint": "passed",
+      "build": "passed",
+      "securityAudit": "passed"
+    },
+    "portal": {
+      "tests": 607,
+      "failures": 0,
+      "lint": "passed",
+      "build": "passed",
+      "securityAudit": "passed"
+    }
+  },
+  "api": {
+    "contracts": {
+      "regions": 12,
+      "createSet": {
+        "status": 201,
+        "id": "2f154742-4690-429f-bf13-16db73067c37"
+      },
+      "deduplicateSet": {
+        "status": 200,
+        "sameId": true,
+        "keptName": true
+      },
+      "stageFile": {
+        "status": 201,
+        "idReturned": true
+      },
+      "draft": {
+        "status": 201,
+        "id": "d6c79b0e-28df-4deb-a3c0-9c6cb0dd194c",
+        "codes": []
+      },
+      "pending": {
+        "status": 200,
+        "items": [
+          {
+            "code": "contract.term_required",
+            "field": "term",
+            "message": "Term is required."
+          },
+          {
+            "code": "contract.start_date_required",
+            "field": "startDate",
+            "message": "Start date is required."
+          },
+          {
+            "code": "contract.currency_required",
+            "field": "currencyId",
+            "message": "Currency is required."
+          },
+          {
+            "code": "contract.initial_capital_required",
+            "field": "initialContractualCapital",
+            "message": "Initial contractual capital is required."
+          },
+          {
+            "code": "contract.capital_origin_required",
+            "field": "initialCapitalOriginId",
+            "message": "Initial capital origin is required."
+          },
+          {
+            "code": "contract.primary_engine_required",
+            "field": "primaryEngineId",
+            "message": "Primary engine is required."
+          },
+          {
+            "code": "contract.initial_status_required",
+            "field": "initialContractStatusId",
+            "message": "Initial business status is required."
+          },
+          {
+            "code": "contract.participants_required",
+            "field": "clientAllocations",
+            "message": "At least one client allocation is required."
+          },
+          {
+            "code": "contract.strategic_composition_required",
+            "field": "strategicComposition",
+            "message": "The strategic composition (intraday, core and tactical percentages) is required."
+          }
+        ],
+        "missingOptional": [
+          "assetUniverse"
+        ]
+      },
+      "attachedFiles": {
+        "status": 200,
+        "count": 1
+      }
+    },
+    "profile": {
+      "dualLogin": 200,
+      "summary": {
+        "status": 200,
+        "documentLevel": 0
+      },
+      "me": {
+        "status": 200
+      },
+      "primaryContactsPatch": {
+        "status": 200,
+        "primaryKinds": [
+          "Email",
+          "MobilePhone"
+        ],
+        "codes": []
+      },
+      "themeReads": [
+        {
+          "requested": "Horizonte",
+          "saveStatus": 200,
+          "readStatus": 200,
+          "persisted": "Horizonte",
+          "codes": []
+        },
+        {
+          "requested": "Grafite",
+          "saveStatus": 200,
+          "readStatus": 200,
+          "persisted": "Grafite",
+          "codes": []
+        },
+        {
+          "requested": "Aurora",
+          "saveStatus": 200,
+          "readStatus": 200,
+          "persisted": "Aurora",
+          "codes": []
+        },
+        {
+          "requested": "Horizonte",
+          "saveStatus": 200,
+          "readStatus": 200,
+          "persisted": "Horizonte",
+          "codes": []
+        }
+      ],
+      "client/profile/summary": {
+        "status": 200,
+        "flags": {
+          "levelProgress.emailConfirmed": true,
+          "levelProgress.phoneVerified": true,
+          "levelProgress.profileCompleted": false
+        }
+      },
+      "client/onboarding/status": {
+        "status": 200,
+        "flags": {
+          "emailConfirmed": true,
+          "phoneVerified": true,
+          "profileCompleted": false,
+          "submission.profileEditingLocked": false
+        }
+      }
+    },
+    "currentUser": {
+      "adminUserNamePatch": 200,
+      "meWithoutRelogin": 200,
+      "updatedName": true,
+      "codes": [],
+      "restoreStatus": 200,
+      "legalNameSeparate": "Nome legal do cliente e nome do login são campos distintos; não converter um no outro."
+    },
+    "receipt": {
+      "customerId": "cf2f5863-d234-42d9-9cc1-95881c05dbd1",
+      "bankListStatus": 200,
+      "banks": [
+        {
+          "id": "64f6bf57-8dd8-4ad3-a2ca-3704d2f31306",
+          "currencyIsoCode": null,
+          "currencyId": null,
+          "status": "Active"
+        },
+        {
+          "id": "b55182ca-0469-4d5c-9409-97298ab12f1a",
+          "currencyIsoCode": null,
+          "currencyId": null,
+          "status": "Active"
+        },
+        {
+          "id": "e93f01c7-079d-4587-9e9b-a47293259c2a",
+          "currencyIsoCode": null,
+          "currencyId": null,
+          "status": "Archived"
+        }
+      ],
+      "receiptTypeFound": true,
+      "countryAvailable": true,
+      "receiptUpload": {
+        "status": 201,
+        "idReturned": true,
+        "codes": []
+      }
+    }
+  },
+  "publication": {
+    "admin": {
+      "commit": "11ac6d0",
+      "branch": "codex/qa-eric-2026-12-04",
+      "release": "qa-20261204-api-11ac6d0",
+      "indexSha256": "de5447a9ac66036e6a8356b6dede10207dfa23cbe2169b8618a7acfadcdf9a95",
+      "verified": "Build, servidor e HTML público idênticos. Publicação manual preserva a base runtime anterior."
+    },
+    "portal": {
+      "commit": "4d5e8902f216207d18a94ac8d65ffaaefeb92550",
+      "ciRun": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47368274499",
+      "status": "success",
+      "indexSha256": "c1db97168ec27155f14aa4df8818fc6eff66741764dfb5520734bf5e6b11abfb",
+      "release": "/data/strategy-v2/releases/4d5e8902f216207d18a94ac8d65ffaaefeb92550",
+      "verified": "CI607 testes/lint/build/auditoria aprovada; build local, servidor e HTML público idênticos."
+    }
+  },
+  "browser": {
+    "registration": [
+      "Frontend local9010 com API de homologação: par expirado recusado; reenvio aceito; contador0:59.",
+      "Novo par fornecido pelo usuário confirmado junto; API passou a devolver emailConfirmed=true e phoneVerified=true.",
+      "A sessão local preexistente foi preservada; retorno ao login redirecionou para cadastro/enviado dessa sessão. Não é avanço do novo alias até etapa7."
+    ],
+    "contractsPublished": [
+      "12 mercados carregados da API; seleção EUA+Japão mostrou2 mercados/5 bolsas.",
+      "Juntar e Usar reutilizou o único conjunto existente, preservou seu nome e apresentou confirmação de seleção.",
+      "PDF enviado para staged-files pelo modal; slot exibiu enviado; aguardando salvar contrato.",
+      "Salvar Rascunho Mesmo Assim manteve o ID d6c79b0e-28df-4deb-a3c0-9c6cb0dd194c e anexou o segundo arquivo.",
+      "Depois do hotfix11ac6d0, escolher conjunto não apaga a pendência de composição não alterada."
+    ],
+    "bankPublished": [
+      "Depósito: contas antigas do Éric sem moeda exibem Moeda não informada; operação não enviada.",
+      "Portal: agência com3 dígitos e conta com14 caracteres rejeitadas localmente.",
+      "Agência0001 e conta numérica13 caracteres sem dígito aceitas pelas regras;12 dígitos+X também; banco vazio manteve gravação impedida. Formulário descartado sem criar conta.",
+      "Validações vistas no publicado0b8de46;4d5e890 altera somente transporte currencyId, coberto por2 testes do serviço e hash final publicado. Escrita bancária real não foi concluída."
+    ],
+    "themesPublished": [
+      "Horizonte/Grafite/Aurora habilitados.",
+      "Selecionar Grafite persistiu após reload; Horizonte original restaurado e confirmado."
+    ],
+    "consoleErrorsOrWarnings": []
+  },
+  "remaining": {
+    "backendContract": [
+      "Vínculo avulso de documento de transação: role ainda não enumera valores no Swagger; fluxo separado do receiptDocumentId do depósito. Não retestado neste lote."
+    ],
+    "controlledData": [
+      "Duas contas ativas antigas do Éric retornam currencyId=null e currencyIsoCode=null; impedem concluir depósito nelas com comparação de moeda. Não é perda do campo no mapper do Admin.",
+      "Conjuntos de mercados ainda não carregam ativos enquanto não houver planilhas por bolsa, conforme entrega do backend."
+    ],
+    "designer": [
+      "Frame1:54617: imagem/grupos dos documentos de imóvel ainda divergentes da tela aprovada."
+    ],
+    "notRetested": [
+      "Conclusão das sete etapas/Nível1 final do novo alias; o perfil ainda está incompleto, embora os dois canais estejam verificados.",
+      "Criação bancária integrada e depósito completo não executados com conta de moeda conhecida; upload bancário isolado passou201.",
+      "Rejeição409 de moeda divergente no servidor não repetida; bloqueio local e tratamento do código cobertos."
+    ]
+  },
+  "localRecovery": {
+    "adminUrl": "http://localhost:8080/",
+    "httpStatus": 200,
+    "portalPort": 9010,
+    "unusedPort": 8081,
+    "scope": "Reiniciado somente o processo travado do Admin; não houve reinício da distribuição Ubuntu."
+  },
+  "progress": {
+    "total": 292,
+    "done": 291,
+    "validation": 1,
+    "adjustment": 0,
+    "implementedPercent": 100,
+    "readyPercent": 99.7,
+    "withoutLinkedReference": 13
+  },
+  "sensitiveData": "Credenciais, códigos, telefone e documentos integrais não são incluídos nesta evidência."
+}
