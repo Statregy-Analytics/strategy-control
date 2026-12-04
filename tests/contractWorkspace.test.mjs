@@ -327,3 +327,33 @@ test('request-origin draft cannot persist or finalize without API linkage', asyn
   assert.equal(h.writes.length, 0)
   h.dispose()
 })
+
+test('queued contract files must succeed after draft gets its ID and before finalization; retries reuse that draft', async () => {
+  const h = await setup()
+  fill(h)
+  let uploads = 0
+  assert.equal(
+    await h.save(true, async (id) => {
+      uploads++
+      assert.ok(id)
+      assert.equal(h.writes[0].path, 'admin/contracts/drafts')
+      throw Error('upload failed')
+    }),
+    false,
+  )
+  assert.equal(
+    h.writes.some((row) => row.path.endsWith('/finalize')),
+    false,
+  )
+  assert.ok(h.id.value)
+  assert.equal(
+    await h.save(true, async () => {
+      uploads++
+    }),
+    true,
+  )
+  assert.equal(uploads, 2)
+  assert.equal(h.writes.filter((row) => row.path === 'admin/contracts/drafts').length, 1)
+  assert.equal(h.writes.at(-1).path.endsWith('/finalize'), true)
+  h.dispose()
+})

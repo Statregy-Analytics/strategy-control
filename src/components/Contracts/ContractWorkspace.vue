@@ -371,6 +371,8 @@
             <contract-panel
               v-if="draft"
               title="Universo de Ativos do Contrato"
+              :issues="cardIssues('Universo de Ativos do Contrato')"
+              :tone="validationAttempt || 'negative'"
               icon="assets"
               caption="Ativos, bolsas e moedas elegíveis dentro da política do contrato."
               ><template #actions><span class="contract-optional">Opcional</span></template>
@@ -422,7 +424,11 @@
               </div>
               <h3>Composição Estratégica</h3>
               <p>Defina a distribuição estratégica do contrato por tipo de operação.</p>
-              <contract-composition v-model="form.strategicComposition" />
+              <contract-composition
+                v-model="form.strategicComposition"
+                :error="Boolean(fieldIssue('strategicComposition'))"
+                :error-message="fieldIssue('strategicComposition')"
+              />
             </contract-panel>
             <contract-panel v-else title="Ativos do Contrato" icon="assets"
               ><contract-assets

@@ -86,3 +86,22 @@ test('market combinations have stable identity independent of order and exact ap
     ['b', 'a'],
   )
 })
+
+test('API composition requirement points to the existing universe card without leaking server messages', () => {
+  const [issue] = contractApiIssues({
+    response: {
+      data: {
+        errors: [
+          {
+            field: 'strategicComposition',
+            code: 'contract.strategic_composition_required',
+            message: 'private',
+          },
+        ],
+      },
+    },
+  })
+  assert.equal(issue.card, 'Universo de Ativos do Contrato')
+  assert.equal(issue.label, 'Composição Estratégica')
+  assert.equal(issue.message.includes('private'), false)
+})

@@ -72,6 +72,7 @@ export function missingContractOptionals(assetCount, documentCount) {
 }
 
 const apiFields = {
+  strategicComposition: ['Universo de Ativos do Contrato', 'Composição Estratégica'],
   name: ['Informações Básicas', 'Nome do Contrato'],
   term: ['Vigência e Prazos', 'Prazo do Contrato'],
   startDate: ['Vigência e Prazos', 'Início do Contrato'],
@@ -85,19 +86,24 @@ const apiFields = {
 }
 export function contractApiIssues(error) {
   return (error?.response?.data?.errors || []).flatMap((item) => {
-    const field = Object.keys(apiFields).find((key) =>
-      String(item.field || '')
-        .toLowerCase()
-        .replace(/[^a-z]/g, '')
-        .includes(key.toLowerCase()),
-    )
+    const field = Object.keys(apiFields)
+      .sort((a, b) => b.length - a.length)
+      .find((key) =>
+        String(item.field || '')
+          .toLowerCase()
+          .replace(/[^a-z]/g, '')
+          .includes(key.toLowerCase()),
+      )
     return field
       ? [
           {
             field,
             card: apiFields[field][0],
             label: apiFields[field][1],
-            message: 'Confira este campo e tente novamente.',
+            message:
+              field === 'strategicComposition'
+                ? 'Confira os três percentuais da composição estratégica.'
+                : 'Confira este campo e tente novamente.',
           },
         ]
       : []
