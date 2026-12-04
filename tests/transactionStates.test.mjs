@@ -1,4 +1,5 @@
 import * as receiptFile from '../src/services/receiptFile.js'
+import { getApiErrorMessage } from '../src/services/apiError.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
@@ -27,7 +28,9 @@ async function setup(file, props = {}, dependencies = {}) {
         ? Vue
         : name === 'src/services/receiptFile'
           ? receiptFile
-          : dependencies[name] || { default: {} }
+          : name === 'src/services/apiError'
+            ? { getApiErrorMessage }
+            : dependencies[name] || { default: {} }
     return new vm.SyntheticModule(
       Object.keys(values),
       function () {
@@ -189,6 +192,11 @@ async function setupPage() {
         createRequestContext: () => ({ capture: () => () => true, invalidate() {}, dispose() {} }),
       },
       'src/services/transactionOperations': { submitAdminTransaction() {} },
+      'src/services/transactionDocument': {
+        attachTransactionReceipt: async (...args) => {
+          writes.push(['attachment', ...args])
+        },
+      },
       'src/services/documentAdminService': {
         downloadDocument() {
           throw Error('unexpected download')
