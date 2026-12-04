@@ -1049,7 +1049,11 @@ import ParticipantDetailPanel from './ParticipantDetail.vue'
 import ContractParticipantDialog from './ContractParticipantDialog.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
-import { contractPendingFields, missingContractOptionals, contractApiIssues } from 'src/services/contractValidation'
+import {
+  contractPendingFields,
+  missingContractOptionals,
+  contractApiIssues,
+} from 'src/services/contractValidation'
 import ContractMarketSets from './ContractMarketSets.vue'
 import MoneyInput from 'src/components/Form/MoneyInput.vue'
 import CurrencySelect from 'src/components/Finance/CurrencySelect.vue'
@@ -1174,11 +1178,15 @@ const fieldIssue = (field) =>
     ? pendingFields.value.find((issue) => issue.field === field)?.message || ''
     : ''
 watch(
-  form,
-  () => {
-    serverIssues.value = []
+  () => JSON.stringify({ ...form.value, term: { value: termValue.value, unit: termUnit.value } }),
+  (nextValue, previousValue) => {
+    if (!previousValue) return
+    const next = JSON.parse(nextValue),
+      previous = JSON.parse(previousValue)
+    serverIssues.value = serverIssues.value.filter(
+      (issue) => JSON.stringify(next[issue.field]) === JSON.stringify(previous[issue.field]),
+    )
   },
-  { deep: true },
 )
 watch(
   () => pending.state.data,
