@@ -1,0 +1,262 @@
+{
+  "updatedAt": "2026-12-04",
+  "method": "Frames/estados independentes fornecidos no retorno de 04/12; não altera a base histórica. Molduras, títulos de seção e notas de regra não entram na contagem.",
+  "items": [
+    {
+      "id": "416:24234",
+      "name": "Cadastro · Etapa 2 · Contador e reenvio dos códigos",
+      "area": "Cliente",
+      "counted": true,
+      "group": "P13",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "portal:src/system/components/registration/RegistrationEmailStep.vue"
+      ],
+      "link": "[416:24234](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=416-24234)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2599:281",
+      "name": "Depósito · Seleção detalhada de cliente",
+      "area": "Admin",
+      "counted": true,
+      "group": "T01",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Finance/CustomerSelect.vue"
+      ],
+      "link": "[2599:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2599-281)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2599:335",
+      "name": "Depósito · Contas e moeda na lista",
+      "area": "Admin",
+      "counted": true,
+      "group": "T01",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Finance/TransactionCreate.vue"
+      ],
+      "link": "[2599:335](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2599-335)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2599:376",
+      "name": "Depósito · Conta com moeda incompatível",
+      "area": "Admin",
+      "counted": true,
+      "group": "T01",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Finance/TransactionCreate.vue"
+      ],
+      "link": "[2599:376](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2599-376)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2599:406",
+      "name": "Depósito · Comprovante selecionado",
+      "area": "Admin",
+      "counted": true,
+      "group": "T01",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Finance/ReceiptUpload.vue"
+      ],
+      "link": "[2599:406](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2599-406)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2607:293",
+      "name": "Depósito · Aviso junto da observação",
+      "area": "Admin",
+      "counted": true,
+      "group": "T01",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Finance/TransactionCreate.vue"
+      ],
+      "link": "[2607:293](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2607-293)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "1:68244",
+      "name": "Preferências · Temas Horizonte, Grafite e Aurora",
+      "area": "Cliente",
+      "counted": true,
+      "group": "P11",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "portal:src/system/components/setting/ThemeOptions.vue"
+      ],
+      "link": "[1:68244](https://www.figma.com/design/BaDXlWpxbIoY4azOaQnXgv?node-id=1-68244)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2600:281",
+      "name": "Novo contrato · Aviso de pendências ao criar",
+      "area": "Admin",
+      "counted": true,
+      "group": "C01",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Contracts/ContractWorkspace.vue"
+      ],
+      "link": "[2600:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2600-281)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2600:294",
+      "name": "Novo contrato · Rascunho com pendências",
+      "area": "Admin",
+      "counted": true,
+      "group": "C01",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Contracts/ContractWorkspace.vue"
+      ],
+      "link": "[2600:294](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2600-294)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2600:312",
+      "name": "Novo contrato · Sinal de pendências nos cards",
+      "area": "Admin",
+      "counted": true,
+      "group": "C01",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Contracts/ContractPanel.vue"
+      ],
+      "link": "[2600:312](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2600-312)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2608:337",
+      "name": "Novo contrato · Criar sem opcionais",
+      "area": "Admin",
+      "counted": true,
+      "group": "C01",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Contracts/ContractWorkspace.vue"
+      ],
+      "link": "[2608:337](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2608-337)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2601:281",
+      "name": "Contrato · Enviar arquivo",
+      "area": "Admin",
+      "counted": true,
+      "group": "C01",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Contracts/ContractFileManager.vue"
+      ],
+      "link": "[2601:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2601-281)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2608:281",
+      "name": "Contrato · Arquivo selecionado ou enviado e ações",
+      "area": "Admin",
+      "counted": true,
+      "group": "C01",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Contracts/ContractFileManager.vue"
+      ],
+      "link": "[2608:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2608-281)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    },
+    {
+      "id": "2608:348",
+      "name": "Universo de ativos · Conjuntos salvos e montar conjunto",
+      "area": "Admin",
+      "counted": true,
+      "group": "C01",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Contracts/ContractMarketSets.vue"
+      ],
+      "link": "[2608:348](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2608-348)",
+      "reason": "Estado implementado com referência recuperada em 04/12; testes locais controlados separados das dependências HTTP. Consultar relatório do lote para limites de integração.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-04-eric/results.json"
+      ]
+    }
+  ]
+}

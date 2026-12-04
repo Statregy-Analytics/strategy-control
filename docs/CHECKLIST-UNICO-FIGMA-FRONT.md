@@ -1,3 +1,9 @@
+## Entrega atual — Éric — 04/12/2026
+
+[Correções, testes, publicação e responsáveis](QA-2026-12-04-ERIC-FRONT.md) · [Evidências sanitizadas](evidence/qa-2026-12-04-eric/results.json).
+
+Itens6/7/63/113/115/149/151/156 corrigidos no front e publicados nos dois apps.506 testes Admin e605 Cliente; lint/build/auditoria aprovados. Contrato fictício finalizado com composição100/0/0 sem ativos/documentos e sem débito nas carteiras. SMS simultâneo anônimo, paletas na API, comprovante bancário/role e conjuntos de mercados permanecem dependências HTTP explícitas. PDF em nova janela e hotfix final da composição não receberam nova validação de clique no publicado. EC01 é agrupamento, não tela;14 estados novos independentes incluídos. **292 estados;291 prontos,1 revalidação de designer,0 ajustes identificados;100% com implementação existente e99,7% prontos. Não equivale a homologação integrada.** Telas aprovadas preservadas;13 superfícies sem referência vinculada seguem no registro para Éric.
+
 ## Atualização atual — 27/11/2026
 
 ## Revalidação dos três estados finais — 03/12/2026
@@ -241,17 +247,17 @@ Atualização: 18/11/2026. Este é o índice desta revisão ampla. Evidências a
 <!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em 2026-12-03. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Os 30 agrupamentos/conexões do inventário foram excluídos.
+Atualizado em 2026-12-04. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
 
 | Situação | Quantidade |
 | --- | ---: |
-| Total inventariado | **279** |
-| Prontas no frontend | **277** |
-| Implementadas, aguardando revalidação/comparação completa | **2** |
+| Total inventariado | **292** |
+| Prontas no frontend | **291** |
+| Implementadas, aguardando revalidação/comparação completa | **1** |
 | Ainda exigem implementação, complemento ou correção | **0** |
-| Com implementação existente (prontas + revalidação) | **279 / 279 (100,0%)** |
+| Com implementação existente (prontas + revalidação) | **292 / 292 (100,0%)** |
 
-**Para encerrar o front faltam 0 itens de implementação/ajuste e 2 de revalidação.** “Pronto no frontend” não significa fluxo integrado liberado: dependências de backend/designer podem afetar também telas prontas. Os números não classificam toda pendência como tela nova nem como problema de API. Os estados pendentes e os responsáveis pelo desbloqueio estão identificados individualmente no progresso atual; não devem ser interpretados automaticamente como ajustes de código.
+**Para encerrar o front faltam 0 itens de implementação/ajuste e 1 de revalidação.** “Pronto no frontend” não significa fluxo integrado liberado: dependências de backend/designer podem afetar também telas prontas. Os números não classificam toda pendência como tela nova nem como problema de API. Os estados pendentes e os responsáveis pelo desbloqueio estão identificados individualmente no progresso atual; não devem ser interpretados automaticamente como ajustes de código.
 
 Fonte por frame: [progresso atual](FRONTEND-PROGRESS.json). A base anterior permanece histórica; [atualizações com evidências](FRONTEND-PROGRESS-OVERRIDES.json) registram cada mudança. Ao finalizar **cada entrega**, atualizar os IDs comprovados, executar `node scripts/frontend-progress.mjs` e informar este panorama na resposta final.
 <!-- frontend-progress:end -->
@@ -704,7 +710,7 @@ Evidências e limites: [resultados](evidence/qa-2026-11-17-loan-offers/results.j
 <!-- frontend-no-reference:start -->
 ## Telas e adaptações sem frame vinculado — avaliação de Éric
 
-Superfícies encontradas no código atual sem frame equivalente vinculado no inventário recuperado, para avaliação de Éric. Ausência de vínculo não prova ausência em todo o arquivo Figma. Inclui telas legadas, acessos auxiliares e adaptações autorizadas; não significa que todas foram criadas nesta entrega. **Não entram nas 279 telas/estados do percentual.** Nenhuma nova tela sem referência foi criada no lote de 17/11; os novos detalhes e estados de Transações têm IDs específicos abaixo.
+Superfícies encontradas no código atual sem frame equivalente vinculado no inventário recuperado, para avaliação de Éric. Ausência de vínculo não prova ausência em todo o arquivo Figma. Inclui telas legadas, acessos auxiliares e adaptações autorizadas; não significa que todas foram criadas nesta entrega. **Não entram nas 292 telas/estados do percentual.** Nenhuma nova tela sem referência foi criada no lote de 17/11; os novos detalhes e estados de Transações têm IDs específicos abaixo.
 
 | Superfície | Origem | Avaliação pendente |
 | --- | --- | --- |

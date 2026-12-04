@@ -1085,3 +1085,19 @@ Consultar `QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md` para os 28 itens e capturas. 
 ### Implementação após conferência do Éric — 21/11/2026
 
 A matriz QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md foi atualizada após implementar os ajustes. Retestes publicados: solicitações/contadores/vazios, rascunho com composição 20/50/30, detalhe e lista de participantes, extrato sem seleção, prazo no destino, carteira com sete moedas e extrato carregado, conta bancária legada até resumo/senha. Saque final e Nível 1 continuam bloqueados nos termos descritos na matriz. Nenhuma aprovação global de importações, inclusão de participante ou cenários sem massa. Os registros anteriores acima são históricos.
+
+
+## Lote Éric — 04/12/2026 — resultado atual
+
+Consultar [matriz por item, testes e limites](QA-2026-12-04-ERIC-FRONT.md).506 testes Admin/605 Cliente; publicação dos dois apps e hashes conferidos. Navegador: validações por card, slots de arquivos, moedas/capital44px,12 mercados, banco e incompatibilidade de moeda, dois códigos/contador e layout390px; Comunicados bloqueado por nível validado no publicado. Contrato fictício real: rascunho201, composição vazia400, preenchida100/0/0→Created200, sem ativos/documentos e carteiras inalteradas.
+
+- [x] Correções de frontend dos itens6/7/63/113/115/149/151/156 implementadas; detalhes e escopo no relatório.
+- [x] Publicação e auditoria ativas, hashes público/build/servidor iguais.
+- [ ] SMS simultâneo antes de sessão e celular no registro: dependência do contrato HTTP.
+- [ ] Persistência dos três fundos nomeados: catálogo da API ainda legado.
+- [ ] Upload bancário integrado: tipo correto e role pendentes, não aprovado por mock.
+- [ ] Conjuntos de12 mercados: API só B3 e sem composição/último uso.
+- [ ] Conteúdo do PDF em nova janela e clique no erro de composição após hotfix: sem validação completa de navegador.
+- [ ] Frame1:54617: decisão do designer; telas aprovadas preservadas.
+
+Não foram inseridos bugs de frontend na tabela de backend. O erro pós-SMS customers.single_primary_contact mantém evidência de03/12, sem novo reteste neste lote.

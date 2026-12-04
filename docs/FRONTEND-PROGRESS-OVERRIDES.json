@@ -1,11 +1,14 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "method": "Estados de implementação atualizados apenas onde existe evidência específica; done significa front pronto, não ausência de dependência HTTP. validation é implementação existente que precisa revalidação/comparação. adjustment inclui completar/corrigir código e não significa necessariamente uma tela do zero.",
   "items": {
     "4:25513": {
       "front": "done",
-      "reason": "Classificação anterior preservada. Digitação, colagem e foco retestados em homologação/Codex, Edge e desenvolvimento sem reproduzir fechamento. Não certifica cadastro completo nem explica o relato de 23/11. Em 25/11, publicado toast para erros de envio e foco/rolagem no campo inválido; rolagem local validada no publicado. Toast assíncrono aguarda repetição pelo usuário (docs/QA-2026-11-25-RETESTE-ERIC.md).",
-      "evidence": "docs/evidence/qa-2026-11-24-cadastro-item68/results.json"
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Celular obrigatório ao lado do e-mail; validação internacional e preservação em memória para a etapa 2. AuthRegisterRequest ainda não aceita celular.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1:29678": {
       "front": "done",
@@ -70,8 +73,11 @@
     },
     "1484:86319": {
       "front": "done",
-      "reason": "Composição e adapter corrigidos e exercitados; bloqueios bancários/operacionais registrados, sem sucesso simulado.",
-      "evidence": "docs/evidence/qa-2026-11-16-front-functional/api-and-tests.json"
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Cliente detalhado via cards; contas com etiquetas de moeda, incompatibilidade bloqueia ação; PDF/PNG/JPEG, seleção/visualização/troca e erro junto da observação. Catálogo ainda sem tipo bancário.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1484:86383": {
       "front": "done",
@@ -268,11 +274,11 @@
     },
     "1484:86842": {
       "front": "done",
-      "reason": "Composição e estados implementados com referências completas recuperadas; testes de validação/concorrência e navegador local. Envio de anexo, redução multiorigem e campos ausentes da API permanecem limites de integração, não sucessos simulados.",
-      "evidence": "docs/evidence/qa-2026-11-17-transactions/results.json",
       "blockers": [
         "backend"
-      ]
+      ],
+      "reason": "Anexar Documento reutiliza seletor de PDF/PNG/JPEG, nome e ações; catálogo e role HTTP ainda impedem vínculo real.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1:36148": {
       "front": "done",
@@ -801,12 +807,11 @@
       "evidence": "docs/evidence/qa-2026-11-18-transaction-directory/results.json"
     },
     "1484:86740": {
-      "front": "validation",
-      "blockers": [
-        "designer"
-      ],
-      "reason": "Referência recuperada em 03/12 continua somente com título EC01 e contorno vazio, sem componente de solicitação pendente. Não há desenho suficiente para aprovar a comparação visual; nenhuma tela inventada. Depende de completar/indicar referência pelo designer.",
-      "evidence": "docs/evidence/qa-2026-12-03-last-three/results.json"
+      "counted": false,
+      "front": "done",
+      "blockers": [],
+      "reason": "Éric esclareceu em 04/12: EC01 é somente a moldura que agrupa E03–E11, não uma tela independente. Conteúdo pendente fica em MD06 (1484:86593), já inventariado. Excluído do denominador, não promovido a tela implementada.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1:32479": {
       "front": "done",
@@ -909,8 +914,11 @@
     },
     "1484:71334": {
       "front": "done",
-      "reason": "Criação comparada; quatro áreas de documentos visíveis e desabilitadas antes de salvar o rascunho.",
-      "evidence": "docs/evidence/qa-2026-11-24-review30/results.json"
+      "blockers": [
+        "backend"
+      ],
+      "reason": "CT04 revalidado com pendências por campo/card e confirmação de opcionais. Contrato fictício finalizado200 com composição100/0/0, sem ativos/documentos, sem débito. Arquivos preparados localmente e enviados após ID; conjuntos ampliados dependem da API. Hotfix estratégico testado automaticamente, sem novo clique após último deploy.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1484:72006": {
       "front": "done",
@@ -983,10 +991,12 @@
       "evidence": "docs/QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md"
     },
     "1484:74946": {
-      "reason": "Upload direto e visualização de arquivo fictício comprovados em 24/11. Download direto falhou ao buscar URL temporária; causa de rede/armazenamento ainda precisa confirmação.",
-      "evidence": "docs/QA-2026-11-24-CONTRACT-INTEGRATIONS.md",
       "front": "done",
-      "browser": "24/11: conferido em homologação após deploy ede7498; evidências em docs/evidence/qa-2026-11-24-contract-integrations/results.json. Inclusão final e download direto não aprovados."
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Modal de arquivo único reutilizado com tipo/arquivo, sem descrição/visibilidade extras; prévia/troca/remoção nos slots. Upload pré-contrato só preparado localmente, envio após criação de ID.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "1932:387": {
       "front": "done",
@@ -1072,9 +1082,11 @@
     },
     "1484:68035": {
       "front": "done",
-      "reason": "Composição e dados reais presentes; UpdateCustomerRequest ainda só kind/birthDate. Escrita pessoal adicional e PEP/observação não são concluídos pela leitura da ficha.",
-      "browser": "27/11: cabeçalho do perfil refletiu Prospect → Ativo após Compliance OK com RG aprovado; persistiu após recarga e manteve Ativo com Compliance Pendente. Escopo funcional, sem nova aprovação visual integral. Ordem inversa também aprovada: Compliance OK antes da aprovação do RG manteve Prospect; aprovar RG disparou Ativo, persistido após recarga. Correção de autoria retestada: eventos antigos de Compliance mostram Local Admin.",
-      "evidence": "docs/evidence/qa-2026-11-27-histories-fixed/results.json"
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Temas do Admin mostram Horizonte/Grafite/Aurora e fundos; nenhuma conversão de Light/Dark/System. Ações incompatíveis com catálogo legado bloqueadas até API aceitar os nomes aprovados.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     },
     "4:25438": {
       "front": "done",
@@ -1096,6 +1108,36 @@
       "blockers": [
         "backend"
       ]
+    },
+    "208:27698": {
+      "front": "done",
+      "blockers": [],
+      "reason": "Bloqueio visual da página abaixo do nível 2 com fundo desfocado, cadeado e destino Documentação. Sem consultar lista indisponível nesses níveis.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
+    },
+    "4:25620": {
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Dois campos de código, destinos mascarados, confirmação condicionada aos dois fatores e intervalo de 60s. API permite SMS apenas autenticado; envio simultâneo antes da confirmação de e-mail continua dependência HTTP. Testes do transporte isolado não representam entrega de SMS real.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
+    },
+    "1484:69032": {
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Modal 500px, título20, glass, moeda obrigatória e agência/conta com pontuação automática, limites4/13 e dígitoX. Reteste local com dados fictícios. Validações equivalentes na API dependem de backend.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
+    },
+    "2095:281": {
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "reason": "Reteste do modal preenchido e máscara: modelo existente preservado, regras4/13 e moeda aplicadas ao front. Validações equivalentes da API separadas.",
+      "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     }
   }
 }

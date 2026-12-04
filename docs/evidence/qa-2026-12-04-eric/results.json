@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-04",
+  "scope": [
+    6,
+    7,
+    63,
+    113,
+    115,
+    149,
+    151,
+    156
+  ],
+  "quality": {
+    "admin": {
+      "tests": 506,
+      "failures": 0,
+      "lint": "passed",
+      "build": "passed",
+      "securityAudit": "passed"
+    },
+    "portal": {
+      "tests": 605,
+      "failures": 0,
+      "lint": "passed",
+      "build": "passed",
+      "securityAudit": "passed"
+    }
+  },
+  "publication": {
+    "admin": {
+      "commit": "86eadf7",
+      "sourceBranch": "codex/qa-eric-2026-12-04",
+      "release": "/var/www/strategy-control/releases/qa-20261204-eric-86eadf7",
+      "publicBuildAndServerIndexSha256": "1e5e88cf8551915015baae0b728fb839dec8b7324b53165d10998685dbcb0f78",
+      "method": "Publicação manual do build validado, preservando a base de runtime anterior e alterações não relacionadas; não é deploy limpo de main."
+    },
+    "portal": {
+      "commit": "f652777b465bb3b5f6f705bfd82ba1d43966b882",
+      "ciRun": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47322767027",
+      "publicBuildAndServerIndexSha256": "26264510e91fa67892e84aecf6a9420a179a6db1ac204b62a8b3acd144763040"
+    }
+  },
+  "browser": {
+    "controlled": [
+      "Cadastro: celular obrigatório, dois códigos, destinos mascarados, SMS inválido/correto e contador; largura390 sem overflow.",
+      "Comunicados: bloqueio nível2, imagem e recorte Figma, blur, destinos Home/Documentação.",
+      "Contrato: pendências vermelhas/amarelas por card, correção remove erro; confirmação dos opcionais; campos moeda/capital44px alinhados.",
+      "Doze mercados, seleção EUA/Euronext/Japão conta12 bolsas; mock sem duplicar conjunto.",
+      "Conta bancária: modal500px, máscara agência/conta e limite; depósito: cliente detalhado e banco de outra moeda impede envio.",
+      "Comprovante: PDF fictício selecionado e ações visualizar/trocar presentes.",
+      "Documento contratual: seleção antes do ID, tipo pré-fixado, rótulo selecionado para envio ao salvar, remoção local."
+    ],
+    "published": [
+      "Admin: lista e criação, erros por campo/card, mercados, slots e modal de documento.",
+      "Cliente: bloqueio real de Comunicados por nível; console sem erros/avisos."
+    ],
+    "limits": [
+      "Visualização do conteúdo PDF em nova aba não confirmada: janela não apareceu no inventário do navegador.",
+      "Cadastro de conta nova, novo SMS real, aceite de termos e movimentações financeiras não executados neste lote.",
+      "Gravação dos conjuntos e upload bancário não aprovados por mocks.",
+      "Hotfix final da composição: 506 testes/build e hash público conferidos; clique no erro retornado pela API não repetido no navegador após esse último deploy."
+    ]
+  },
+  "integratedFictitiousContract": {
+    "draft": {
+      "status": 201,
+      "codes": [],
+      "requestId": "01a240c48b4c71b489ae8a1aeabba27c"
+    },
+    "contractId": "7b006bca-3079-4cbf-ab03-1d0916f9e910",
+    "originCode": "CONTRACT_VALUE",
+    "withoutOptionalAssetsAndDocuments": true,
+    "finalize": {
+      "status": 400,
+      "codes": [
+        "contract.strategic_composition_required"
+      ],
+      "fields": [
+        "strategicComposition"
+      ],
+      "requestId": "01a240c48e2d7aa987ecaf909f463c1c"
+    },
+    "persisted": {
+      "registrationStatus": "Draft",
+      "initialContractualCapital": 1.0,
+      "initialConsolidatedCapital": null,
+      "participantCount": 1
+    },
+    "walletsUnchanged": true,
+    "retryWithExistingCompositionFilled": {
+      "save": {
+        "status": 200,
+        "codes": [],
+        "fields": [],
+        "requestId": "01a240c605667b74a6197d9ff9d65134"
+      },
+      "finalize": {
+        "status": 200,
+        "codes": [],
+        "fields": [],
+        "requestId": "01a240c6097977f3817f6530a1831ead"
+      },
+      "registrationStatus": "Created"
+    },
+    "walletsUnchangedAfterRetry": true
+  },
+  "backendObserved": {
+    "registerPhone": "AuthRegisterRequest não possui celular; envio SMS requer sessão. Chamada anônima com Idempotency-Key retornou401.",
+    "themeCatalog": [
+      "Light",
+      "Dark",
+      "System"
+    ],
+    "marketsCatalog": [
+      "B3"
+    ],
+    "marketSetSchema": "Sem composição por mercados/bolsas ou último uso.",
+    "bankReceiptCatalog": "Catálogo de40 tipos sem Comprovante Bancário. Não substituído por comprovante de renda/residência.",
+    "transactionAttachmentRole": "role sem valores aprovados no contrato consultado; integração final pendente.",
+    "preContractUpload": "Rota exige contractId; front prepara localmente e envia após salvar rascunho.",
+    "previousNotRetested": "customers.single_primary_contact pós-SMS confirmado em03/12, não retestado em04/12."
+  },
+  "progress": {
+    "total": 292,
+    "done": 291,
+    "validation": 1,
+    "adjustment": 0,
+    "implementedPercent": 100,
+    "readyPercent": 99.7,
+    "excludedGroupingFrame": "1484:86740",
+    "addedIndependentStates": 14,
+    "remainingDesignerFrame": "1:54617"
+  },
+  "sensitiveData": "Sem senhas, tokens, códigos SMS ou números integrais de telefone/documento."
+}

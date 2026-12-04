@@ -16,8 +16,12 @@ const baselinePath = 'docs/evidence/qa-2026-11-16-inventory/classification.json'
 const baselineText = readFileSync(baselinePath, 'utf8'),
   baseline = JSON.parse(baselineText)
 const overrides = JSON.parse(readFileSync('docs/FRONTEND-PROGRESS-OVERRIDES.json', 'utf8'))
-const items = baseline.items
-  .filter((i) => i.counted)
+const additionsPath = 'docs/FRONTEND-PROGRESS-ADDITIONS.json'
+const additions = existsSync(additionsPath) ? JSON.parse(readFileSync(additionsPath, 'utf8')).items : []
+const inventory = [...baseline.items, ...additions]
+if (new Set(inventory.map(i => i.id)).size !== inventory.length) throw Error('Inventário contém IDs duplicados.')
+const items = inventory
+  .filter((i) => i.counted && overrides.items[i.id]?.counted !== false)
   .map((i) => {
     const update = overrides.items[i.id]
     const front = update?.front || i.front
@@ -45,7 +49,7 @@ const items = baseline.items
 if (new Set(items.map((i) => i.id)).size !== items.length)
   throw Error('Inventário contém IDs duplicados.')
 for (const id of Object.keys(overrides.items))
-  if (!items.some((i) => i.id === id)) throw Error('Override sem frame: ' + id)
+  if (!inventory.some((i) => i.id === id)) throw Error('Override sem frame: ' + id)
 const counts = { done: 0, validation: 0, adjustment: 0 }
 for (const i of items) {
   if (!(i.front in counts)) throw Error('Estado inválido: ' + i.front)
@@ -63,6 +67,8 @@ const metrics = {
 const report = {
   updatedAt: overrides.updatedAt,
   baseline: baselinePath,
+  additions: additionsPath,
+  excludedByReview: inventory.filter(i => i.counted && overrides.items[i.id]?.counted === false).map(i => ({id:i.id,reason:overrides.items[i.id].reason})),
   baselineSha256: createHash('sha256').update(baselineText).digest('hex'),
   unit: 'Frames/estados independentes do Figma, não rotas nem horas',
   dependencyAudit:
@@ -85,7 +91,7 @@ writeFileSync('docs/FRONTEND-PROGRESS.json', JSON.stringify(report, null, 2) + '
 const text = `<!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em ${overrides.updatedAt}. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Os 30 agrupamentos/conexões do inventário foram excluídos.
+Atualizado em ${overrides.updatedAt}. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
 
 | Situação | Quantidade |
 | --- | ---: |
