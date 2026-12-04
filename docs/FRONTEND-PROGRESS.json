@@ -6616,7 +6616,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "Confirmação conjunta code/phoneCode integrada; expiração, reenvio e sucesso com códigos reais testados no navegador local9010 contra homologação. Publicação607 testes; conclusão das sete etapas é cenário separado.",
+      "reason": "Confirmação conjunta code/phoneCode integrada; expiração, reenvio e sucesso com códigos reais testados no navegador local9010 contra homologação. Publicação607 testes; conclusão das sete etapas é cenário separado. Reteste posterior: etapas 3–7 publicadas concluídas com alias confirmado, RG/PDF fictício, retomada e envio UnderReview; nível 1. Criação inicial via API e preparação da residência explicitadas no relatório.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6626,7 +6626,7 @@
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
         "docs/QA-2026-10-23-REENVIO-PERFIL.md",
-        "docs/evidence/qa-2026-12-04-backend-update/results.json"
+        "docs/evidence/qa-2026-12-04-full-registration/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"

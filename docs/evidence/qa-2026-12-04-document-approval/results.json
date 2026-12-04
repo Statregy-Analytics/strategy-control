@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-04",
+  "accountAlias": "qa-duplo-04",
+  "status": {
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "profileCompleted": true,
+    "preferencesCompleted": true,
+    "documentLevel": 1,
+    "primaryBlockingCode": "DocumentLevelInsufficient",
+    "submission": {
+      "status": "Approved",
+      "submittedAtUtc": "2026-12-04T17:57:09.921047+00:00",
+      "truthfulnessConfirmedAtUtc": "2026-12-04T17:57:09.921047+00:00",
+      "profileEditingLocked": false
+    }
+  },
+  "documentSummary": {
+    "total": 1,
+    "approved": 1,
+    "pending": 0,
+    "rejected": 0,
+    "inReview": 0,
+    "missing": 0,
+    "waived": 0
+  },
+  "documents": [
+    {
+      "documentTypeCode": "RG",
+      "status": "Approved",
+      "allowedActions": [
+        "Download"
+      ]
+    }
+  ],
+  "addressRestored": true,
+  "browserChecks": {
+    "adminApproveClicked": true,
+    "adminOneApprovedZeroPending": true,
+    "clientReviewNoticeRemoved": true,
+    "personalAddressProfessionalTrustedContactEditEnabled": true,
+    "approvedDocumentEditDisabled": true,
+    "addressEditOpened": true,
+    "saveEnabledAfterChange": true,
+    "addressChangeVisibleAfterReload": true,
+    "originalAddressComplementRestored": true
+  },
+  "frontDefectsFound": [],
+  "backendBlockingErrors": []
+}

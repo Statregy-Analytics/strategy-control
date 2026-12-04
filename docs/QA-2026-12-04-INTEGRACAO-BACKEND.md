@@ -1,3 +1,11 @@
+## Reteste posterior — depósito e roles encerrados
+
+[Depósito do Éric concluído e documentos retestados](QA-2026-12-04-DEPOSITO-ERIC.md). Substitui as pendências de depósito/contas do Éric e valores de role abaixo. Outras contas antigas sem moeda continuam fora deste reteste.
+
+## Reteste posterior do cadastro
+
+[Cadastro do novo alias concluído até análise](QA-2026-12-04-CADASTRO-COMPLETO.md). Substitui a pendência de conclusão das etapas 3–7 e nível final abaixo para essa massa; não transforma a criação anterior via API em criação pela UI pública.
+
 # Integração da devolutiva do backend — 04/12/2026
 
 [Resultados sanitizados](evidence/qa-2026-12-04-backend-update/results.json). Esta seção substitui, para os cenários retestados, as dependências de cadastro/temas/arquivos/mercados descritas na primeira rodada de04/12. Não altera a aprovação das telas do cliente nem adiciona campos ou ações de negócio.

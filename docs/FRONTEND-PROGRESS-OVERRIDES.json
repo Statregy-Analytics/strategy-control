@@ -1116,8 +1116,8 @@
     "4:25620": {
       "front": "done",
       "blockers": [],
-      "reason": "Confirmação conjunta code/phoneCode integrada; expiração, reenvio e sucesso com códigos reais testados no navegador local9010 contra homologação. Publicação607 testes; conclusão das sete etapas é cenário separado.",
-      "evidence": "docs/evidence/qa-2026-12-04-backend-update/results.json"
+      "reason": "Confirmação conjunta code/phoneCode integrada; expiração, reenvio e sucesso com códigos reais testados no navegador local9010 contra homologação. Publicação607 testes; conclusão das sete etapas é cenário separado. Reteste posterior: etapas 3–7 publicadas concluídas com alias confirmado, RG/PDF fictício, retomada e envio UnderReview; nível 1. Criação inicial via API e preparação da residência explicitadas no relatório.",
+      "evidence": "docs/evidence/qa-2026-12-04-full-registration/results.json"
     },
     "1484:69032": {
       "front": "done",
@@ -1135,5 +1135,19 @@
       "reason": "Reteste do modal preenchido e máscara: modelo existente preservado, regras4/13 e moeda aplicadas ao front. Validações equivalentes da API separadas.",
       "evidence": "docs/evidence/qa-2026-12-04-eric/results.json"
     }
-  }
+  },
+  "validationNotes": [
+    {
+      "date": "2026-12-04",
+      "scope": "Aprovação do RG fictício qa-duplo-04 e edição cadastral pós-análise",
+      "result": "Admin Approved; Cliente desbloqueado após login; Localização salva/recarregada/restaurada. Nenhum frame adicional promovido por este teste integrado.",
+      "evidence": "docs/evidence/qa-2026-12-04-document-approval/results.json"
+    },
+    {
+      "date": "2026-12-04",
+      "scope": "Depósito Éric / vínculo Receipt / edição bancária / moeda divergente",
+      "result": "Publicado5539450: fluxo completo segregado Completed; crédito0,01. Vínculo no modal e edição preservando currencyId passaram. Sem novo frame ou mudança de layout.",
+      "evidence": "docs/evidence/qa-2026-12-04-deposit-retest/results.json"
+    }
+  ]
 }

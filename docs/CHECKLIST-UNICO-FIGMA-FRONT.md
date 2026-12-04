@@ -1,3 +1,15 @@
+## Depósito do Éric e documentos — reteste publicado — 04/12/2026
+
+[Entrega, testes e evidências](QA-2026-12-04-DEPOSITO-ERIC.md). Depósito fictício R$ 0,01 criado/validado e aprovado/executado por segundo Admin; Completed, uma execução e crédito exato no saldo. Vínculo avulso corrigido e testado no modal publicado: Receipt leva AwaitingReceipt a PendingValidation. Três roles e erros documentais conferidos por API; USD em conta BRL recusado409. Edição bancária corrigida, salva/reaberta e restaurada preservando currencyId. Sem bloqueios remanescentes nesses fluxos. Release5539450;494 testes da fonte limpa/lint/build/auditoria aprovados. Não equivale à homologação global. Panorama292/291/1/0; implementação100%, prontos99,7%.
+
+## Aprovação do alias e edição liberada — 04/12/2026
+
+[Teste publicado e evidências](QA-2026-12-04-APROVACAO-CADASTRO.md). RG fictício do qa-duplo-04 aprovado pelo Admin: 1 aprovado/0 pendentes; onboarding Approved, profileEditingLocked=false. Novo login no Cliente liberou edição cadastral. Alteração do complemento salva, confirmada após reload e restaurada; GET confirmou valor original. Documento aprovado mantém somente Download na API. Nível 1 permanece correto; nenhum bloqueio novo ou correção de produto necessária. Não afirma atualização automática em sessão anterior já aberta. Panorama 292/291/1/0; implementação existente 100%, prontos 99,7%.
+
+## Cadastro completo do novo alias — teste publicado — 04/12/2026
+
+[Resultados por etapa, limites e evidências](QA-2026-12-04-CADASTRO-COMPLETO.md). Etapas 3–7, RG/PDF fictício, retomada de endereço/documento, logout/login, consentimentos e envio final passaram no publicado. API: UnderReview, edição bloqueada, nível 1; Home com quatro saldos zerados. Massa criada anteriormente pela API precisou corrigir nome inválido e definir residência ausente; criação integral pela UI pública não foi repetida. Nenhum bloqueio HTTP remanescente no percurso após preparação. Documento pendente de análise; aprovação/reprovação não repetidas. Panorama 292/291/1/0, implementação existente 100%, prontos 99,7%; sem homologação global.
+
 ## Integração atual — devolutiva do backend — 04/12/2026
 
 [Resultados por fluxo, publicação e limites](QA-2026-12-04-INTEGRACAO-BACKEND.md) · [Evidências](evidence/qa-2026-12-04-backend-update/results.json).

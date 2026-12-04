@@ -1,0 +1,261 @@
+{
+  "banksBefore": [
+    {
+      "id": "64f6bf57-8dd8-4ad3-a2ca-3704d2f31306",
+      "currencyId": "f39ba6d7-e6ca-4367-9f7e-81850804447d",
+      "currencyIsoCode": "BRL",
+      "status": "Active"
+    },
+    {
+      "id": "b55182ca-0469-4d5c-9409-97298ab12f1a",
+      "currencyId": "f39ba6d7-e6ca-4367-9f7e-81850804447d",
+      "currencyIsoCode": "BRL",
+      "status": "Active"
+    }
+  ],
+  "walletsBefore": [
+    {
+      "type": "Free",
+      "currencyIsoCode": "BRL",
+      "balance": 49999.0,
+      "reserved": 2500.0,
+      "available": 47499.0
+    },
+    {
+      "type": "Applied",
+      "currencyIsoCode": "BRL",
+      "balance": 1.0,
+      "reserved": 0,
+      "available": 1.0
+    }
+  ],
+  "depositId": "f7df40ca-a22d-4c71-8e49-62618e4b11ee",
+  "depositPublicCode": "REQ-2026-B2E1ACAD",
+  "depositCreatedWithReceiptInBrowser": true,
+  "depositValidatedInBrowser": true,
+  "approveProbe": {
+    "http": 409,
+    "codes": [
+      "transaction.segregation_of_duties"
+    ]
+  },
+  "currencyMismatch": {
+    "http": 409,
+    "status": null,
+    "codes": [
+      "transaction.bank_account_currency_mismatch"
+    ]
+  },
+  "attachmentTransactionId": "5fd988b3-d493-40e2-bbb0-845092ffe0dd",
+  "attachmentCreated": {
+    "http": 201,
+    "status": "AwaitingReceipt",
+    "codes": []
+  },
+  "beforeReceipt": {
+    "status": "AwaitingReceipt",
+    "roles": [
+      "SupportingDocument"
+    ]
+  },
+  "validateWithoutReceipt": {
+    "http": 409,
+    "status": null,
+    "codes": [
+      "transaction.receipt_required"
+    ]
+  },
+  "afterReceipt": {
+    "status": "AwaitingReceipt",
+    "roles": [
+      "SupportingDocument"
+    ]
+  },
+  "attachmentCleanup": {
+    "http": 200,
+    "status": "Canceled",
+    "codes": []
+  },
+  "attachmentChecks": [
+    {
+      "case": "invalid-role",
+      "http": 400,
+      "status": null,
+      "codes": [
+        "transaction_document.invalid_role"
+      ]
+    },
+    {
+      "case": "document-required",
+      "http": 400,
+      "status": null,
+      "codes": [
+        "transaction_document.document_id_required"
+      ]
+    },
+    {
+      "case": "description-limit",
+      "http": 400,
+      "status": null,
+      "codes": [
+        "transaction_document.description_too_long"
+      ]
+    },
+    {
+      "case": "supporting",
+      "http": 200,
+      "status": "AwaitingReceipt",
+      "codes": []
+    },
+    {
+      "case": "execution-proof",
+      "http": 409,
+      "status": null,
+      "codes": [
+        "transaction_document.already_linked"
+      ]
+    },
+    {
+      "case": "receipt",
+      "http": 409,
+      "status": null,
+      "codes": [
+        "transaction_document.already_linked"
+      ]
+    },
+    {
+      "case": "closed",
+      "http": 409,
+      "status": null,
+      "codes": [
+        "transaction.closed"
+      ]
+    }
+  ],
+  "distinctRoleTransactionId": "77143259-612e-490a-8846-726a60581edd",
+  "distinctRoleChecks": [
+    {
+      "requestedRole": "SupportingDocument",
+      "http": 200,
+      "status": "AwaitingReceipt",
+      "codes": []
+    },
+    {
+      "requestedRole": "execution_proof",
+      "http": 200,
+      "status": "AwaitingReceipt",
+      "codes": []
+    },
+    {
+      "requestedRole": "Receipt",
+      "http": 200,
+      "status": "PendingValidation",
+      "codes": []
+    }
+  ],
+  "linkedRoles": [
+    "SupportingDocument",
+    "ExecutionProof",
+    "Receipt"
+  ],
+  "receiptTransition": "PendingValidation",
+  "distinctRoleCleanup": {
+    "http": 200,
+    "status": "Canceled"
+  },
+  "bankEditApiProbe": {
+    "http": 200,
+    "codes": []
+  },
+  "bankEditBrowserFailed": true,
+  "browserAttachmentFixture": {
+    "id": "eb860e20-9257-4a19-99ea-bf4ffac68fae",
+    "requestNumber": "REQ-2026-9544121A",
+    "http": 201,
+    "status": "AwaitingReceipt"
+  },
+  "depositFinal": {
+    "status": "Completed",
+    "version": 3,
+    "completedAtUtc": "2026-12-04T18:23:02.027449+00:00",
+    "ledgerEntries": [
+      {
+        "direction": "Debit",
+        "amount": 0.01
+      },
+      {
+        "direction": "Credit",
+        "amount": 0.01
+      }
+    ],
+    "executionCount": 1
+  },
+  "walletsAfter": [
+    {
+      "type": "Free",
+      "currencyIsoCode": "BRL",
+      "balance": 49999.01,
+      "reserved": 2500.0,
+      "available": 47499.01
+    },
+    {
+      "type": "Applied",
+      "currencyIsoCode": "BRL",
+      "balance": 1.0,
+      "reserved": 0,
+      "available": 1.0
+    }
+  ],
+  "depositWalletDeltaBRL": 0.01,
+  "browserReceiptAttachment": {
+    "status": "PendingValidation",
+    "roles": [
+      "Receipt"
+    ],
+    "documentCount": 1
+  },
+  "browserAttachmentCleanup": {
+    "http": 200,
+    "status": "Canceled"
+  },
+  "banksAfter": [
+    {
+      "id": "64f6bf57-8dd8-4ad3-a2ca-3704d2f31306",
+      "currencyId": "f39ba6d7-e6ca-4367-9f7e-81850804447d",
+      "currencyIsoCode": "BRL",
+      "accountType": "Checking",
+      "status": "Active"
+    },
+    {
+      "id": "b55182ca-0469-4d5c-9409-97298ab12f1a",
+      "currencyId": "f39ba6d7-e6ca-4367-9f7e-81850804447d",
+      "currencyIsoCode": "BRL",
+      "accountType": "Checking",
+      "status": "Active"
+    }
+  ],
+  "browserBankEdit": {
+    "changedOnlyType": true,
+    "saveSucceeded": true,
+    "reopenedCurrencyBRL": true,
+    "originalCheckingRestored": true
+  },
+  "browserFullLifecycle": {
+    "createdAndValidatedByFirstAdmin": true,
+    "approvedAndExecutedBySecondAdmin": true,
+    "processedShown": true
+  },
+  "publication": {
+    "commit": "5539450",
+    "release": "qa-20261204-deposit-5539450",
+    "htmlSha256": "57a949d972a8941f1e6630ffa9a065dd2ccdcd058109221c53d02e3265aed9ca",
+    "cleanBranchTests": 494,
+    "lint": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "auditHigh": 0,
+    "auditCritical": 0
+  },
+  "date": "2026-12-04",
+  "remainingBlockersForTestedFlows": []
+}

@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-04",
+  "accountAlias": "qa-duplo-04",
+  "customerId": "b8d4d2fe-3b2a-422d-add4-a7151e2d5beb",
+  "preSubmissionStatus": {
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "preferencesCompleted": true,
+    "countryDefined": true,
+    "requiredConsentsCompleted": true,
+    "profileCompleted": true,
+    "documentLevel": 1,
+    "primaryBlockingCode": "DocumentLevelInsufficient",
+    "submission": {
+      "status": "NotSubmitted",
+      "submittedAtUtc": null,
+      "truthfulnessConfirmedAtUtc": null,
+      "profileEditingLocked": false
+    }
+  },
+  "profileChecks": {
+    "legalNameLettersOnly": true,
+    "birthDate": "1990-01-01",
+    "countryAndNationalitySaved": true,
+    "residentialAddressSaved": true
+  },
+  "financialChecks": {
+    "individualMonthlyIncome": 5000.0,
+    "householdMonthlyIncome": 8000.0
+  },
+  "professionalSaved": true,
+  "trustedContactDeclaration": {
+    "hasNoTrustedContact": true,
+    "declaredAtUtc": "2026-12-04T17:50:57.439795+00:00",
+    "status": "DeclaredNone"
+  },
+  "documentOverviewCounts": {
+    "sections": 1
+  },
+  "postSubmissionStatus": {
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "preferencesCompleted": true,
+    "countryDefined": true,
+    "requiredConsentsCompleted": true,
+    "profileCompleted": true,
+    "documentLevel": 1,
+    "primaryBlockingCode": "DocumentLevelInsufficient",
+    "submission": {
+      "status": "UnderReview",
+      "submittedAtUtc": "2026-12-04T17:57:09.921047+00:00",
+      "truthfulnessConfirmedAtUtc": "2026-12-04T17:57:09.921047+00:00",
+      "profileEditingLocked": true
+    }
+  },
+  "browserChecks": {
+    "steps3To7": true,
+    "addressNumberRestored": true,
+    "documentMetadataAndExistingFileRestored": true,
+    "reviewEditReturnedToReview": true,
+    "logoutAndLoginResumeStep7": true,
+    "termsAndPrivacyVersion1Opened": true,
+    "explicitUserConsentReceived": true,
+    "submittedScreenConfirmed": true,
+    "homeFourBalancesZero": true,
+    "communicationsLevel2Gate": true,
+    "loansLevel3Gate": true,
+    "profileEditingDisabledUnderReview": true
+  },
+  "consentRequirements": [
+    {
+      "code": "terms-of-use",
+      "version": "1.0",
+      "required": true,
+      "status": "Accepted"
+    },
+    {
+      "code": "privacy-policy",
+      "version": "1.0",
+      "required": true,
+      "status": "Accepted"
+    },
+    {
+      "code": "cookie-policy",
+      "version": "1.0",
+      "required": false,
+      "status": "Pending"
+    },
+    {
+      "code": "marketing-communications",
+      "version": "1.0",
+      "required": false,
+      "status": "Pending"
+    }
+  ],
+  "consentRequirementsSatisfied": true,
+  "documentSummary": {
+    "total": 1,
+    "approved": 0,
+    "pending": 1,
+    "rejected": 0,
+    "inReview": 0,
+    "missing": 0,
+    "waived": 0
+  },
+  "documents": [
+    {
+      "documentTypeCode": "RG",
+      "isRequired": false,
+      "status": "Pending",
+      "fileCount": 1
+    }
+  ],
+  "fixturePreparation": {
+    "createdPreviouslyViaApi": true,
+    "legalNameCorrectedAfterInvalidCharacters400": true,
+    "missingResidenceCountryDefinedViaExistingPreferencesPatch": true,
+    "automaticCurrencies": [
+      "BRL",
+      "USD"
+    ]
+  },
+  "limits": [
+    "Etapa 1 criada pela API na rodada anterior; confirmação dos dois códigos testada anteriormente no navegador local contra homologação. Não é criação integral pela UI pública nesta rodada.",
+    "Aprovação/reprovação administrativa não realizada nesta rodada; documento permanece pendente.",
+    "Não houve novo código de produto nem alteração de layout."
+  ],
+  "backendBlockingErrorsAfterFixtureCorrection": []
+}
