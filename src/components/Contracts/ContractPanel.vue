@@ -1,13 +1,18 @@
 <template>
   <profile-section
     class="contract-panel"
+    :class="issues.length ? `contract-panel--${tone}` : ''"
     :title="title"
     :icon-src="icon ? `/icons/contracts/${icon}.svg` : ''"
     :caption="caption"
     :collapsed="collapsed"
   >
     <template #title-suffix><slot name="title-suffix" /></template>
-    <template #actions><slot name="actions" /></template><slot />
+    <template #actions
+      ><q-badge v-if="issues.length" outline :color="tone === 'warning' ? 'warning' : 'negative'"
+        >{{ issues.length }} {{ issues.length === 1 ? 'pendência' : 'pendências' }}</q-badge
+      ><slot name="actions" /></template
+    ><slot />
   </profile-section>
 </template>
 <script setup>
@@ -16,6 +21,8 @@ defineProps({
   title: { type: String, required: true },
   icon: { type: String, default: '' },
   collapsed: Boolean,
+  issues: { type: Array, default: () => [] },
+  tone: { type: String, default: 'negative' },
   caption: { type: String, default: '' },
 })
 </script>
@@ -41,5 +48,11 @@ defineProps({
   .contract-panel :deep(.profile-section__body) {
     padding: 16px;
   }
+}
+.contract-panel--negative {
+  border-color: #ffb4ab !important;
+}
+.contract-panel--warning {
+  border-color: #ffd568 !important;
 }
 </style>

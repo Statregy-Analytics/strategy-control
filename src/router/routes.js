@@ -181,4 +181,14 @@ const routes = [
   },
 ]
 
+if (import.meta.env?.DEV)
+  routes.unshift(
+    { path: '/dev/qa-eric-04', component: () => import('../dev/EricDecemberVisual.vue') },
+    { path: '/dev/visual-lg07', component: () => import('../dev/LogicVisual.vue') },
+    {
+      path: '/dev/visual-co06',
+      component: () => import('layouts/MainLayout.vue'),
+      children: [{ path: '', component: () => import('../dev/PublicationVisual.vue') }],
+    },
+  )
 export default routes

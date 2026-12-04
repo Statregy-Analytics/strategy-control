@@ -1,3 +1,4 @@
+import * as bankAccountEntry from '../../src/services/bankAccountEntry.js'
 import vm from 'node:vm'
 import { readFileSync } from 'node:fs'
 import * as vue from 'vue'
@@ -29,6 +30,7 @@ export async function componentModel(
   let exposed = {}
   const bindings = {
     quasar: { QInput: {} },
+    'src/services/bankAccountEntry': bankAccountEntry,
     vue: {
       ...vue,
       onMounted: (fn) => mounted.push(fn),

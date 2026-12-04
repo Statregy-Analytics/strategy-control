@@ -139,7 +139,7 @@
                 ]"
                 unelevated
                 no-caps
-                :disable="busy || (controlled && !editing)"
+                :disable="busy || !theme.supported || (controlled && !editing)"
                 @click="setField('theme', theme.value)"
                 ><img
                   v-if="values.theme === theme.value"
@@ -147,7 +147,11 @@
                   alt=""
                   width="18"
                   height="18"
-              /></q-btn>
+                /><span>{{ theme.label }}</span
+                ><q-tooltip v-if="!theme.supported"
+                  >Tema ainda não disponível na API.</q-tooltip
+                ></q-btn
+              >
             </div>
           </label-form>
           <label-form v-else class-name="col-12 col-md-4" text-label="Tema"
@@ -268,10 +272,17 @@ const languageOptions = computed(() =>
 const timeZoneOptions = computed(() =>
   toOptions(catalog.value.timeZones || catalog.value.timezones, ['id', 'timeZoneId', 'value']),
 )
-const themeOptions = computed(() => toOptions(catalog.value.themes, ['value', 'code', 'id']))
+const themeOptions = computed(() =>
+  ['Horizonte', 'Grafite', 'Aurora'].map((value) => ({
+    value,
+    label: value,
+    supported: toOptions(catalog.value.themes, ['value', 'code', 'id']).some(
+      (item) => item.value === value,
+    ),
+  })),
+)
 const themeName = (theme) => {
-  const key = String(theme.value).toLowerCase() + String(theme.label).toLowerCase()
-  const name = /light|claro/.test(key) ? 'light' : /dark|escuro/.test(key) ? 'dark' : 'auto'
+  const name = { Horizonte: 'light', Grafite: 'dark', Aurora: 'auto' }[theme.value]
   return name
 }
 const context = createRequestContext(() => props.customerId)
@@ -421,7 +432,7 @@ onMounted(load)
 .preference-themes .q-btn {
   border: 1px solid rgba(128, 128, 128, 0.5);
   flex: 1;
-  min-height: 46px;
+  min-height: 100px;
   border-radius: 10px;
   color: rgba(255, 255, 255, 0.7);
   background: var(--sa-surface-soft);
@@ -445,6 +456,10 @@ onMounted(load)
 .preference-themes .preference-theme--selected {
   color: #fff;
   border: 2px solid #00a3ff;
+}
+.preference-themes :deep(.q-btn__content) {
+  flex-direction: column;
+  gap: 12px;
 }
 .preference-themes .q-btn:focus-visible {
   box-shadow: 0 0 0 3px var(--q-primary);

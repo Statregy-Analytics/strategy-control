@@ -67,7 +67,7 @@
         ></template>
         <label-form
           :text-label="otherClient && kind === 'transfer' ? 'Cliente de origem' : 'Cliente'"
-          ><customer-select v-model="clientId" :dropdown-icon="'img:' + chevron"
+          ><customer-select v-model="clientId" show-details :dropdown-icon="'img:' + chevron"
         /></label-form>
         <label-form v-if="kind === 'withdrawal'" text-label="Carteira de Origem"
           ><q-input model-value="Carteira de Depósito" outlined dense readonly /><small
@@ -139,8 +139,25 @@
               map-options
               outlined
               dense
-              aria-label="Conta bancária" /></label-form
-        ></resource-state>
+              aria-label="Conta bancária"
+              :error="Boolean(bankMismatch)"
+              :error-message="bankMismatch"
+            >
+              <template #option="scope"
+                ><q-item v-bind="scope.itemProps"
+                  ><q-item-section
+                    ><q-item-label>{{ scope.opt.label }}</q-item-label
+                    ><q-item-label v-if="scope.opt.warning" caption class="text-warning">{{
+                      scope.opt.warning
+                    }}</q-item-label></q-item-section
+                  ><q-item-section side
+                    ><q-badge outline>{{ scope.opt.currencyLabel }}</q-badge></q-item-section
+                  ></q-item
+                ></template
+              >
+            </q-select></label-form
+          ></resource-state
+        >
         <label-form text-label="Valor"
           ><money-input
             v-model="amount"
@@ -189,23 +206,14 @@
         >
           Nenhuma conta ativa compatível com {{ currency }}.
         </p>
-        <label-form v-if="kind === 'deposit'" text-label="Upload de Comprovante (PDF)"
-          ><q-file
-            v-model="receiptFile"
-            outlined
-            dense
-            clearable
-            accept="application/pdf,.pdf"
-            aria-label="Comprovante de depósito"
-          /><small class="transaction-create__help"
-            >Anexe o comprovante bancário em formato PDF</small
-          ></label-form
-        >
+        <label-form v-if="kind === 'deposit'" text-label="Comprovante (PDF, PNG ou JPEG)"
+          ><receipt-upload v-model="receiptFile" :disabled="busy"
+        /></label-form>
         <p v-if="kind === 'transfer'" class="transaction-create__help">Prazo: {{ deadline }}</p>
         <label-form text-label="Observação (opcional)"
           ><q-input v-model="observation" outlined dense type="textarea" aria-label="Observação"
         /></label-form>
-        <p v-if="error" role="alert" class="text-negative">{{ error }}</p>
+        <p v-if="error" role="alert" class="text-negative transaction-create-error">{{ error }}</p>
         <footer class="transaction-actions">
           <q-btn outline no-caps label="Voltar" :disable="busy" @click="kind = null" /><q-btn
             outline
@@ -219,7 +227,7 @@
               !Number.isFinite(Number(amount)) ||
               Number(amount) <= 0 ||
               (kind !== 'deposit' && (available === null || Number(amount) > available)) ||
-              (kind !== 'transfer' && !bankId) ||
+              (kind !== 'transfer' && (!bankId || Boolean(bankMismatch))) ||
               (kind === 'transfer' &&
                 otherClient &&
                 (!destinationClientId || destinationClientId === clientId))
@@ -239,6 +247,7 @@
 <script setup>
 import { computed, onScopeDispose, ref, watch } from 'vue'
 import TransactionPassword from './TransactionPassword.vue'
+import ReceiptUpload from './ReceiptUpload.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import MoneyInput from 'src/components/Form/MoneyInput.vue'
 import CustomerSelect from './CustomerSelect.vue'
@@ -250,7 +259,7 @@ import { financeGet } from 'src/services/financeService'
 import {
   WALLET_CURRENCIES,
   readWalletBankAccounts,
-  compatibleBanks,
+  bankCurrency,
   balanceAfter,
   walletBalance,
   walletMoney,
@@ -355,16 +364,39 @@ const banks = useFinanceResource()
 const bankCatalog = useFinanceResource()
 bankCatalog.load(() => readBankCatalog(listBanks))
 const bankOptions = computed(() =>
-  compatibleBanks(banks.state.data, currency.value).map((bank) => ({
-    value: bank.id,
-    label:
-      (bank.bankName ||
-        bankCatalog.state.data?.find((item) => item.id === bank.bankId)?.name ||
-        'Banco não informado') +
-      ' · ' +
-      (bank.accountNumberMasked || 'Conta protegida'),
-  })),
+  (banks.state.data || [])
+    .filter((bank) => bank.status === 'Active')
+    .map((bank) => ({
+      value: bank.id,
+      currency: bankCurrency(bank),
+      currencyLabel:
+        { BRL: 'R$ · BRL', USD: 'US$ · USD' }[bankCurrency(bank)] ||
+        bankCurrency(bank) ||
+        'Moeda não informada',
+      label: [
+        bank.bankName ||
+          bankCatalog.state.data?.find((item) => item.id === bank.bankId)?.name ||
+          'Banco não informado',
+        bank.branch,
+        bank.accountNumberMasked || 'Conta protegida',
+        bankCurrency(bank),
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      warning:
+        bankCurrency(bank) && bankCurrency(bank) !== currency.value
+          ? `Conta em ${bankCurrency(bank)}: só entra em depósito em ${bankCurrency(bank)}.`
+          : '',
+    })),
 )
+const bankMismatch = computed(() => {
+  const bank = bankOptions.value.find((b) => b.value === bankId.value)
+  if (!bank) return ''
+  if (!bank.currency) return 'A moeda desta conta não foi informada. Confira o cadastro bancário.'
+  return bank.currency !== currency.value
+    ? `Esta conta é em ${bank.currency} e só entra em depósito em ${bank.currency}. Escolha uma conta em ${currency.value} ou troque a moeda do depósito.`
+    : ''
+})
 let bankRevision = 0
 function loadBanks() {
   const id = clientId.value,
@@ -387,7 +419,6 @@ watch(clientId, () => {
   )
 })
 watch([currency, kind], () => {
-  bankId.value = null
   error.value = ''
 })
 watch(busy, (value) => emit('busy', value))
@@ -399,7 +430,10 @@ onScopeDispose(() => {
 })
 async function save(password) {
   if (busy.value || !props.submitOperation || !clientId.value || Number(amount.value) <= 0) return
-  if (kind.value !== 'transfer' && !bankOptions.value.some((bank) => bank.value === bankId.value))
+  if (
+    kind.value !== 'transfer' &&
+    (bankMismatch.value || !bankOptions.value.some((bank) => bank.value === bankId.value))
+  )
     return
   if (kind.value !== 'deposit' && (available.value === null || amount.value > available.value)) {
     error.value = 'Confira o saldo disponível antes de continuar.'
@@ -650,5 +684,23 @@ header p {
   line-height: 16px;
   color: #fee685;
   margin: 0;
+}
+</style>
+
+<style scoped>
+.transaction-create-error {
+  margin: 8px 0 0 !important;
+}
+.transaction-create__fields > .LabelForm:has(+ .transaction-create-error) {
+  margin-bottom: 0;
+}
+</style>
+
+<style scoped>
+.transaction-create :deep(.q-field__messages) {
+  color: #ffb4ab;
+}
+.transaction-create :deep(.q-field--error .q-field__marginal) {
+  color: #ffb4ab;
 }
 </style>

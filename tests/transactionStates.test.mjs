@@ -1,3 +1,4 @@
+import * as receiptFile from '../src/services/receiptFile.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
@@ -21,7 +22,12 @@ async function setup(file, props = {}, dependencies = {}) {
   assert.deepEqual(template.errors, [])
   const module = new vm.SourceTextModule(script.content, { context })
   await module.link(async (name) => {
-    const values = name === 'vue' ? Vue : dependencies[name] || { default: {} }
+    const values =
+      name === 'vue'
+        ? Vue
+        : name === 'src/services/receiptFile'
+          ? receiptFile
+          : dependencies[name] || { default: {} }
     return new vm.SyntheticModule(
       Object.keys(values),
       function () {
@@ -126,7 +132,7 @@ test('workflow states validate their own reason or exact execution phrase before
     stop()
   }
 })
-test('attachment requires a nonempty PDF and preserves the selected file and description on failure', async () => {
+test('attachment requires a supported nonempty receipt and preserves the selected file and description on failure', async () => {
   let calls = 0
   const { h, events, stop } = await setup(dialogFile, {
     mode: 'attachment',

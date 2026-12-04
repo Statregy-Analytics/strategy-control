@@ -1,3 +1,4 @@
+import { uploadTransactionReceipt } from './transactionReceiptUpload'
 import { financeGet, financeWrite } from './financeService'
 import { positiveAmount } from './financeModels'
 
@@ -26,15 +27,17 @@ export function transactionOperationPayload(form, currencies, wallets) {
     amount,
     observation: form.observation || null,
   }
-  if (form.receiptFile)
-    throw Error(
-      'O tipo de comprovante bancário ainda não está disponível para upload. O arquivo foi mantido.',
-    )
+  if (form.receiptFile && !form.receiptDocumentId)
+    throw Error('Envie o comprovante antes de criar a solicitação.')
   if (form.kind === 'deposit') {
     if (!form.bankId) throw Error('Selecione a conta de origem.')
     return {
       path: 'deposits',
-      payload: { ...common, sourceBankAccountId: form.bankId, receiptDocumentId: null },
+      payload: {
+        ...common,
+        sourceBankAccountId: form.bankId,
+        receiptDocumentId: form.receiptDocumentId || null,
+      },
     }
   }
   if (form.kind === 'withdrawal') {
@@ -77,8 +80,11 @@ export async function submitAdminTransaction(form, read = financeGet, write = fi
     read('preferences/catalog'),
     read(`admin/customers/${form.clientId}/wallets`),
   ])
+  const receiptDocumentId = form.receiptFile
+    ? await uploadTransactionReceipt(form.clientId, form.receiptFile, read)
+    : null
   const operation = transactionOperationPayload(
-    form,
+    { ...form, receiptDocumentId },
     catalog.data?.currencies || [],
     wallets.data || [],
   )

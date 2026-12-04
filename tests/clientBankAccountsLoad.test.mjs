@@ -1,3 +1,4 @@
+import * as bankAccountEntry from '../src/services/bankAccountEntry.js'
 import { bankLogo } from '../src/services/bankBrand.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -45,6 +46,7 @@ async function harness(failSecondPage = false) {
     ],
   })
   const values = {
+    'src/services/bankAccountEntry': bankAccountEntry,
     vue: { computed, nextTick, reactive, ref, watch() {}, onScopeDispose() {} },
     quasar: { QDialog: {}, QExpansionItem: {} },
     'src/services/bankBrand': { bankLogo },
@@ -124,5 +126,8 @@ test('bank suggestions require text, search code/name and retain selected labels
 
 test('bank section excludes archived accounts while preserving active legacy rows', async () => {
   const { model } = await harness()
-  assert.deepEqual(Array.from(model.accounts.value, (account) => account.id), ['account'])
+  assert.deepEqual(
+    Array.from(model.accounts.value, (account) => account.id),
+    ['account'],
+  )
 })

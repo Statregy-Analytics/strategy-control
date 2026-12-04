@@ -234,7 +234,8 @@
                     :loading="currencyLoading"
                     :disable="saving || currencyLoading || !!currencyError"
                     aria-label="Moeda da conta"
-                    placeholder="Sem moeda definida"
+                    placeholder="Moeda da conta"
+                    :rules="[required]"
                 /></label-form>
                 <div v-if="currencyError" role="alert" class="col-12">
                   {{ currencyError
@@ -317,6 +318,8 @@
                 <label-form v-if="embedded" class-name="col-12" text-label="Ag/conta"
                   ><q-input
                     v-model="bankAccountText"
+                    maxlength="21"
+                    inputmode="text"
                     outlined
                     dense
                     placeholder="0000 / 00000-0"
@@ -324,7 +327,8 @@
                     :readonly="Boolean(editingId)"
                     :rules="[
                       () =>
-                        Boolean(form.branch && form.accountNumber) ||
+                        editingId ||
+                        validBankAccountEntry(form) ||
                         'Informe agência / conta-dígito',
                     ]"
                 /></label-form>
@@ -473,6 +477,7 @@
 import { financeGet } from 'src/services/financeService'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
 import { bankLogo } from 'src/services/bankBrand'
+import { bankAccountEntry, validBankAccountEntry } from 'src/services/bankAccountEntry'
 import { computed, nextTick, reactive, ref, watch, onScopeDispose } from 'vue'
 import { createRequestContext } from 'src/services/requestContext'
 import { QDialog, QExpansionItem } from 'quasar'
@@ -578,12 +583,11 @@ const bankAccountText = computed({
     editingId.value ? `${form.branch} / ${editingMasks.accountNumber}` : bankAccountInput.value,
   set: (value) => {
     if (editingId.value) return
-    bankAccountInput.value = value
-    const parts = value.split('/')
-    form.branch = parts[0]?.trim() || ''
-    const account = (parts.slice(1).join('/') || '').trim().split('-')
-    form.accountNumber = account[0] || ''
-    form.accountDigit = account[1] || null
+    const parsed = bankAccountEntry(value)
+    bankAccountInput.value = parsed.text
+    form.branch = parsed.branch
+    form.accountNumber = parsed.accountNumber
+    form.accountDigit = parsed.accountDigit
   },
 })
 const columns = computed(() => [
@@ -1074,12 +1078,14 @@ load()
   font-size: 10px !important;
   text-transform: uppercase;
   text-align: right;
-  color: var(--sa-muted);
+  color: #ffffffb8;
+  font-weight: 700;
 }
 .bank-profile-dialog .bank-profile-fields :deep(.q-field__control) {
   border-radius: 12px;
   min-height: 40px;
-  background: rgba(0, 0, 0, 0.15);
+  background: linear-gradient(180deg, #00000040, #00000014);
+  height: 40px;
 }
 .bank-profile-dialog .bank-primary-field {
   width: 100%;
@@ -1112,10 +1118,10 @@ load()
   backdrop-filter: blur(40px);
 }
 .bank-modal-heading h2 {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
   margin: 0 0 4px;
-  line-height: 22px;
+  line-height: 28px;
 }
 .bank-modal-heading p {
   font-size: 12px;

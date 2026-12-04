@@ -1,3 +1,4 @@
+import * as contractValidation from '../src/services/contractValidation.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
@@ -76,6 +77,7 @@ async function setup({
     return { id: record.id }
   }
   const modules = {
+    'src/services/contractValidation': contractValidation,
     vue,
     'src/services/contractDistribution': { distributionState },
     'src/services/contractComposition': await import('../src/services/contractComposition.js'),

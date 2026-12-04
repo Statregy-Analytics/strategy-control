@@ -67,14 +67,14 @@
             label="Salvar Rascunho"
             :disable="Boolean(presetBusy)"
             :loading="busy"
-            @click="save(false)"
+            @click="requestSave(false)"
           /><q-btn
             outline
             no-caps
             :label="draft ? 'Criar Contrato' : 'Salvar Alterações'"
             :loading="busy"
             :disable="Boolean(presetBusy) || (!draft && !dirty)"
-            @click="save(draft)"
+            @click="requestSave(draft)"
           />
         </div>
         <q-btn
@@ -100,25 +100,75 @@
       </div>
     </header>
     <main class="contract-main">
+      <div
+        v-if="validationAttempt && pendingFields.length"
+        class="contract-pending"
+        :class="`contract-pending--${validationAttempt}`"
+        role="alert"
+      >
+        <strong>{{
+          validationAttempt === 'negative'
+            ? 'Não foi possível criar o contrato'
+            : `Rascunho com ${pendingFields.length} ${pendingFields.length === 1 ? 'pendência' : 'pendências'}`
+        }}</strong>
+        <p>
+          {{
+            validationAttempt === 'negative'
+              ? 'Corrija os pontos abaixo e clique em Criar Contrato de novo.'
+              : 'O rascunho pode ser salvo assim. Para criar o contrato, ainda falta:'
+          }}
+        </p>
+        <ul>
+          <li v-for="issue in pendingFields" :key="issue.field">
+            <b>{{ issue.card }}{{ issue.label ? ' › ' + issue.label : '' }}:</b> {{ issue.message }}
+          </li>
+        </ul>
+        <footer v-if="validationAttempt === 'warning' && draftWarning">
+          <q-btn
+            outline
+            no-caps
+            label="Continuar Preenchendo"
+            @click="draftWarning = false"
+          /><q-btn
+            outline
+            no-caps
+            label="Salvar Rascunho Mesmo Assim"
+            :loading="busy"
+            @click="requestSave(false, true)"
+          />
+        </footer>
+      </div>
       <q-banner v-if="error" class="contract-error" role="alert">{{ error }}</q-banner
       ><resource-state :state="detail.state" @retry="loadDetail">
         <div v-if="editing" class="contract-create-grid" :inert="busy || undefined">
           <div class="contract-fields">
-            <contract-panel title="Informações Básicas" icon="ct04-basic"
+            <contract-panel
+              title="Informações Básicas"
+              :issues="cardIssues('Informações Básicas')"
+              :tone="validationAttempt || 'negative'"
+              icon="ct04-basic"
               ><label-form text-label="Nome do Contrato"
                 ><q-input
                   v-model="form.name"
+                  :error="Boolean(fieldIssue('name'))"
+                  :error-message="fieldIssue('name')"
                   outlined
                   dense
                   placeholder="Ex: Contrato Expansão Patrimonial 2026-Q1 5 anos"
                   aria-label="Nome do Contrato" /></label-form
             ></contract-panel>
-            <contract-panel title="Vigência e Prazos" icon="calendar"
+            <contract-panel
+              title="Vigência e Prazos"
+              :issues="cardIssues('Vigência e Prazos')"
+              :tone="validationAttempt || 'negative'"
+              icon="calendar"
               ><div class="contract-row">
                 <label-form text-label="Prazo do Contrato"
                   ><div class="contract-term">
                     <q-input
                       v-model.number="termValue"
+                      :error="Boolean(fieldIssue('term'))"
+                      :error-message="fieldIssue('term')"
                       type="number"
                       min="1"
                       :max="termOptions.find((o) => o.value === termUnit)?.max"
@@ -133,6 +183,8 @@
                 ><label-form text-label="Início do Contrato"
                   ><q-input
                     v-model="form.startDate"
+                    :error="Boolean(fieldIssue('startDate'))"
+                    :error-message="fieldIssue('startDate')"
                     type="date"
                     outlined
                     dense
@@ -152,12 +204,16 @@
             >
             <contract-panel
               title="Financeiro e Moeda"
+              :issues="cardIssues('Financeiro e Moeda')"
+              :tone="validationAttempt || 'negative'"
               :icon="walletOrigin ? 'wallet-capital/1484-71525-imgCoins' : 'coins'"
               ><resource-state :state="catalog.state" @retry="loadCatalog"
                 ><div class="contract-row">
                   <label-form text-label="Moeda Firmada"
                     ><currency-select
                       v-model="form.currencyId"
+                      :error="Boolean(fieldIssue('currencyId'))"
+                      :error-message="fieldIssue('currencyId')"
                       :use-catalog="true"
                       detailed
                       :customer-id="form.clientAllocations[0]?.clientId"
@@ -176,6 +232,8 @@
                     <money-input
                       v-else
                       v-model="form.initialContractualCapital"
+                      :error="Boolean(fieldIssue('initialContractualCapital'))"
+                      :error-message="fieldIssue('initialContractualCapital')"
                       :currency="currencyCode"
                       outlined
                       dense
@@ -194,6 +252,8 @@
                       ><q-radio
                         color="white"
                         v-model="form.initialCapitalOriginId"
+                        :error="Boolean(fieldIssue('initialCapitalOriginId'))"
+                        :error-message="fieldIssue('initialCapitalOriginId')"
                         :val="origin.id"
                         :disable="!draft"
                         :label="
@@ -233,6 +293,8 @@
                 <label-form text-label="Observação Financeira" class="contract-spacing"
                   ><q-input
                     v-model="form.financialNotes"
+                    :error="Boolean(fieldIssue('financialNotes'))"
+                    :error-message="fieldIssue('financialNotes')"
                     outlined
                     dense
                     type="textarea"
@@ -248,12 +310,18 @@
                 </p></resource-state
               ></contract-panel
             >
-            <contract-panel title="Motor Principal" icon="engine"
+            <contract-panel
+              title="Motor Principal"
+              :issues="cardIssues('Motor Principal')"
+              :tone="validationAttempt || 'negative'"
+              icon="engine"
               ><resource-state :state="catalog.state" @retry="loadCatalog"
                 ><div class="contract-row">
                   <label-form text-label="Motor Principal"
                     ><glass-select
                       v-model="form.primaryEngineId"
+                      :error="Boolean(fieldIssue('primaryEngineId'))"
+                      :error-message="fieldIssue('primaryEngineId')"
                       :options="catalog.state.data?.engines || []"
                       option-value="id"
                       option-label="name"
@@ -284,10 +352,16 @@
                     placeholder="Indisponível"
                     aria-label="Data e Hora de Conexão ao Motor" /></label-form></resource-state
             ></contract-panel>
-            <contract-panel title="Status Inicial" icon="status"
+            <contract-panel
+              title="Status Inicial"
+              :issues="cardIssues('Status Inicial')"
+              :tone="validationAttempt || 'negative'"
+              icon="status"
               ><label-form text-label="Status Inicial do Contrato"
                 ><glass-select
                   v-model="form.initialContractStatusId"
+                  :error="Boolean(fieldIssue('initialContractStatusId'))"
+                  :error-message="fieldIssue('initialContractStatusId')"
                   :options="catalog.state.data?.statuses || []"
                   option-value="id"
                   option-label="name"
@@ -303,27 +377,12 @@
               <p class="contract-note">
                 Esta lista representa o universo permitido de negociação do contrato.
               </p>
-              <h3>Usar conjunto pronto</h3>
-              <resource-state :state="presets.state" @retry="loadPresets"
-                ><div class="contract-preset-grid">
-                  <div
-                    v-for="preset in presets.state.data || []"
-                    :key="preset.id"
-                    class="contract-preset"
-                  >
-                    <strong>{{ preset.name }}</strong
-                    ><small>{{ preset.assetCount }} ativos</small
-                    ><small>{{ dateLabel(preset.updatedAtUtc || preset.createdAtUtc) }}</small
-                    ><q-btn
-                      outline
-                      no-caps
-                      label="Usar conjunto"
-                      :disable="!draft"
-                      :loading="presetBusy === preset.id"
-                      @click="usePreset(preset)"
-                    />
-                  </div></div
-              ></resource-state>
+              <contract-market-sets
+                :state="presets.state"
+                :busy="presetBusy"
+                @retry="loadPresets"
+                @use="usePreset"
+              />
               <div class="contract-toolbar">
                 <q-btn
                   outline
@@ -380,17 +439,18 @@
               caption="Repositório de arquivos digitais do contrato"
               ><template #actions><span class="contract-optional">Opcional</span></template>
               <contract-file-manager
-                :key="id"
+                ref="fileManager"
                 :contract-id="id || ''"
+                @staged="stagedDocumentCount = $event"
+                @loaded="stagedDocumentCount = $event || 0"
                 upload-slots
                 @changed="loadHistory"
               />
-              <p v-if="!id" class="contract-muted">
-                Salve o rascunho para enviar os arquivos do contrato.
-              </p></contract-panel
-            >
+            </contract-panel>
             <contract-panel v-if="!draft" title="Dívidas Vinculadas ao Contrato" icon="debt"
               ><debt-registry
+                :contract-id="id"
+                @changed="loadDebts"
                 :state="debts.state"
                 :participants="detail.state.data?.participants || []"
                 :currency="currencyCode"
@@ -405,6 +465,8 @@
           <aside class="contract-side">
             <contract-panel
               title="Clientes Vinculados"
+              :issues="cardIssues('Clientes Vinculados')"
+              :tone="validationAttempt || 'negative'"
               :icon="walletOrigin ? 'wallet-capital/2325-797-imgUsers' : 'distribution/users'"
               ><template #actions
                 ><span class="contract-optional">{{
@@ -493,6 +555,8 @@
           </h2>
           <contract-panel
             title="Clientes Vinculados"
+            :issues="cardIssues('Clientes Vinculados')"
+            :tone="validationAttempt || 'negative'"
             icon="users"
             :collapsed="participantsCollapsed"
             ><template #title-suffix
@@ -745,6 +809,8 @@
                 <strong>Dívidas Vinculadas ao Contrato</strong><small>{{ debtSummary }}</small>
               </div></template
             ><debt-registry
+              :contract-id="id"
+              @changed="loadDebts"
               :state="debts.state"
               :participants="detail.state.data?.participants || []"
               :currency="currencyCode"
@@ -827,6 +893,37 @@
           ></contract-panel></div
       ></resource-state>
     </main>
+    <q-dialog v-model="optionalConfirmation" :persistent="busy"
+      ><q-card class="contract-optional-dialog"
+        ><h2>Criar o contrato sem estes itens?</h2>
+        <p>O contrato pode ser criado, mas você não incluiu:</p>
+        <ul>
+          <li v-for="item in optionalMissing" :key="item.label">
+            <b>{{ item.label }}:</b> {{ item.message }}
+          </li>
+        </ul>
+        <p>
+          {{
+            optionalMissing.length === 2
+              ? 'Os dois são opcionais e podem ser incluídos depois, no contrato aberto.'
+              : 'Este item é opcional e pode ser incluído depois, no contrato aberto.'
+          }}
+        </p>
+        <footer>
+          <q-btn
+            outline
+            no-caps
+            label="Voltar e Incluir"
+            :disable="busy"
+            @click="optionalConfirmation = false"
+          /><q-btn
+            outline
+            no-caps
+            label="Criar Assim Mesmo"
+            :loading="busy"
+            @click="requestSave(true, true)"
+          /></footer></q-card
+    ></q-dialog>
     <contract-participant-dialog
       v-if="clientOpen && !draft && canAddContractParticipant(detail.state.data)"
       :busy="busy"
@@ -941,6 +1038,8 @@ import ParticipantDetailPanel from './ParticipantDetail.vue'
 import ContractParticipantDialog from './ContractParticipantDialog.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
+import { contractPendingFields, missingContractOptionals } from 'src/services/contractValidation'
+import ContractMarketSets from './ContractMarketSets.vue'
 import MoneyInput from 'src/components/Form/MoneyInput.vue'
 import CurrencySelect from 'src/components/Finance/CurrencySelect.vue'
 import CustomerSelect from 'src/components/Finance/CustomerSelect.vue'
@@ -985,6 +1084,7 @@ const {
   editing,
   busy,
   error,
+  serverIssues,
   stagedAssets,
   assetsChanged,
   draft,
@@ -1031,6 +1131,68 @@ const termOptions = contractTermOptions,
   presetBusy = ref(null),
   opening = ref(null),
   downloading = ref(null)
+const fileManager = ref(null)
+const validationAttempt = ref(null),
+  draftWarning = ref(false),
+  optionalConfirmation = ref(false),
+  stagedDocumentCount = ref(0)
+const pendingFields = computed(() => [
+  ...contractPendingFields(
+    form.value,
+    termValue.value,
+    termUnit.value,
+    catalog.state.data?.origins,
+  ),
+  ...serverIssues.value.filter(
+    (issue) =>
+      !contractPendingFields(
+        form.value,
+        termValue.value,
+        termUnit.value,
+        catalog.state.data?.origins,
+      ).some((local) => local.field === issue.field),
+  ),
+])
+const cardIssues = (card) =>
+  validationAttempt.value ? pendingFields.value.filter((issue) => issue.card === card) : []
+const fieldIssue = (field) =>
+  validationAttempt.value
+    ? pendingFields.value.find((issue) => issue.field === field)?.message || ''
+    : ''
+watch(
+  form,
+  () => {
+    serverIssues.value = []
+  },
+  { deep: true },
+)
+const optionalMissing = computed(() =>
+  missingContractOptionals(stagedAssets.value.length, stagedDocumentCount.value),
+)
+async function requestSave(finalize, confirmed = false) {
+  if (busy.value) return
+  if (!draft.value) return save(false)
+  validationAttempt.value = finalize ? 'negative' : 'warning'
+  if (pendingFields.value.length) {
+    if (finalize) {
+      error.value = ''
+      return
+    }
+    if (!confirmed) {
+      draftWarning.value = true
+      return
+    }
+  }
+  if (finalize && optionalMissing.value.length && !confirmed) {
+    optionalConfirmation.value = true
+    return
+  }
+  const result = await save(finalize, (contractId) => fileManager.value?.flush(contractId))
+  if (result) {
+    optionalConfirmation.value = false
+    draftWarning.value = false
+  }
+}
 const documentWindow = createDocumentWindow()
 let active = true
 onScopeDispose(() => {
@@ -1156,7 +1318,7 @@ const debtSummary = computed(() => {
     : 'Indisponível'
   const dates = rows
     .filter((row) => !['Settled', 'Canceled'].includes(row.status))
-    .map((row) => row.dueDate)
+    .map((row) => row.installments?.nextDueDate)
     .filter(Boolean)
     .sort()
   return `${rows.length} ${rows.length === 1 ? 'dívida' : 'dívidas'} • Saldo total: ${total} • Próx. vencimento: ${dates.length ? dateLabel(dates[0]) : '—'}`
@@ -2279,5 +2441,109 @@ watch(
   border-radius: 6px;
   padding: 3px 8px;
   background: #ffffff0d;
+}
+</style>
+
+<style scoped>
+.contract-pending {
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  color: #fff;
+}
+.contract-pending--negative {
+  border-color: #ffb4ab;
+  background: #ff74742b;
+}
+.contract-pending--warning {
+  border-color: #ffd568;
+  background: #ffd56826;
+}
+.contract-pending p {
+  margin: 4px 0 8px;
+  color: #ffffffb8;
+}
+.contract-pending ul {
+  margin: 0;
+  padding-left: 24px;
+}
+.contract-pending li {
+  margin: 4px 0;
+}
+.contract-pending footer,
+.contract-optional-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.contract-optional-dialog {
+  width: 512px;
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  border: 1px solid #ffffff1f;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #ffffff0a, #00000029), #18212e;
+  color: #fff;
+  backdrop-filter: blur(20px);
+}
+.contract-optional-dialog h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+.contract-optional-dialog p {
+  font-size: 12px;
+  color: #ffffffb8;
+}
+.contract-toolbar {
+  gap: 8px !important;
+}
+.contract-toolbar :deep(.q-btn) {
+  padding: 8px 10px !important;
+}
+.contract-toolbar :deep(.q-btn__content) {
+  gap: 8px;
+}
+.contract-toolbar img {
+  order: -1;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.contract-row :deep(.q-field__control) {
+  height: 44px;
+  min-height: 44px;
+}
+.contract-row :deep(.q-field__marginal) {
+  height: 44px;
+}
+.contract-row :deep(.LabelForm) {
+  min-width: 0;
+}
+.contract-pending--warning ~ :deep(.q-field--error .q-field__control:before) {
+  border-color: #ffd568;
+}
+</style>
+
+<style scoped>
+.contract-row :deep(.LabelForm) {
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px !important;
+  align-self: start;
+}
+.contract-row :deep(.LabelForm > span) {
+  flex: none;
+  min-height: 20px;
+}
+.contract-panel--warning :deep(.q-field--error .q-field__control:before) {
+  border-color: #ffd568;
+}
+.contract-panel--warning :deep(.q-field__messages) {
+  color: #ffd568;
 }
 </style>

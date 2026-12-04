@@ -3,6 +3,8 @@
     <q-select
       :model-value="modelValue"
       :disable="disable"
+      :error="error"
+      :error-message="errorMessage"
       :options="options"
       option-value="id"
       :option-label="detailed ? 'label' : 'name'"
@@ -49,6 +51,8 @@ import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { financeGet } from 'src/services/financeService'
 const props = defineProps({
   disable: Boolean,
+  error: Boolean,
+  errorMessage: String,
   detailed: Boolean,
   useCatalog: Boolean,
   customerId: { type: String, default: null },

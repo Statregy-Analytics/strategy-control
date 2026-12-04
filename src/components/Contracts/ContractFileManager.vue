@@ -1,21 +1,61 @@
 <template>
   <section>
     <div v-if="uploadSlots" class="contract-file-slots">
-      <q-btn
+      <div
         v-for="item in documentTypes"
         :key="item.value"
         class="contract-file-slot"
-        outline
-        no-caps
-        stack
-        :label="item.label"
-        icon="img:/icons/contracts/upload.svg"
-        :disable="saving || !contractId"
-        @click="chooseType(item.value)"
-      />
+        :class="{ 'contract-file-slot--filled': fileFor(item.value) }"
+      >
+        <template v-if="fileFor(item.value)"
+          ><strong>{{ item.label }}</strong
+          ><small
+            >{{ fileFor(item.value).fileName }} ·
+            {{
+              fileFor(item.value).pending
+                ? 'selecionado para envio ao salvar'
+                : 'enviado em ' +
+                  new Date(fileFor(item.value).uploadedAtUtc).toLocaleDateString('pt-BR')
+            }}</small
+          >
+          <div>
+            <q-btn
+              flat
+              dense
+              no-caps
+              label="Visualizar"
+              @click="viewSlot(fileFor(item.value))"
+            /><q-btn
+              flat
+              dense
+              no-caps
+              label="Trocar"
+              :disable="saving"
+              @click="chooseType(item.value)"
+            /><q-btn
+              flat
+              dense
+              no-caps
+              label="Remover"
+              :disable="saving"
+              @click="removeSlot(fileFor(item.value))"
+            /></div
+        ></template>
+        <q-btn
+          v-else
+          class="contract-file-slot-button"
+          flat
+          no-caps
+          stack
+          :label="item.label"
+          icon="img:/icons/contracts/upload.svg"
+          :disable="saving"
+          @click="chooseType(item.value)"
+        />
+      </div>
     </div>
     <contract-documents
-      v-if="contractId"
+      v-if="contractId && !uploadSlots"
       add-label="Enviar Arquivo"
       :show-add="!uploadSlots"
       :state="files.state"
@@ -31,7 +71,8 @@
     <q-dialog v-model="open" :persistent="saving">
       <q-card class="contract-file-dialog">
         <q-form @submit="upload">
-          <h2>Enviar arquivo do contrato</h2>
+          <h2>Enviar Arquivo do Contrato</h2>
+          <p>Escolha o tipo do documento e o arquivo. Ele entra em Documentos do Contrato.</p>
           <label-form text-label="Tipo de documento"
             ><glass-select
               v-model="type"
@@ -39,29 +80,25 @@
               aria-label="Tipo de documento"
               :disable="saving"
           /></label-form>
-          <label-form text-label="Arquivo"
-            ><q-file
-              v-model="file"
-              outlined
-              dense
-              clearable
-              aria-label="Arquivo do contrato"
-              :disable="saving"
-          /></label-form>
-          <label-form text-label="Descrição (opcional)"
-            ><q-input
-              v-model="description"
-              outlined
-              dense
-              maxlength="1000"
-              aria-label="Descrição do arquivo"
-              :disable="saving"
-          /></label-form>
-          <q-checkbox
-            v-model="visible"
-            label="Liberar aos participantes do contrato"
+          <q-file
+            ref="filePicker"
+            class="contract-file-native"
+            v-model="file"
+            aria-label="Arquivo do contrato"
             :disable="saving"
           />
+          <button
+            type="button"
+            class="contract-file-dropzone"
+            :disabled="saving"
+            @click="filePicker.pickFiles()"
+            @dragover.prevent
+            @drop.prevent="selectDrop"
+          >
+            <img src="/icons/contracts/upload.svg" alt="" /><span>{{
+              file?.name || 'Clique para escolher o arquivo ou arraste para cá'
+            }}</span>
+          </button>
           <p v-if="error" role="alert" class="text-negative">{{ error }}</p>
           <footer>
             <q-btn flat no-caps label="Cancelar" :disable="saving" @click="open = false" /><q-btn
@@ -97,9 +134,22 @@ const documentTypes = [
   { label: 'Termo de Adesão', value: 'AdhesionTerm' },
   { label: 'Outros Documentos', value: 'Other' },
 ]
+const queued = ref([]),
+  filePicker = ref(null)
+const fileFor = (type) =>
+  queued.value.find((row) => row.type === type) ||
+  files.state.data?.find((row) => row.type === type)
 const type = ref('ScannedContract'),
   downloading = ref(null)
-const emit = defineEmits(['changed', 'loaded'])
+const emit = defineEmits(['changed', 'loaded', 'staged'])
+const changed = () =>
+  emit(
+    'staged',
+    new Set([
+      ...queued.value.map((row) => row.type),
+      ...(files.state.data || []).map((row) => row.type),
+    ]).size,
+  )
 const q = useQuasar(),
   files = useFinanceResource(),
   documentWindow = createDocumentWindow()
@@ -111,10 +161,12 @@ const open = ref(false),
   error = ref(''),
   actionError = ref(''),
   opening = ref(null)
+let replacementId = null
 let active = true,
   uploadKey = null
 const base = () => `admin/contracts/${props.contractId}/files`
 function chooseType(value) {
+  replacementId = files.state.data?.find((row) => row.type === value)?.documentId || null
   type.value = value
   open.value = true
 }
@@ -142,8 +194,53 @@ watch([file, type, description, visible], () => {
   error.value = ''
 })
 watch(() => props.contractId, load, { immediate: true })
+function selectDrop(event) {
+  if (!saving.value) file.value = event.dataTransfer?.files?.[0] || null
+}
+const previewUrls = new Set()
+function viewSlot(row) {
+  if (!row.pending) return view(row)
+  const url = URL.createObjectURL(row.file)
+  previewUrls.add(url)
+  window.open(url, '_blank', 'noopener,noreferrer')
+}
+function removeSlot(row) {
+  if (row.pending) {
+    if (!active) throw Error('Envio encerrado.')
+    queued.value = queued.value.filter((item) => item.type !== row.type)
+    changed()
+  } else remove(row)
+}
+async function flush(contractId) {
+  for (const row of [...queued.value]) {
+    if (!active) throw Error('Envio encerrado.')
+    const data = new FormData()
+    data.append('file', row.file)
+    data.append('type', row.type)
+    data.append('visibleToClient', 'false')
+    row.key ||= crypto.randomUUID()
+    await api.post(`/api/v1/admin/contracts/${contractId}/files`, data, {
+      headers: { 'Idempotency-Key': row.key },
+    })
+    if (!active) throw Error('Envio encerrado.')
+    queued.value = queued.value.filter((item) => item.type !== row.type)
+  }
+  await load()
+  changed()
+}
+defineExpose({ flush })
 async function upload() {
   if (!file.value || saving.value) return
+  if (!props.contractId) {
+    queued.value = [
+      ...queued.value.filter((row) => row.type !== type.value),
+      { type: type.value, file: file.value, fileName: file.value.name, pending: true },
+    ]
+    file.value = null
+    open.value = false
+    changed()
+    return
+  }
   saving.value = true
   error.value = ''
   const data = new FormData()
@@ -158,12 +255,18 @@ async function upload() {
     })
     if (response.data?.success === false) throw Error('O arquivo não foi aceito.')
     if (!active) return
+    const uploaded = response.data?.data ?? response.data
+    if (replacementId && uploaded?.fileId && uploaded.fileId !== replacementId)
+      await financeWrite('delete', `${base()}/${encodeURIComponent(replacementId)}`)
+    if (!active) return
+    replacementId = null
     uploadKey = null
     file.value = null
     description.value = ''
     open.value = false
     await load()
     emit('changed')
+    changed()
   } catch (e) {
     if (active)
       error.value = getApiErrorMessage(e, 'Não foi possível enviar o arquivo. Tente novamente.')
@@ -237,6 +340,7 @@ function remove(row) {
       if (active) {
         await load()
         emit('changed')
+        changed()
       }
     } catch (e) {
       if (active) actionError.value = getApiErrorMessage(e, 'Não foi possível remover o arquivo.')
@@ -248,6 +352,8 @@ function remove(row) {
 onScopeDispose(() => {
   active = false
   files.reset()
+  for (const url of previewUrls) URL.revokeObjectURL(url)
+  queued.value = []
   documentWindow.dispose()
 })
 </script>
@@ -299,5 +405,83 @@ footer {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
+}
+</style>
+
+<style scoped>
+.contract-file-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 96px;
+  border: 1px dashed #ffffff33;
+  border-radius: 8px;
+  background: #ffffff0a;
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  gap: 8px;
+}
+.contract-file-slot--filled {
+  border-style: solid;
+}
+.contract-file-slot strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.contract-file-slot small {
+  font-size: 12px;
+  color: #ffffffb8;
+  overflow-wrap: anywhere;
+}
+.contract-file-slot :deep(.q-btn) {
+  color: #fff;
+}
+.contract-file-slot-button {
+  width: 100%;
+  height: 100%;
+  min-height: 72px;
+}
+.contract-file-dialog :deep(.q-field__native),
+.contract-file-dialog :deep(.q-icon) {
+  color: #fff;
+}
+.contract-file-dialog > form > p {
+  color: #ffffffb8;
+  font-size: 12px;
+  margin: 0;
+}
+.contract-file-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.contract-file-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 90px;
+  padding: 20px;
+  border: 1px dashed #ffffff33;
+  border-radius: 8px;
+  background: #ffffff08;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.contract-file-dropzone span {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.contract-file-dropzone img {
+  width: 16px;
+  height: 16px;
 }
 </style>

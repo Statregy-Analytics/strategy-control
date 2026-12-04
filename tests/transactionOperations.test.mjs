@@ -27,6 +27,7 @@ async function moduleFor(file, deps) {
   return mod.namespace
 }
 const operations = await moduleFor('src/services/transactionOperations.js', {
+  './transactionReceiptUpload': { uploadTransactionReceipt: pending },
   './financeService': { financeGet: pending, financeWrite: pending },
   './financeModels': { positiveAmount },
 })

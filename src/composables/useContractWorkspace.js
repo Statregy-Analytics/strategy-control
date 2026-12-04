@@ -1,3 +1,4 @@
+import { contractApiIssues } from 'src/services/contractValidation'
 import { compositionPayload } from 'src/services/contractComposition'
 import { ref, computed, watch, onScopeDispose } from 'vue'
 import { useFinanceResource } from './useFinanceResource'
@@ -17,6 +18,7 @@ export function useContractWorkspace(props, emit, notify) {
   const editing = ref(true),
     busy = ref(false),
     error = ref(''),
+    serverIssues = ref([]),
     stagedAssets = ref([]),
     assetsChanged = ref(false)
   const detail = useFinanceResource(),
@@ -190,13 +192,14 @@ export function useContractWorkspace(props, emit, notify) {
       loadContributions()
     }
   }
-  async function save(finalize = false) {
+  async function save(finalize = false, afterDraftSaved) {
     if (busy.value) return false
     const r = revision
     const wasDraft = draft.value
     const previousStatus = detail.state.data?.businessStatus?.id
     const nextStatus = form.value.initialContractStatusId
     error.value = ''
+    serverIssues.value = []
     let payload
     try {
       if (
@@ -302,6 +305,12 @@ export function useContractWorkspace(props, emit, notify) {
       )
       if (!current(r)) return false
       id.value = saved.id || id.value
+      if (!id.value)
+        throw Error(
+          'O salvamento não retornou identificação. Confira os contratos antes de tentar novamente.',
+        )
+      if (afterDraftSaved) await afterDraftSaved(id.value)
+      if (!current(r)) return false
       if (!wasDraft && nextStatus && nextStatus !== previousStatus)
         await financeWrite('post', `admin/contracts/${id.value}/status`, { statusId: nextStatus })
       if (finalize) await financeWrite('post', `admin/contracts/${id.value}/finalize`)
@@ -320,6 +329,7 @@ export function useContractWorkspace(props, emit, notify) {
       emit('saved', id.value)
       return true
     } catch (e) {
+      if (current(r)) serverIssues.value = contractApiIssues(e)
       if (current(r))
         error.value = getApiErrorMessage(
           e,
@@ -370,6 +380,7 @@ export function useContractWorkspace(props, emit, notify) {
     editing,
     busy,
     error,
+    serverIssues,
     stagedAssets,
     assetsChanged,
     draft,

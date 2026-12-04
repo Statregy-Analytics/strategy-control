@@ -5,15 +5,8 @@
         <h2>{{ titles[mode] }}</h2>
         <div class="transaction-state__body">
           <template v-if="mode === 'attachment'">
-            <label-form text-label="Upload de Comprovante (PDF)"
-              ><q-file
-                v-model="file"
-                outlined
-                dense
-                accept=".pdf,application/pdf"
-                clearable
-                aria-label="Upload de Comprovante (PDF)"
-                :disable="busy"
+            <label-form text-label="Comprovante (PDF, PNG ou JPEG)"
+              ><receipt-upload v-model="file" :disabled="busy"
             /></label-form>
             <label-form text-label="Descrição do documento" class="q-mt-md"
               ><q-input
@@ -90,6 +83,8 @@
 </template>
 <script setup>
 import { computed, ref, onScopeDispose } from 'vue'
+import ReceiptUpload from './ReceiptUpload.vue'
+import { validReceiptFile } from 'src/services/receiptFile'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 const props = defineProps({
   mode: { type: String, required: true },
@@ -142,13 +137,7 @@ const content = ref(''),
 const valid = computed(
   () =>
     props.mode === 'receipt' ||
-    (props.mode === 'attachment'
-      ? Boolean(
-          file.value?.size > 0 &&
-          /\.pdf$/i.test(file.value.name) &&
-          (!file.value.type || file.value.type === 'application/pdf'),
-        )
-      : false) ||
+    (props.mode === 'attachment' ? validReceiptFile(file.value) : false) ||
     ['validate', 'approve'].includes(props.mode) ||
     (props.mode === 'execute'
       ? content.value.trim() === 'CONFIRMAR'
