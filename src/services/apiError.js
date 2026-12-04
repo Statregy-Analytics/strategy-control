@@ -1,5 +1,13 @@
 import { characteristicErrors } from './realEstateCharacteristics.js'
 const messagesByCode = {
+  'transaction_document.invalid_role': 'O papel do documento não é válido.',
+  'transaction_document.document_id_required': 'Envie o arquivo antes de vincular o comprovante.',
+  'transaction_document.description_too_long': 'A descrição deve ter no máximo 500 caracteres.',
+  'transaction_document.already_linked': 'Este documento já está vinculado à solicitação.',
+  'transaction.closed': 'Esta solicitação foi encerrada e não aceita novos documentos.',
+  'transaction.receipt_required': 'Anexe um comprovante antes de validar o depósito.',
+  'transaction.segregation_of_duties':
+    'Outro administrador deve aprovar ou executar a solicitação criada por você.',
   'customers.bank_branch_invalid': 'Informe uma agência com quatro dígitos.',
   'customers.bank_account_number_invalid': 'Informe uma conta numérica com até 13 caracteres incluindo o dígito.',
   'customers.bank_account_digit_invalid': 'O dígito deve ser um número ou X.',

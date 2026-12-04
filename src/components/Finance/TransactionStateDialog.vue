@@ -15,6 +15,7 @@
                 dense
                 aria-label="Descrição do documento"
                 placeholder="Ex: Comprovante bancário"
+                maxlength="500"
                 :disable="busy"
             /></label-form>
           </template>
@@ -85,6 +86,7 @@
 import { computed, ref, onScopeDispose } from 'vue'
 import ReceiptUpload from './ReceiptUpload.vue'
 import { validReceiptFile } from 'src/services/receiptFile'
+import { getApiErrorMessage } from 'src/services/apiError'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 const props = defineProps({
   mode: { type: String, required: true },
@@ -169,12 +171,14 @@ async function perform(complete) {
         : content.value.trim(),
     )
     if (active && complete) emit('completed', result)
-  } catch {
+  } catch (failure) {
     if (active)
-      error.value =
+      error.value = getApiErrorMessage(
+        failure,
         props.mode === 'attachment'
           ? 'Não foi possível enviar o comprovante. O arquivo e a descrição foram mantidos.'
-          : 'Não foi possível concluir a ação. Tente novamente.'
+          : 'Não foi possível concluir a ação. Tente novamente.',
+      )
   } finally {
     if (active) {
       busy.value = false

@@ -41,7 +41,7 @@ async function bank(overrides = {}) {
     },
     transform: (s) => s.replace(/\nload\(\)\n/, '\nconst initial=load()\n'),
     exports:
-      'closeForm,initial,load,accounts,loading,startEdit,formOpen,form,formRef,save,saving,runAction,confirmArchive,archiveDialog',
+      'closeForm,initial,load,accounts,loading,startEdit,formOpen,form,formRef,save,saving,runAction,confirmArchive,archiveDialog,validAccount',
   })
   return { ...h, calls }
 }
@@ -156,6 +156,11 @@ test('editing an account preserves its currency when only another field changes'
   })
   await h.m.initial
   await h.m.startEdit({ id: 'account' })
+  assert.equal(
+    h.m.validAccount(),
+    true,
+    'Quasar rules must return true, never the account UUID as an error',
+  )
   h.m.form.branch = '0002'
   h.m.formRef.value = { validate: async () => true, resetValidation() {} }
   await h.m.save()

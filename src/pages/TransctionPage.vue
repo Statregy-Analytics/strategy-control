@@ -169,6 +169,7 @@ import TransactionStateDialog from 'src/components/Finance/TransactionStateDialo
 import { downloadDocument } from 'src/services/documentAdminService'
 import TransactionPassword from 'src/components/Finance/TransactionPassword.vue'
 import { submitAdminTransaction } from 'src/services/transactionOperations'
+import { attachTransactionReceipt } from 'src/services/transactionDocument'
 import CustomerPortfolio from 'src/components/Finance/CustomerPortfolio.vue'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { financeGet, financeWrite, financeLabel, money } from 'src/services/financeService'
@@ -306,7 +307,7 @@ async function submitState(content) {
   if (!intent || !dialog.value || record?.id !== intent.id || record.version !== intent.version)
     throw Error('A solicitação mudou. Abra a ação novamente.')
   if (intent.mode === 'attachment')
-    throw Error('Envio de comprovante indisponível. Os dados foram mantidos.')
+    return attachTransactionReceipt(intent.id, record.client.id, content.file, content.description)
   if (['validate', 'approve', 'reject', 'execute', 'cancel'].includes(intent.mode)) {
     const action = {
       validate: 'Validate',
@@ -377,7 +378,12 @@ function stateCompleted(result) {
   loadPendingList()
   $q.notify({
     type: 'positive',
-    message: mode === 'correction' ? 'Correção solicitada.' : 'Observação registrada.',
+    message:
+      mode === 'attachment'
+        ? 'Comprovante anexado.'
+        : mode === 'correction'
+          ? 'Correção solicitada.'
+          : 'Observação registrada.',
   })
 }
 function onTransactionEdited() {

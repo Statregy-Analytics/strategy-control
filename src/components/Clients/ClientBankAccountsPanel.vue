@@ -325,12 +325,7 @@
                     placeholder="0000 / 00000-0"
                     aria-label="Agência e conta"
                     :readonly="Boolean(editingId)"
-                    :rules="[
-                      () =>
-                        editingId ||
-                        validBankAccountEntry(form) ||
-                        'Informe agência / conta-dígito',
-                    ]"
+                    :rules="[validAccount]"
                 /></label-form>
                 <label-form v-if="!embedded" class-name="col-12 col-md-4" text-label="Agência">
                   <q-input
@@ -617,6 +612,8 @@ const columns = computed(() => [
   { name: 'actions', label: '', field: 'id', align: 'right' },
 ])
 const required = (value) => !!value || 'Campo obrigatório'
+const validAccount = () =>
+  Boolean(editingId.value) || validBankAccountEntry(form) || 'Informe agência / conta-dígito'
 const masked = (value) => value || 'Não informado'
 const bankCode = (id) => bankOptions.value.find((bank) => bank.value === id)?.code
 const bankName = (id) =>
