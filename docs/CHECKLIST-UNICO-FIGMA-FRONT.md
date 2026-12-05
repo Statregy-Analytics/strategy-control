@@ -1,3 +1,7 @@
+## Cadastro qa-celular-05 — revisão pronta — 05/12/2026
+
+[Resultado por etapa e evidências](QA-2026-12-05-CADASTRO-COMPLETO.md). Etapas3–6 e revisão passaram no publicado com dados/RG/PDF fictícios. Corrigidas perda de residência após recuperação e exceção na recarga documental; país BR e BRL/USD foram gravados pelo front, sem preparação externa. Número105 e arquivo retomados, logout/login voltou à etapa7. Aceites1.0 e envio final aguardam confirmação específica do usuário; ainda não homologados para este alias. Nenhum bloqueio HTTP remanescente no percurso. Cliente74dd5b1,615 testes/lint/build/auditoria/CI aprovados. Panorama292/291/1/0, implementação100%, prontos99,7%.
+
 ## Cadastro — celular e retorno — publicado em 05/12/2026
 
 [Diagnóstico, correções e testes](QA-2026-12-05-CADASTRO-CELULAR.md). Criação pública do alias qa-celular-05 com número autorizado passou; e-mail/SMS recebidos e confirmados, login abriu etapa 3. Corrigidos erro antigo de telefone após correção e perda dos campos ao voltar na mesma aba; senhas não persistidas. Reteste no publicado aprovado. O toast genérico histórico do Éric não se repetiu e não permite atribuir causa sem resposta HTTP; diagnóstico sanitizado incluído na etapa 1. Release Cliente b594192,611 testes/lint/build/auditoria e CI aprovados. Perfil posterior permanece incompleto, sem envio final neste lote. Panorama292/291/1/0, implementação100%, prontos99,7%.

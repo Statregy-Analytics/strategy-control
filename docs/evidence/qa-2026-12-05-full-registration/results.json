@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-05",
+  "alias": "qa-celular-05",
+  "customerId": "90525208-9bcb-4339-8397-1fc02111c520",
+  "beforeResidenceRecovery": {
+    "countryDefined": false,
+    "profileCompleted": false,
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "submission": {
+      "status": "NotSubmitted",
+      "submittedAtUtc": null,
+      "truthfulnessConfirmedAtUtc": null,
+      "profileEditingLocked": false
+    }
+  },
+  "financial": {
+    "individualMonthlyIncome": 5000.0,
+    "householdMonthlyIncome": 8000.0,
+    "declaredNetWorth": 0.0
+  },
+  "occupationSaved": true,
+  "frontFailureReproduced": "step5 refused upload because residence preference was missing after confirmation recovery",
+  "afterResidenceRecovery": {
+    "countryDefined": true,
+    "profileCompleted": true,
+    "preferencesCompleted": true,
+    "documentLevel": 1
+  },
+  "preferences": {
+    "countryIsoCode": "BR",
+    "primaryCurrencyCode": "BRL",
+    "secondaryCurrencyCode": "USD"
+  },
+  "addressSaved": true,
+  "beforeFinalSubmission": {
+    "countryDefined": true,
+    "profileCompleted": true,
+    "preferencesCompleted": true,
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "documentLevel": 1,
+    "submission": {
+      "status": "NotSubmitted",
+      "submittedAtUtc": null,
+      "truthfulnessConfirmedAtUtc": null,
+      "profileEditingLocked": false
+    }
+  },
+  "documentSummary": {
+    "total": 1,
+    "approved": 0,
+    "pending": 1,
+    "rejected": 0,
+    "inReview": 0,
+    "missing": 0,
+    "waived": 0
+  },
+  "documents": [
+    {
+      "documentTypeCode": "RG",
+      "status": "Pending",
+      "fileCount": 1
+    }
+  ],
+  "trustedContactDeclaration": {
+    "hasNoTrustedContact": true,
+    "status": "DeclaredNone"
+  },
+  "requiredConsents": [
+    {
+      "code": "terms-of-use",
+      "required": true,
+      "status": "Pending",
+      "version": "1.0"
+    },
+    {
+      "code": "privacy-policy",
+      "required": true,
+      "status": "Pending",
+      "version": "1.0"
+    }
+  ],
+  "browserChecks": {
+    "steps3And4Saved": true,
+    "freshDocumentRouteNoLongerCrashes": true,
+    "residenceReselectedUsingExistingStep1WithoutRegisteringAgain": true,
+    "residenceRestoredAcrossReloadBeforeStep5Save": true,
+    "documentUploadCompleted": true,
+    "addressNumber105RestoredFromReview": true,
+    "existingDocumentFileRestored": true,
+    "returnToReviewWithoutNewUpload": true,
+    "logoutLoginReturnedToStep7": true,
+    "termsAndPrivacyVersion1Opened": true
+  },
+  "publication": {
+    "commit": "74dd5b1",
+    "ci": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47529557777",
+    "htmlSha256": "737b1f3091ca5cef16d0f79435c7b32e3e8ef338c4309e8b6168bd0842b60a97",
+    "localServerPublicHashMatch": true,
+    "tests": 615,
+    "lint": "passed",
+    "build": "passed",
+    "audit": "passed"
+  }
+}

@@ -1148,6 +1148,12 @@
       "scope": "Depósito Éric / vínculo Receipt / edição bancária / moeda divergente",
       "result": "Publicado5539450: fluxo completo segregado Completed; crédito0,01. Vínculo no modal e edição preservando currencyId passaram. Sem novo frame ou mudança de layout.",
       "evidence": "docs/evidence/qa-2026-12-04-deposit-retest/results.json"
+    },
+    {
+      "date": "2026-12-05",
+      "scope": "Cadastro qa-celular-05 / retomada de residência e rota documental",
+      "result": "Corrigido e retestado no publicado até revisão; etapa7/aceites e envio aguardam confirmação do usuário. Sem novo frame, campo ou ação.",
+      "evidence": "docs/evidence/qa-2026-12-05-full-registration/results.json"
     }
   ]
 }
