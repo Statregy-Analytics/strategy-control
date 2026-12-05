@@ -2,7 +2,7 @@
 
 [Evidências sanitizadas](evidence/qa-2026-12-05-full-registration/results.json).
 
-**Estado atual: revisão pronta; envio final aguardando confirmação específica dos aceites versionados pelo usuário.** Ainda não houve POST final nem aceite dos dois termos nesta rodada. Não é bloqueio do backend.
+**Estado atual: cadastro enviado e em análise (UnderReview).** Aceites de Termos de Uso e Política de Privacidade 1.0 autorizados expressamente pelo usuário e confirmados Accepted na API. Declaração registrada; profileEditingLocked=true. Nenhum bloqueio remanescente no percurso testado.
 
 ## Resultado por etapa
 
@@ -17,7 +17,10 @@
 | 6 — Contatos | Declaração Não possuo contato de confiança salva e restaurada na revisão. |
 | Retomada dos documentos | Editar Endereço pela revisão restaurou número 105 e Arquivo enviado. Continuar voltou à revisão sem novo arquivo; contagem final permanece um documento. |
 | Logout/login | Saída pelo Perfil Resumido e login sem next retornaram à etapa 7, com os dados preenchidos e os dois aceites desmarcados. |
-| 7 — Revisão | Termos de Uso e Política de Privacidade abertos e conferidos, ambos versão 1.0. Pendentes de autorização final para registrar aceites, declaração e enviar. |
+| 7 — Revisão e envio | Aceites 1.0 e declaração confirmados após autorização; Enviar cadastro passou. Tela Cadastro enviado para análise e API UnderReview confirmados. |
+| Home após envio | A ação existente abriu a Home com quatro valores R$ 0,00, Comunicação bloqueada até nível 2 e Empréstimos até nível 3. Sem PreferencesRequired. |
+| Bloqueio no Cliente | Perfil exibiu aviso de análise e cinco botões Editar desabilitados. |
+| Bloqueio no servidor | PATCH com a mesma data de nascimento fictícia foi recusado409 onboarding.profile_locked_under_review; nenhuma alteração feita. |
 
 ## Correções publicadas
 
@@ -33,6 +36,8 @@ Commits Cliente67a7903 e74dd5b1 em main. [CI final aprovada](https://github.com/
 
 Release `/data/strategy-v2/releases/74dd5b11ef1a6ec8ad14a662b92f67c3cf112d1b`. SHA256 do HTML local/servidor/público idêntico: `737b1f3091ca5cef16d0f79435c7b32e3e8ef338c4309e8b6168bd0842b60a97`.
 
-Sem bloqueio HTTP novo após as correções. O 403 documental anterior a completar endereço/perfil faz parte da pré-condição e não foi mascarado como sucesso. Envio final, tela enviada, bloqueio pós-envio e Home após submissão ainda não estão aprovados para este alias; aprovação/reprovação administrativa também não executadas neste lote.
+Sem bloqueio HTTP novo após as correções. O 403 documental anterior a completar endereço/perfil faz parte da pré-condição e não foi mascarado como sucesso. Envio final, tela enviada, bloqueio pós-envio no Cliente/servidor e Home após submissão passaram para este alias Brasil. RG permanece pendente: aprovação/reprovação administrativa não executadas neste lote. Cookies e marketing continuam Pending, sem aceite facultativo. Não equivale à aprovação cadastral pelo Admin nem a teste de todos os países.
+
+Encerramento do envio: nenhum código ou layout adicional foi alterado; teste feito na publicação74dd5b1 existente. Não houve novo deploy nem repetição de615 testes/lint/build por alteração somente documental. Evidências anteriores de qualidade/publicação permanecem vinculadas acima.
 
 Panorama preservado:292 telas/estados,291 prontos no frontend,1 aguardando designer,0 ajustes de implementação identificados após as correções. Implementação existente100%, prontos99,7%; não é homologação integral.

@@ -91,7 +91,15 @@
     "existingDocumentFileRestored": true,
     "returnToReviewWithoutNewUpload": true,
     "logoutLoginReturnedToStep7": true,
-    "termsAndPrivacyVersion1Opened": true
+    "termsAndPrivacyVersion1Opened": true,
+    "explicitUserAuthorizationToSubmit": true,
+    "termsAndTruthfulnessChecked": true,
+    "submissionSuccessNotice": true,
+    "submittedScreenShown": true,
+    "homeFourZeroBalances": true,
+    "level2CommunicationAndLevel3LoansGates": true,
+    "profileUnderReviewNoticeShown": true,
+    "allFiveProfileEditButtonsDisabled": true
   },
   "publication": {
     "commit": "74dd5b1",
@@ -102,5 +110,63 @@
     "lint": "passed",
     "build": "passed",
     "audit": "passed"
+  },
+  "finalSubmission": {
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "profileCompleted": true,
+    "preferencesCompleted": true,
+    "countryDefined": true,
+    "documentLevel": 1,
+    "submission": {
+      "status": "UnderReview",
+      "submittedAtUtc": "2026-12-05T14:39:40.529945+00:00",
+      "truthfulnessConfirmedAtUtc": "2026-12-05T14:39:40.529945+00:00",
+      "profileEditingLocked": true
+    }
+  },
+  "consentsAfterSubmission": [
+    {
+      "code": "terms-of-use",
+      "required": true,
+      "status": "Accepted",
+      "version": "1.0"
+    },
+    {
+      "code": "privacy-policy",
+      "required": true,
+      "status": "Accepted",
+      "version": "1.0"
+    },
+    {
+      "code": "cookie-policy",
+      "required": false,
+      "status": "Pending",
+      "version": "1.0"
+    },
+    {
+      "code": "marketing-communications",
+      "required": false,
+      "status": "Pending",
+      "version": "1.0"
+    }
+  ],
+  "documentSummaryAfterSubmission": {
+    "total": 1,
+    "approved": 0,
+    "pending": 1,
+    "rejected": 0,
+    "inReview": 0,
+    "missing": 0,
+    "waived": 0
+  },
+  "remainingBlockersForTestedRegistration": [],
+  "serverProfileLockProbe": {
+    "http": 409,
+    "codes": [
+      "onboarding.profile_locked_under_review"
+    ],
+    "requestId": "01a246a6a5eb72a2ad28726a232f7913",
+    "probe": "PATCH unchanged fictional birthDate; no mutation expected"
   }
 }

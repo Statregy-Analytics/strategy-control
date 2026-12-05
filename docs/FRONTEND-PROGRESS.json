@@ -6590,7 +6590,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "05/12: criação pública com número autorizado, códigos reais confirmados e login na etapa 3. Corrigidos erro local persistente após corrigir celular e perda dos campos ao voltar na mesma aba; reteste publicado. Senhas limpas, diagnóstico HTTP sanitizado. Não equivale ao envio final do novo alias.",
+      "reason": "05/12: criação pública, confirmação real e cadastro Brasil qa-celular-05 enviado após correções de residência/recarga documental. Aceites1.0 Accepted, UnderReview e bloqueio comprovado na UI e por409. Home com quatro zeros. Aprovação documental permanece fora deste lote.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6600,7 +6600,7 @@
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
         "docs/QA-2026-10-23-REENVIO-PERFIL.md",
-        "docs/evidence/qa-2026-12-05-registration-phone/results.json"
+        "docs/evidence/qa-2026-12-05-full-registration/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"

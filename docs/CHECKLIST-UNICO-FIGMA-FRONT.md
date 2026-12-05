@@ -1,6 +1,6 @@
-## Cadastro qa-celular-05 — revisão pronta — 05/12/2026
+## Cadastro qa-celular-05 — enviado e bloqueio confirmado — 05/12/2026
 
-[Resultado por etapa e evidências](QA-2026-12-05-CADASTRO-COMPLETO.md). Etapas3–6 e revisão passaram no publicado com dados/RG/PDF fictícios. Corrigidas perda de residência após recuperação e exceção na recarga documental; país BR e BRL/USD foram gravados pelo front, sem preparação externa. Número105 e arquivo retomados, logout/login voltou à etapa7. Aceites1.0 e envio final aguardam confirmação específica do usuário; ainda não homologados para este alias. Nenhum bloqueio HTTP remanescente no percurso. Cliente74dd5b1,615 testes/lint/build/auditoria/CI aprovados. Panorama292/291/1/0, implementação100%, prontos99,7%.
+[Resultado por etapa e evidências](QA-2026-12-05-CADASTRO-COMPLETO.md). Etapas3–6 e revisão passaram no publicado com dados/RG/PDF fictícios. Corrigidas perda de residência após recuperação e exceção na recarga documental; país BR e BRL/USD foram gravados pelo front, sem preparação externa. Número105 e arquivo retomados, logout/login voltou à etapa7. Aceites1.0 autorizados e confirmados Accepted; cadastro enviado com UnderReview/profileEditingLocked=true. Home com quatro zeros; perfil com cinco edições desabilitadas. PATCH sem mudança recusado409 onboarding.profile_locked_under_review. RG pendente de análise; nenhuma aprovação administrativa neste lote. Nenhum bloqueio HTTP remanescente no percurso. Cliente74dd5b1,615 testes/lint/build/auditoria/CI aprovados. Panorama292/291/1/0, implementação100%, prontos99,7%.
 
 ## Cadastro — celular e retorno — publicado em 05/12/2026
 

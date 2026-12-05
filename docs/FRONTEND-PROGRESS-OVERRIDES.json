@@ -5,8 +5,8 @@
     "4:25513": {
       "front": "done",
       "blockers": [],
-      "reason": "05/12: criação pública com número autorizado, códigos reais confirmados e login na etapa 3. Corrigidos erro local persistente após corrigir celular e perda dos campos ao voltar na mesma aba; reteste publicado. Senhas limpas, diagnóstico HTTP sanitizado. Não equivale ao envio final do novo alias.",
-      "evidence": "docs/evidence/qa-2026-12-05-registration-phone/results.json"
+      "reason": "05/12: criação pública, confirmação real e cadastro Brasil qa-celular-05 enviado após correções de residência/recarga documental. Aceites1.0 Accepted, UnderReview e bloqueio comprovado na UI e por409. Home com quatro zeros. Aprovação documental permanece fora deste lote.",
+      "evidence": "docs/evidence/qa-2026-12-05-full-registration/results.json"
     },
     "1:29678": {
       "front": "done",
@@ -1152,7 +1152,7 @@
     {
       "date": "2026-12-05",
       "scope": "Cadastro qa-celular-05 / retomada de residência e rota documental",
-      "result": "Corrigido e retestado no publicado até revisão; etapa7/aceites e envio aguardam confirmação do usuário. Sem novo frame, campo ou ação.",
+      "result": "Publicado e testado até envio autorizado: termos1.0 Accepted, UnderReview, perfil bloqueado na UI e por409. Home zerada. RG pendente para análise; sem novo frame, campo ou ação.",
       "evidence": "docs/evidence/qa-2026-12-05-full-registration/results.json"
     }
   ]
