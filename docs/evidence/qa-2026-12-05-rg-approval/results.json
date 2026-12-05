@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-05",
+  "alias": "qa-celular-05",
+  "customerId": "90525208-9bcb-4339-8397-1fc02111c520",
+  "postApprovalStatus": {
+    "submission": {
+      "status": "Approved",
+      "submittedAtUtc": "2026-12-05T14:39:40.529945+00:00",
+      "truthfulnessConfirmedAtUtc": "2026-12-05T14:39:40.529945+00:00",
+      "profileEditingLocked": false
+    },
+    "documentLevel": 1,
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "profileCompleted": true,
+    "preferencesCompleted": true
+  },
+  "documentSummary": {
+    "total": 1,
+    "approved": 1,
+    "pending": 0,
+    "rejected": 0,
+    "inReview": 0,
+    "missing": 0,
+    "waived": 0
+  },
+  "documents": [
+    {
+      "documentTypeCode": "RG",
+      "status": "Approved",
+      "allowedActions": [
+        "Download"
+      ]
+    }
+  ],
+  "addressRestored": true,
+  "browserChecks": {
+    "adminOnePendingBeforeReview": true,
+    "adminApprovedRG": true,
+    "adminOneApprovedZeroPendingAfterReview": true,
+    "sameClientSessionReloadedAfterApproval": true,
+    "reviewNoticeRemovedAfterReload": true,
+    "fourPersonalSectionEditButtonsEnabled": true,
+    "approvedDocumentEditDisabled": true,
+    "locationEditOpened": true,
+    "saveInitiallyDisabledThenEnabledOnChange": true,
+    "editedComplementVisibleAfterReload": true,
+    "originalComplementRestoredThroughUI": true
+  },
+  "frontendDefectsFound": [],
+  "backendBlockingErrors": [],
+  "limits": [
+    "Updates verified after reloading the same client session; no claim of background polling/live update",
+    "One address field edited, persisted and restored; not every profile field retested",
+    "No rejection or resend performed in this round",
+    "No product/layout change or new deploy required"
+  ]
+}

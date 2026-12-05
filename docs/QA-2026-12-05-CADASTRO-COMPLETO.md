@@ -2,7 +2,7 @@
 
 [Evidências sanitizadas](evidence/qa-2026-12-05-full-registration/results.json).
 
-**Estado atual: cadastro enviado e em análise (UnderReview).** Aceites de Termos de Uso e Política de Privacidade 1.0 autorizados expressamente pelo usuário e confirmados Accepted na API. Declaração registrada; profileEditingLocked=true. Nenhum bloqueio remanescente no percurso testado.
+**Estado atual após reteste posterior: RG aprovado e cadastro Approved, com profileEditingLocked=false.** [Aprovação e edição persistente comprovadas](QA-2026-12-05-APROVACAO-RG.md). Os resultados UnderReview/bloqueio abaixo registram o estado imediatamente após o envio; permanecem como histórico da transição. Aceites1.0 Accepted e declaração preservados. Nenhum bloqueio remanescente no percurso testado.
 
 ## Resultado por etapa
 

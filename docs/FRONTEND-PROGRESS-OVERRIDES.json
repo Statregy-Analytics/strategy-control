@@ -1154,6 +1154,12 @@
       "scope": "Cadastro qa-celular-05 / retomada de residência e rota documental",
       "result": "Publicado e testado até envio autorizado: termos1.0 Accepted, UnderReview, perfil bloqueado na UI e por409. Home zerada. RG pendente para análise; sem novo frame, campo ou ação.",
       "evidence": "docs/evidence/qa-2026-12-05-full-registration/results.json"
+    },
+    {
+      "date": "2026-12-05",
+      "scope": "Aprovação do RG qa-celular-05 e liberação cadastral",
+      "result": "RG Approved, profileEditingLocked=false; mesma sessão atualizada; edição de endereço persistiu e foi restaurada. Nenhum frame novo ou correção de produto necessária.",
+      "evidence": "docs/evidence/qa-2026-12-05-rg-approval/results.json"
     }
   ]
 }
