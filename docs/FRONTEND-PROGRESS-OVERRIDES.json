@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "method": "Estados de implementação atualizados apenas onde existe evidência específica; done significa front pronto, não ausência de dependência HTTP. validation é implementação existente que precisa revalidação/comparação. adjustment inclui completar/corrigir código e não significa necessariamente uma tela do zero.",
   "items": {
     "4:25513": {
       "front": "done",
       "blockers": [],
-      "reason": "phoneNumber integrado ao registro público. Conta fictícia criada e dois códigos confirmados; flags da API comprovadas. Layout aprovado preservado.",
-      "evidence": "docs/evidence/qa-2026-12-04-backend-update/results.json"
+      "reason": "05/12: criação pública com número autorizado, códigos reais confirmados e login na etapa 3. Corrigidos erro local persistente após corrigir celular e perda dos campos ao voltar na mesma aba; reteste publicado. Senhas limpas, diagnóstico HTTP sanitizado. Não equivale ao envio final do novo alias.",
+      "evidence": "docs/evidence/qa-2026-12-05-registration-phone/results.json"
     },
     "1:29678": {
       "front": "done",

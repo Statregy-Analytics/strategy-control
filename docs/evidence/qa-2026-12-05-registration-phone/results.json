@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "alias": "qa-celular-05",
+  "phoneMasked": "•••••-5387",
+  "browserRegistrationAdvancedStep2": true,
+  "codesProvidedByUser": true,
+  "confirmationBothCodesPassed": true,
+  "loginReachedStep3": true,
+  "status": {
+    "emailConfirmed": true,
+    "phoneVerified": true,
+    "documentLevel": 0,
+    "profileCompleted": false,
+    "countryDefined": false
+  },
+  "reproducedFrontDefects": [
+    "phone error stayed after correcting the value until next submit",
+    "back from step2 remounted an empty account form"
+  ],
+  "originalGenericRegistrationFailure": "not reproduced with authorized phone; historical HTTP response not available from screenshots",
+  "noResendNeeded": true,
+  "fixes": [
+    "Existing validation errors recomputed on input correction without flagging untouched fields",
+    "Non-secret step-one fields preserved in memory across same-tab route changes; passwords cleared on unmount",
+    "Step-one errors include sanitized status/codes/requestId diagnostic, without submitted values"
+  ],
+  "tests": {
+    "passed": 611,
+    "lint": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "auditBlocked": []
+  },
+  "publication": {
+    "commit": "b594192",
+    "run": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47527938003",
+    "status": "success",
+    "htmlSha256": "75365d4baec2e00ea897c05744ec8d45a58fac414174047cad3cec4384654fbe",
+    "localServerPublicHashMatch": true
+  },
+  "limits": [
+    "Historical generic API error shown to QA not reproduced with authorized phone; cannot infer old HTTP response from image",
+    "No full onboarding submission or document approval in this round",
+    "Same-tab route preservation is in memory, not persistent storage or hard-reload recovery"
+  ],
+  "browserPublishedChecks": {
+    "invalidMissingCountryCallingCodeRejected": true,
+    "phoneErrorRemovedOnCorrectionWithoutSubmitting": true,
+    "sameTabNavigationBackRestoresNameEmailPhoneResidence": true,
+    "visualScreenshotReviewed": true,
+    "passwordAndConfirmationCleared": true,
+    "noExtraAccountCreatedForReturnTest": true
+  },
+  "dependencyUpdate": {
+    "vue-i18n": "11.4.25",
+    "securityAuditKeptEnabled": true,
+    "high": 0,
+    "critical": 0
+  }
+}

@@ -1,3 +1,7 @@
+## Cadastro — celular e retorno — publicado em 05/12/2026
+
+[Diagnóstico, correções e testes](QA-2026-12-05-CADASTRO-CELULAR.md). Criação pública do alias qa-celular-05 com número autorizado passou; e-mail/SMS recebidos e confirmados, login abriu etapa 3. Corrigidos erro antigo de telefone após correção e perda dos campos ao voltar na mesma aba; senhas não persistidas. Reteste no publicado aprovado. O toast genérico histórico do Éric não se repetiu e não permite atribuir causa sem resposta HTTP; diagnóstico sanitizado incluído na etapa 1. Release Cliente b594192,611 testes/lint/build/auditoria e CI aprovados. Perfil posterior permanece incompleto, sem envio final neste lote. Panorama292/291/1/0, implementação100%, prontos99,7%.
+
 ## Depósito do Éric e documentos — reteste publicado — 04/12/2026
 
 [Entrega, testes e evidências](QA-2026-12-04-DEPOSITO-ERIC.md). Depósito fictício R$ 0,01 criado/validado e aprovado/executado por segundo Admin; Completed, uma execução e crédito exato no saldo. Vínculo avulso corrigido e testado no modal publicado: Receipt leva AwaitingReceipt a PendingValidation. Três roles e erros documentais conferidos por API; USD em conta BRL recusado409. Edição bancária corrigida, salva/reaberta e restaurada preservando currencyId. Sem bloqueios remanescentes nesses fluxos. Release5539450;494 testes da fonte limpa/lint/build/auditoria aprovados. Não equivale à homologação global. Panorama292/291/1/0; implementação100%, prontos99,7%.

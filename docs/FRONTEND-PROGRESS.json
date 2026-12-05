@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "baseline": "docs/evidence/qa-2026-11-16-inventory/classification.json",
   "additions": "docs/FRONTEND-PROGRESS-ADDITIONS.json",
   "excludedByReview": [
@@ -6590,7 +6590,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "phoneNumber integrado ao registro público. Conta fictícia criada e dois códigos confirmados; flags da API comprovadas. Layout aprovado preservado.",
+      "reason": "05/12: criação pública com número autorizado, códigos reais confirmados e login na etapa 3. Corrigidos erro local persistente após corrigir celular e perda dos campos ao voltar na mesma aba; reteste publicado. Senhas limpas, diagnóstico HTTP sanitizado. Não equivale ao envio final do novo alias.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6600,7 +6600,7 @@
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
         "docs/QA-2026-10-23-REENVIO-PERFIL.md",
-        "docs/evidence/qa-2026-12-04-backend-update/results.json"
+        "docs/evidence/qa-2026-12-05-registration-phone/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
