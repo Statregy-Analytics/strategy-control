@@ -21,7 +21,8 @@
   ],
   "unitPassed": {
     "adminWorkingTree": 520,
-    "client": 618
+    "client": 618,
+    "adminPublishedCleanSnapshot": 501
   },
   "notValidated": [
     "real-registration-email-sms",
@@ -32,5 +33,34 @@
     "No per-coin networks/allocation/grouping or wrapped Bitcoin relation in current HTTP catalog",
     "Only Bitcoin/Ether and two networks in observed data"
   ],
-  "publication": "pending"
+  "publication": {
+    "adminCommit": "87ae1e5",
+    "adminRelease": "qa-20261206-crypto-87ae1e5",
+    "adminPublicHtmlSha256": "16d946c7b05e9c650bdaf5d1c0249e7cf04b706a36c98253573e3811ddd68cbd",
+    "clientCommit": "b862d3d3f58b8fbed21039a09a909e9d8e95d012",
+    "clientCi": "https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47664992263",
+    "clientPublicHtmlSha256": "3844a196d0c0dd0f5927c5a1f63573d980a8a3be670f59024580ebb0ebeb4e39",
+    "publicReadOnlyBrowserPassed": [
+      "signup default BR and country search/check",
+      "admin new-contract crypto modal",
+      "actual Bitcoin catalog/network/BTC readonly",
+      "cancel without save"
+    ]
+  },
+  "checks": {
+    "adminCleanSnapshot": [
+      "lint",
+      "501 tests",
+      "build",
+      "security audit"
+    ],
+    "client": [
+      "lint",
+      "618 tests",
+      "build",
+      "security audit",
+      "CI47664992263 success"
+    ],
+    "taskDiffCheck": "passed; preexisting unrelated whitespace not changed"
+  }
 }

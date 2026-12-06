@@ -24,4 +24,10 @@ Nenhuma nova pendência de designer para estes dois campos. A antiga divergênci
 
 ## Publicação e qualidade
 
-Testes locais iniciais:520 Admin/618 Cliente aprovados; lint/build de ambos aprovados. Auditoria do Admin identificou dependências intlify antigas; vue-i18n atualizado dentro da versão11 e auditoria mantida ativa/passou. Build final do Admin será produzido a partir de snapshot limpo para excluir alterações locais externas. Evidências e hashes de publicação abaixo serão preenchidos após ativação.
+Testes locais iniciais:520 Admin/618 Cliente aprovados; lint/build de ambos aprovados. Auditoria do Admin identificou dependências intlify antigas; vue-i18n atualizado dentro da versão11 e auditoria mantida ativa/passou. Build final do Admin será produzido a partir de snapshot limpo para excluir alterações locais externas. Publicação concluída: Admin87ae1e5, release `qa-20261206-crypto-87ae1e5`; Cliente b862d3d, [CI47664992263 aprovada](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/47664992263). Snapshot limpo do Admin passou501 testes, lint/build/auditoria com vue-i18n11.4.26. Nenhuma alteração externa do worktree foi incluída.
+
+Hashes HTML da release e endereço público conferidos: Admin `16d946c7b05e9c650bdaf5d1c0249e7cf04b706a36c98253573e3811ddd68cbd`; Cliente `3844a196d0c0dd0f5927c5a1f63573d980a8a3be670f59024580ebb0ebeb4e39`.
+
+Revisão adicional no navegador publicado: etapa1 com Brasil+55 e busca/seleção marcada; Admin com sessão existente abriu Novo Contrato/Criptoativo, consultou Bitcoin/BTC e rede Bitcoin, campos somente leitura, cancelou sem salvar. Nenhuma nova conta nem gravação de contrato. Não substitui o teste integrado das múltiplas redes ainda ausentes na API.
+
+Panorama atualizado: **293 telas/estados,292 prontos no front,1 revalidação de designer,0 ajustes de implementação identificados;100% com implementação existente,99,7% prontos.** CT06.1 acrescentou um estado ao inventário. Não representa homologação integrada concluída. As13 superfícies sem referência vinculada continuam no registro anterior, sem acréscimos neste lote.

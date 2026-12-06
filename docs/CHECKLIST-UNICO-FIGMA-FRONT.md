@@ -1,6 +1,6 @@
 ## Celular e CT06.1 — 06/12/2026
 
-[Correções, testes locais e limites](QA-2026-12-06-CELULAR-CRIPTO.md). Nenhuma nova conta criada. Seletor internacional do celular e modal de redes cripto implementados conforme referências recuperadas. Grupo de redes/alocação/versões aguarda catálogo do backend; sem valores presumidos. Publicação registrada no relatório.
+[Correções, testes locais e limites](QA-2026-12-06-CELULAR-CRIPTO.md). Nenhuma nova conta criada. Seletor internacional do celular e modal de redes cripto implementados conforme referências recuperadas. Grupo de redes/alocação/versões aguarda catálogo do backend; sem valores presumidos. Publicados Admin87ae1e5/Cliente b862d3d, hashes conferidos e revisão de leitura no navegador publicado aprovada. Snapshot limpo501 testes Admin/618 Cliente; lint/build/auditoria aprovados. Cadastro real e gravação HTTP cripto não retestados; breakpoint móvel não validado no IAB. Panorama293/292/1/0, implementação100%, prontos99,7%.
 
 ## RG aprovado e perfil liberado — qa-celular-05 — 05/12/2026
 
