@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "baseline": "docs/evidence/qa-2026-11-16-inventory/classification.json",
   "additions": "docs/FRONTEND-PROGRESS-ADDITIONS.json",
   "excludedByReview": [
@@ -17,11 +17,11 @@
     "adjustment": "Ainda precisa implementação/complemento/correção de frontend."
   },
   "metrics": {
-    "total": 292,
-    "done": 291,
+    "total": 293,
+    "done": 292,
     "validation": 1,
     "adjustment": 0,
-    "implemented": 292,
+    "implemented": 293,
     "implementedPercent": 100,
     "readyPercent": 99.7
   },
@@ -6590,7 +6590,7 @@
       "category": "Já correto",
       "front": "done",
       "blockers": [],
-      "reason": "05/12: criação pública, confirmação real e cadastro Brasil qa-celular-05 enviado após correções de residência/recarga documental. Aceites1.0 Accepted, UnderReview e bloqueio comprovado na UI e por409. Home com quatro zeros. Aprovação documental permanece fora deste lote.",
+      "reason": "06/12: campo celular comparado com479:26581; seletor/código separado e payload E164, busca/seleção/retomada testados localmente. Nenhuma nova conta criada nem confirmação SMS neste lote; comprovação anterior do cadastro não foi refeita.",
       "sources": [
         "portal:src/system/pages/registration/RegistrationReviewPage.vue",
         "portal:src/system/components/registration/RegistrationEmailStep.vue",
@@ -6600,7 +6600,7 @@
         "docs/CHECKLIST-CADASTRO-SETE-ETAPAS.md",
         "docs/QA-2026-10-22-ENVIO-CONSENTIMENTOS.md",
         "docs/QA-2026-10-23-REENVIO-PERFIL.md",
-        "docs/evidence/qa-2026-12-05-full-registration/results.json"
+        "docs/evidence/qa-2026-12-06-phone-crypto/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Já correto"
@@ -7255,6 +7255,27 @@
         "docs/evidence/qa-2026-12-04-backend-update/results.json"
       ],
       "category": "Já correto"
+    },
+    {
+      "id": "2627:347",
+      "name": "CT06.1 · Adicionar criptoativo e selecionar rede",
+      "area": "Admin",
+      "counted": true,
+      "group": "CT06",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Contracts/ContractAssetDialog.vue",
+        "src/services/eligibleCryptoModel.js"
+      ],
+      "link": "[2627:347](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2627-347)",
+      "reason": "CT06.1 implementado e testado localmente; API vigente ainda não agrupa redes/percentuais/versões. Consultar relatório para limites.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-06-phone-crypto/results.json"
+      ],
+      "category": "Bloqueio backend"
     }
   ]
 }

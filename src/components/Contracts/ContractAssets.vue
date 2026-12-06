@@ -41,8 +41,7 @@
       >
         <template #body-cell-market="s"
           ><q-td :props="s"
-            >{{ flag(s.row.market?.countryIsoCode) }}
-            {{ s.row.market?.code || s.row.market?.name || s.row.network?.name || '—' }}</q-td
+            >{{ flag(s.row.market?.countryIsoCode) }} {{ contractAssetVenue(s.row) }}</q-td
           ></template
         >
         <template #body-cell-ticker="s"
@@ -88,6 +87,7 @@
   </section>
 </template>
 <script setup>
+import { contractAssetVenue } from 'src/services/eligibleCryptoModel'
 import InformationIcon from 'src/components/Entity/InformationIcon.vue'
 import { computed } from 'vue'
 import ResourceState from 'src/components/Finance/ResourceState.vue'

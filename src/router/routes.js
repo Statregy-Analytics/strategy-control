@@ -183,6 +183,7 @@ const routes = [
 
 if (import.meta.env?.DEV)
   routes.unshift(
+    { path: '/dev/qa-06-crypto', component: () => import('../dev/CryptoDecemberVisual.vue') },
     { path: '/dev/qa-eric-04', component: () => import('../dev/EricDecemberVisual.vue') },
     { path: '/dev/visual-lg07', component: () => import('../dev/LogicVisual.vue') },
     {

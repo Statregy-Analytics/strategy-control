@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-06",
   "method": "Frames/estados independentes fornecidos no retorno de 04/12; não altera a base histórica. Molduras, títulos de seção e notas de regra não entram na contagem.",
   "items": [
     {
@@ -246,6 +246,26 @@
       "reason": "Integração com API real concluída nesta devolutiva: consultar resultados específicos e limites no relatório de integração04/12. Interface aprovada preservada.",
       "evidence": [
         "docs/evidence/qa-2026-12-04-backend-update/results.json"
+      ]
+    },
+    {
+      "id": "2627:347",
+      "name": "CT06.1 · Adicionar criptoativo e selecionar rede",
+      "area": "Admin",
+      "counted": true,
+      "group": "CT06",
+      "front": "done",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Contracts/ContractAssetDialog.vue",
+        "src/services/eligibleCryptoModel.js"
+      ],
+      "link": "[2627:347](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2627-347)",
+      "reason": "Referência recuperada; estados locais/testes controlados aprovados. Integração múltiplas redes depende do catálogo agrupado/alocação; não foram inventados dados nem feito novo vínculo HTTP.",
+      "evidence": [
+        "docs/evidence/qa-2026-12-06-phone-crypto/results.json"
       ]
     }
   ]

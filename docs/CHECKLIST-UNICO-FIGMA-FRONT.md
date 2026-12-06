@@ -1,3 +1,7 @@
+## Celular e CT06.1 — 06/12/2026
+
+[Correções, testes locais e limites](QA-2026-12-06-CELULAR-CRIPTO.md). Nenhuma nova conta criada. Seletor internacional do celular e modal de redes cripto implementados conforme referências recuperadas. Grupo de redes/alocação/versões aguarda catálogo do backend; sem valores presumidos. Publicação registrada no relatório.
+
 ## RG aprovado e perfil liberado — qa-celular-05 — 05/12/2026
 
 [Resultado e evidências](QA-2026-12-05-APROVACAO-RG.md). Admin aprovou o RG fictício:1 aprovado/0 pendentes. API:Approved/profileEditingLocked=false. Mesma sessão do Cliente recarregada liberou edição cadastral; Complemento alterado, persistido após reload e restaurado, número105 preservado. Documento aprovado mantém somente Download. Nenhuma correção de front ou novo deploy necessários. Panorama292/291/1/0, implementação100%, prontos99,7%; sem homologação global.
@@ -277,15 +281,15 @@ Atualização: 18/11/2026. Este é o índice desta revisão ampla. Evidências a
 <!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em 2026-12-05. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
+Atualizado em 2026-12-06. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
 
 | Situação | Quantidade |
 | --- | ---: |
-| Total inventariado | **292** |
-| Prontas no frontend | **291** |
+| Total inventariado | **293** |
+| Prontas no frontend | **292** |
 | Implementadas, aguardando revalidação/comparação completa | **1** |
 | Ainda exigem implementação, complemento ou correção | **0** |
-| Com implementação existente (prontas + revalidação) | **292 / 292 (100,0%)** |
+| Com implementação existente (prontas + revalidação) | **293 / 293 (100,0%)** |
 
 **Para encerrar o front faltam 0 itens de implementação/ajuste e 1 de revalidação.** “Pronto no frontend” não significa fluxo integrado liberado: dependências de backend/designer podem afetar também telas prontas. Os números não classificam toda pendência como tela nova nem como problema de API. Os estados pendentes e os responsáveis pelo desbloqueio estão identificados individualmente no progresso atual; não devem ser interpretados automaticamente como ajustes de código.
 
@@ -740,7 +744,7 @@ Evidências e limites: [resultados](evidence/qa-2026-11-17-loan-offers/results.j
 <!-- frontend-no-reference:start -->
 ## Telas e adaptações sem frame vinculado — avaliação de Éric
 
-Superfícies encontradas no código atual sem frame equivalente vinculado no inventário recuperado, para avaliação de Éric. Ausência de vínculo não prova ausência em todo o arquivo Figma. Inclui telas legadas, acessos auxiliares e adaptações autorizadas; não significa que todas foram criadas nesta entrega. **Não entram nas 292 telas/estados do percentual.** Nenhuma nova tela sem referência foi criada no lote de 17/11; os novos detalhes e estados de Transações têm IDs específicos abaixo.
+Superfícies encontradas no código atual sem frame equivalente vinculado no inventário recuperado, para avaliação de Éric. Ausência de vínculo não prova ausência em todo o arquivo Figma. Inclui telas legadas, acessos auxiliares e adaptações autorizadas; não significa que todas foram criadas nesta entrega. **Não entram nas 293 telas/estados do percentual.** Nenhuma nova tela sem referência foi criada no lote de 17/11; os novos detalhes e estados de Transações têm IDs específicos abaixo.
 
 | Superfície | Origem | Avaliação pendente |
 | --- | --- | --- |

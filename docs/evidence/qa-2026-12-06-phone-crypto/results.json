@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "accountCreated": false,
+  "serverDataMutated": false,
+  "references": [
+    "479:26581",
+    "2627:347"
+  ],
+  "localBrowserPassed": [
+    "phone-default-BR",
+    "country-name-and-code-search",
+    "country-selected-check",
+    "country-no-results",
+    "national-input",
+    "crypto-default-main",
+    "USDT-three-ranked-networks",
+    "BTC-WBTC-tag-and-network",
+    "network-in-existing-table",
+    "catalog-empty-disabled-save",
+    "catalog-error-retry-cancel"
+  ],
+  "unitPassed": {
+    "adminWorkingTree": 520,
+    "client": 618
+  },
+  "notValidated": [
+    "real-registration-email-sms",
+    "HTTP-contract-crypto-write",
+    "mobile-breakpoint-browser"
+  ],
+  "backendBlockers": [
+    "No per-coin networks/allocation/grouping or wrapped Bitcoin relation in current HTTP catalog",
+    "Only Bitcoin/Ether and two networks in observed data"
+  ],
+  "publication": "pending"
+}
