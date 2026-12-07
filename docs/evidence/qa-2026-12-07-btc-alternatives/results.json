@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "references": [
+    "2627:347"
+  ],
+  "rootTests": 531,
+  "cleanSnapshotTests": "pending",
+  "newAccountsCreated": false,
+  "sharedCatalogMutated": false,
+  "newFictitiousDraft": {
+    "id": "368f9e2d-e14e-4a64-b71e-a649f5d45273",
+    "reason": "Prove first inclusion defaults without reusing a historical saved network choice",
+    "status": "Draft",
+    "noParticipants": true,
+    "universeRestoredEmpty": true
+  },
+  "browserLocal": [
+    "Bitcoin selector shows native Bitcoin main plus BTCB/BNB and WBTC/Ethereum using explicit API relations",
+    "Ethereum changes readonly ticker and currency to WBTC",
+    "WBTC submitted through existing draft form, saved with warning confirmation, reloaded correctly",
+    "test WBTC link removed through UI and draft saved empty"
+  ],
+  "apiPassed": [
+    "BTC alternatives and reciprocal alternativeOf on saved BTCB/WBTC",
+    "own assetId and selectedNetwork for both versions; CSV identity and network",
+    "first inclusion defaults AIOZ Ethereum, KII BNB, M BNB",
+    "explicit non-primary AIOZ choice preserved",
+    "all test links removed and old draft empty"
+  ],
+  "backendBlockingTheseTwoItems": [],
+  "limits": [
+    "No finalized or financial contract created",
+    "No wallets changed",
+    "Out-of-order catalog write rejected with asset.network_allocation_order_invalid was not exercised against shared catalog; CT06.1 does not edit crypto catalog",
+    "Spreadsheets and mobile breakpoint not reaudited"
+  ],
+  "publication": "pending"
+}

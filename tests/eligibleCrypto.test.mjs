@@ -176,3 +176,89 @@ test('highest known allocation is primary even when API position contradicts the
     'bsc',
   )
 })
+
+const bitcoinFamily = () => {
+  const ref = (assetId, ticker, name, network) => ({ assetId, ticker, name, network })
+  const btc = {
+    id: 'btc',
+    assetType: 'Crypto',
+    name: 'Bitcoin',
+    ticker: 'BTC',
+    tokenCode: 'BTC',
+    network: { id: 'bitcoin', name: 'Bitcoin' },
+    networks: [{ network: { id: 'bitcoin', name: 'Bitcoin' }, position: 1, allocation: null }],
+  }
+  const wrapped = {
+    id: 'wbtc',
+    assetType: 'Crypto',
+    name: 'Wrapped Bitcoin',
+    ticker: 'WBTC',
+    tokenCode: 'WBTC',
+    network: { id: 'eth', name: 'Ethereum' },
+    networks: [{ network: { id: 'eth', name: 'Ethereum' }, position: 1, allocation: null }],
+    alternativeOf: ref('btc', 'BTC', 'Bitcoin', btc.network),
+  }
+  const pegged = {
+    id: 'btcb',
+    assetType: 'Crypto',
+    name: 'Bitcoin BEP2',
+    ticker: 'BTCB',
+    tokenCode: 'BTCB',
+    network: { id: 'bsc', name: 'BNB Smart Chain' },
+    networks: [{ network: { id: 'bsc', name: 'BNB Smart Chain' }, position: 1, allocation: null }],
+    alternativeOf: ref('btc', 'BTC', 'Bitcoin', btc.network),
+  }
+  btc.alternatives = [
+    ref('btcb', 'BTCB', pegged.name, pegged.network),
+    ref('wbtc', 'WBTC', wrapped.name, wrapped.network),
+  ]
+  return [btc, wrapped, pegged]
+}
+test('explicit Bitcoin alternatives appear under BTC, retain version IDs and tags, without fabricated allocations', () => {
+  const rows = catalogCryptoAssets(bitcoinFamily())
+  assert.equal(rows.length, 1)
+  const coin = rows[0],
+    choices = eligibleCryptoNetworks(coin)
+  assert.deepEqual(
+    choices.map((n) => n.ticker),
+    ['BTC', 'BTCB', 'WBTC'],
+  )
+  assert.equal(choices[0].isPrimary, true)
+  assert.ok(choices.every((n) => n.allocationLabel === undefined))
+  const wrapped = cryptoLinkAsset(coin, 'eth')
+  assert.equal(wrapped.id, 'wbtc')
+  assert.equal(wrapped.ticker, 'WBTC')
+  assert.equal(wrapped.selectedNetwork.id, 'eth')
+  assert.deepEqual(contractAssetSelection([wrapped]).assetIds, ['wbtc'])
+  assert.deepEqual(contractAssetSelection([wrapped]).assetNetworks, [
+    { assetId: 'wbtc', networkId: 'eth' },
+  ])
+  assert.equal(cryptoLinkAsset(coin, 'bsc').id, 'btcb')
+  assert.equal(cryptoLinkAsset(coin, 'bitcoin').id, 'btc')
+})
+test('network-only editing never turns a native BTC link into a different asset through PATCH', () => {
+  const rows = bitcoinFamily()
+  const coin = catalogCryptoAssets([rows[0]], [], { includeAlternatives: false })[0]
+  assert.deepEqual(
+    eligibleCryptoNetworks(coin).map((n) => n.ticker),
+    ['BTC'],
+  )
+  assert.throws(() => cryptoLinkAsset(coin, 'eth'))
+  const standalone = catalogCryptoAssets([rows[1]])[0]
+  assert.equal(standalone.id, 'wbtc')
+  assert.equal(cryptoLinkAsset(standalone, 'eth').id, 'wbtc')
+})
+test('unlinked or missing versions are not inferred from ticker text', () => {
+  const family = bitcoinFamily()
+  family[0].alternatives = []
+  assert.equal(catalogCryptoAssets(family).length, 3)
+  const missing = catalogCryptoAssets([bitcoinFamily()[0]])[0]
+  assert.equal(missing.networks.length, 1)
+  const mismatch = bitcoinFamily()
+  mismatch[1].alternativeOf.assetId = 'other'
+  const coin = catalogCryptoAssets(mismatch).find((c) => c.id === 'btc')
+  assert.equal(
+    coin.networks.some((n) => n.ticker === 'WBTC'),
+    false,
+  )
+})

@@ -263,7 +263,7 @@ const canSave = computed(() =>
 const loadCryptos = () =>
   cryptos.load(() =>
     props.asset
-      ? catalogCryptoAssets([props.asset])
+      ? catalogCryptoAssets([props.asset], [], { includeAlternatives: false })
       : props.readCryptoCatalog(props.read, () => active),
   )
 function selectType(type) {

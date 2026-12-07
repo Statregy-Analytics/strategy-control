@@ -1,0 +1,67 @@
+{
+  "draftId": "368f9e2d-e14e-4a64-b71e-a649f5d45273",
+  "newTestDraftCreated": true,
+  "newAccountsCreated": false,
+  "defaultNetworks": {
+    "AIOZ": {
+      "expected": "Ethereum",
+      "actual": "Ethereum",
+      "passed": true
+    },
+    "KII": {
+      "expected": "BNB Smart Chain",
+      "actual": "BNB Smart Chain",
+      "passed": true
+    },
+    "M": {
+      "expected": "BNB Smart Chain",
+      "actual": "BNB Smart Chain",
+      "passed": true
+    }
+  },
+  "versions": {
+    "BTCB": {
+      "savedAssetId": "194a0fb9-c573-9d2d-0915-9741d4264a41",
+      "network": "BNB Smart Chain",
+      "alternativeOf": {
+        "assetId": "c4980ca7-00ee-42a4-8a31-bbf846894847",
+        "ticker": "BTC",
+        "name": "Bitcoin",
+        "network": {
+          "id": "91e88649-258a-4a9d-9d89-16177cbef170",
+          "code": "BITCOIN",
+          "name": "Bitcoin"
+        }
+      },
+      "identityPassed": true,
+      "relationPassed": true,
+      "csvPassed": true
+    },
+    "WBTC": {
+      "savedAssetId": "5a1c911a-21f8-6fa5-70b2-bde743c9edc0",
+      "network": "Ethereum",
+      "alternativeOf": {
+        "assetId": "c4980ca7-00ee-42a4-8a31-bbf846894847",
+        "ticker": "BTC",
+        "name": "Bitcoin",
+        "network": {
+          "id": "91e88649-258a-4a9d-9d89-16177cbef170",
+          "code": "BITCOIN",
+          "name": "Bitcoin"
+        }
+      },
+      "identityPassed": true,
+      "relationPassed": true,
+      "csvPassed": true
+    }
+  },
+  "explicitAiozChoicePreserved": true,
+  "nativeBitcoinContractAlternatives": [
+    "BTCB",
+    "WBTC"
+  ],
+  "testDraftUniverseEmpty": true,
+  "oldDraftUniverseEmpty": true,
+  "testDraftRemainsUnfinalized": true,
+  "testDraftNoParticipants": true
+}

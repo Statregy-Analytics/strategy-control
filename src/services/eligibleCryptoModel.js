@@ -1,30 +1,63 @@
 // Translate HTTP catalog records into the existing CT06.1 controls.
-// Modern API choices share one asset ID and persist the chosen network explicitly.
-export function catalogCryptoAssets(assets, networks = []) {
+// Native networks share an asset ID; explicit alternatives keep their own asset IDs.
+export function catalogCryptoAssets(assets, networks = [], { includeAlternatives = true } = {}) {
   const known = new Map(networks.map((n) => [n.id, n]))
-  return assets
-    .filter((a) => a.assetType === 'Crypto')
+  const records = new Map(
+    assets.filter((a) => a.assetType === 'Crypto').map((a) => [a.assetId || a.id, a]),
+  )
+  const currencyCode = (a) => a.currency?.isoCode || a.currencyCode || a.tokenCode || ''
+  const nativeNetworks = (asset) => {
+    const modern = Array.isArray(asset.networks) && asset.networks.length > 0
+    const rows = modern ? asset.networks : asset.network?.id ? [{ network: asset.network }] : []
+    return rows
+      .filter((r) => r.network?.id && known.get(r.network.id)?.isActive !== false)
+      .map((r) => ({
+        networkId: r.network.id,
+        network: r.network,
+        name: known.get(r.network.id)?.name || r.network.name || r.network.code,
+        position: modern ? Number(r.position) : undefined,
+        allocationPercent: r.allocation == null ? null : Number(r.allocation) * 100,
+        ticker: asset.ticker || asset.tokenCode,
+        currencyCode: currencyCode(asset),
+        asset: { ...asset, id: asset.assetId || asset.id },
+      }))
+  }
+  return [...records.values()]
+    .filter((asset) => {
+      if (!includeAlternatives) return true
+      const parent = records.get(asset.alternativeOf?.assetId)
+      return !parent?.alternatives?.some((a) => a.assetId === (asset.assetId || asset.id))
+    })
     .map((asset) => {
-      const modern = Array.isArray(asset.networks) && asset.networks.length > 0
-      const rows = modern ? asset.networks : asset.network?.id ? [{ network: asset.network }] : []
       const id = asset.assetId || asset.id
+      let choices = nativeNetworks(asset)
+      if (includeAlternatives && asset.alternatives?.length) {
+        const versions = asset.alternatives.flatMap((alternative) => {
+          const version = records.get(alternative.assetId)
+          if (!version || (version.alternativeOf?.assetId && version.alternativeOf.assetId !== id))
+            return []
+          const row = nativeNetworks(version).find((n) => n.networkId === alternative.network?.id)
+          return row ? [{ ...row, isAlternative: true }] : []
+        })
+        if (versions.length) {
+          const seen = new Set()
+          choices = [...eligibleCryptoNetworks({ networks: choices }), ...versions]
+            .filter((n) => {
+              if (seen.has(n.networkId)) return false
+              seen.add(n.networkId)
+              return true
+            })
+            .slice(0, 3)
+            .map((n, i) => ({ ...n, position: i + 1 }))
+        }
+      }
       return {
         id,
         name: asset.name,
         ticker: asset.ticker || asset.tokenCode,
         label: [asset.name, asset.ticker || asset.tokenCode].filter(Boolean).join(' · '),
-        currencyCode: asset.currency?.isoCode || asset.currencyCode || asset.tokenCode || '',
-        networks: rows
-          .filter((r) => r.network?.id && known.get(r.network.id)?.isActive !== false)
-          .map((r) => ({
-            networkId: r.network.id,
-            network: r.network,
-            name: known.get(r.network.id)?.name || r.network.name || r.network.code,
-            position: modern ? Number(r.position) : undefined,
-            allocationPercent: r.allocation == null ? null : Number(r.allocation) * 100,
-            ticker: asset.ticker || asset.tokenCode,
-            asset: { ...asset, id },
-          })),
+        currencyCode: currencyCode(asset),
+        networks: choices,
       }
     })
 }

@@ -165,3 +165,54 @@ test('editing a contract network resumes selectedNetwork, locks unchanged save a
   assert.equal(sent[0].selectedNetwork.id, 'tron')
   t.dispose()
 })
+
+test('choosing a Bitcoin alternative changes readonly tag/currency and submits the version ID', async () => {
+  const root = {
+    id: 'btc',
+    assetType: 'Crypto',
+    name: 'Bitcoin',
+    ticker: 'BTC',
+    tokenCode: 'BTC',
+    network: { id: 'btc-net', name: 'Bitcoin' },
+    networks: [{ network: { id: 'btc-net', name: 'Bitcoin' }, position: 1, allocation: null }],
+    alternatives: [
+      {
+        assetId: 'wbtc',
+        ticker: 'WBTC',
+        name: 'Wrapped Bitcoin',
+        network: { id: 'eth', name: 'Ethereum' },
+      },
+    ],
+  }
+  const version = {
+    id: 'wbtc',
+    assetType: 'Crypto',
+    name: 'Wrapped Bitcoin',
+    ticker: 'WBTC',
+    tokenCode: 'WBTC',
+    network: { id: 'eth', name: 'Ethereum' },
+    networks: [{ network: { id: 'eth', name: 'Ethereum' }, position: 1, allocation: null }],
+    alternativeOf: { assetId: 'btc' },
+  }
+  const sent = []
+  const t = await setup({
+    readCryptoCatalog: async () => crypto.catalogCryptoAssets([root, version]),
+    submit: async (a) => {
+      sent.push(a)
+      return true
+    },
+  })
+  t.m.selectType('Crypto')
+  await tick()
+  t.m.form.value.cryptoId = 'btc'
+  await nextTick()
+  assert.equal(t.m.form.value.networkId, 'btc-net')
+  t.m.form.value.networkId = 'eth'
+  await nextTick()
+  assert.equal(t.m.selectedNetwork.value.ticker, 'WBTC')
+  assert.equal(t.m.selectedNetwork.value.currencyCode, 'WBTC')
+  await t.m.save()
+  assert.equal(sent[0].id, 'wbtc')
+  assert.equal(sent[0].selectedNetwork.id, 'eth')
+  t.dispose()
+})

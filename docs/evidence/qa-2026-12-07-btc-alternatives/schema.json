@@ -1,0 +1,263 @@
+{
+  "TradableAssetAlternativeResponse": {
+    "required": [
+      "assetId",
+      "ticker",
+      "name",
+      "network"
+    ],
+    "type": "object",
+    "properties": {
+      "assetId": {
+        "type": "string",
+        "format": "uuid",
+        "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      },
+      "ticker": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string",
+        "example": "Jane Doe"
+      },
+      "network": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractReferenceResponse"
+          }
+        ]
+      }
+    }
+  },
+  "TradableAssetResponse": {
+    "required": [
+      "id",
+      "assetType",
+      "market",
+      "network",
+      "name",
+      "ticker",
+      "currency",
+      "tokenCode",
+      "createdAtUtc",
+      "updatedAtUtc",
+      "networks",
+      "alternatives",
+      "alternativeOf"
+    ],
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid",
+        "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      },
+      "assetType": {
+        "type": "string"
+      },
+      "market": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractReferenceResponse"
+          }
+        ]
+      },
+      "network": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractReferenceResponse"
+          }
+        ]
+      },
+      "name": {
+        "type": "string",
+        "example": "Jane Doe"
+      },
+      "ticker": {
+        "type": "string"
+      },
+      "currency": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractCurrencyResponse"
+          }
+        ]
+      },
+      "tokenCode": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "createdAtUtc": {
+        "type": "string",
+        "format": "date-time",
+        "example": "2026-12-07T00:00:00Z"
+      },
+      "updatedAtUtc": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "format": "date-time",
+        "example": "2026-12-07T00:00:00Z"
+      },
+      "networks": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TradableAssetNetworkResponse"
+        }
+      },
+      "alternatives": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TradableAssetAlternativeResponse"
+        }
+      },
+      "alternativeOf": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/TradableAssetAlternativeResponse"
+          }
+        ]
+      }
+    }
+  },
+  "ContractAssetResponse": {
+    "required": [
+      "contractAssetId",
+      "assetId",
+      "assetType",
+      "market",
+      "network",
+      "name",
+      "ticker",
+      "currencyCode",
+      "tokenCode",
+      "presetSet",
+      "addedAtUtc",
+      "selectedNetwork",
+      "networks",
+      "alternatives",
+      "alternativeOf"
+    ],
+    "type": "object",
+    "properties": {
+      "contractAssetId": {
+        "type": "string",
+        "format": "uuid",
+        "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      },
+      "assetId": {
+        "type": "string",
+        "format": "uuid",
+        "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      },
+      "assetType": {
+        "type": "string"
+      },
+      "market": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractReferenceResponse"
+          }
+        ]
+      },
+      "network": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractReferenceResponse"
+          }
+        ]
+      },
+      "name": {
+        "type": "string",
+        "example": "Jane Doe"
+      },
+      "ticker": {
+        "type": "string"
+      },
+      "currencyCode": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "example": "EUR"
+      },
+      "tokenCode": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "presetSet": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractReferenceResponse"
+          }
+        ]
+      },
+      "addedAtUtc": {
+        "type": "string",
+        "format": "date-time",
+        "example": "2026-12-07T00:00:00Z"
+      },
+      "selectedNetwork": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ContractReferenceResponse"
+          }
+        ]
+      },
+      "networks": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TradableAssetNetworkResponse"
+        }
+      },
+      "alternatives": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TradableAssetAlternativeResponse"
+        }
+      },
+      "alternativeOf": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/TradableAssetAlternativeResponse"
+          }
+        ]
+      }
+    }
+  }
+}
