@@ -4,6 +4,10 @@ const normalized = (value) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLocaleUpperCase('pt-BR')
+const tickerValue = (value) =>
+  String(value || '')
+    .trim()
+    .toLocaleUpperCase('pt-BR')
 export function eligibleAssetPayload(form, markets, currencies) {
   const market = markets.find((m) => m.id === form.marketId && m.isActive !== false)
   const currency = currencies.find(
@@ -19,7 +23,7 @@ export function eligibleAssetPayload(form, markets, currencies) {
     marketId: market.id,
     networkId: null,
     name: form.name.trim(),
-    ticker: normalized(form.ticker),
+    ticker: tickerValue(form.ticker),
     currencyId: currency.id,
     tokenCode: null,
   }
@@ -29,7 +33,7 @@ export function existingEligibleAsset(rows, payload) {
     (a) =>
       a.assetType === payload.assetType &&
       a.market?.id === payload.marketId &&
-      normalized(a.ticker) === normalized(payload.ticker),
+      tickerValue(a.ticker) === tickerValue(payload.ticker),
   )
   if (!asset) return null
   if (

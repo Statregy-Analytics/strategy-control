@@ -1,6 +1,6 @@
 import { financeGet } from './financeService'
 import { readCurrentPages } from './requestContext'
-import { legacyCryptoCatalog } from './eligibleCryptoModel'
+import { catalogCryptoAssets } from './eligibleCryptoModel'
 export async function readEligibleCryptoCatalog(read = financeGet, active = () => true) {
   const [assets, result] = await Promise.all([
     readCurrentPages(
@@ -13,5 +13,5 @@ export async function readEligibleCryptoCatalog(read = financeGet, active = () =
   if (!active()) return []
   if (!Array.isArray(result?.data) || assets === null)
     throw Error('Não foi possível carregar as redes dos criptoativos.')
-  return legacyCryptoCatalog(assets, result.data)
+  return catalogCryptoAssets(assets, result.data)
 }

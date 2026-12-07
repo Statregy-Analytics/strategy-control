@@ -3,7 +3,7 @@
     ><q-page-container
       ><q-page padding
         ><p>QA LOCAL · dados fictícios · nenhuma escrita HTTP</p>
-        <q-btn label="Adicionar Ativo" @click="open = true" /><q-select
+        <q-btn label="Adicionar Ativo" @click="openNew" /><q-select
           v-model="scenario"
           :options="['redes', 'vazio', 'erro', 'falha no vínculo', 'lento']"
           label="Cenário QA" />
@@ -12,62 +12,64 @@
           :state="{ data: { items: rows }, loading: false, error: null }"
           editing
           :composition="{ stocks: 0, crypto: 100, cash: 0 }"
-          @remove="rows = []" /><contract-asset-dialog
+          @remove="rows = []"
+          @edit="openEdit" /><contract-asset-dialog
           v-if="open"
           :read="read"
           :read-currencies="currencies"
           :read-crypto-catalog="catalog"
           :submit="submit"
+          :asset="editingAsset"
           @close="open = false" /></q-page></q-page-container
   ></q-layout>
 </template>
 <script setup>
 import { ref } from 'vue'
 import ContractAssetDialog from 'src/components/Contracts/ContractAssetDialog.vue'
+import { catalogCryptoAssets } from 'src/services/eligibleCryptoModel'
 import ContractAssets from 'src/components/Contracts/ContractAssets.vue'
+const editingAsset = ref(null)
 const open = ref(false),
   scenario = ref('redes'),
   rows = ref([]),
   result = ref('')
-const network = (id, name, ticker, allocationPercent) => ({
-  networkId: id,
-  name,
-  ticker,
-  allocationPercent,
-  asset: {
-    id: ticker + '-' + id,
-    assetType: 'Crypto',
-    name: ticker,
-    ticker,
-    currencyCode: ticker,
-    network: { id, name },
-  },
+function openNew() {
+  editingAsset.value = null
+  open.value = true
+}
+function openEdit(asset) {
+  editingAsset.value = asset
+  open.value = true
+}
+const network = (id, name, position, allocation) => ({
+  network: { id, name },
+  position,
+  allocation,
 })
-const coins = [
+const coins = catalogCryptoAssets([
   {
     id: 'usdt',
-    name: 'Tether',
-    label: 'Tether · USDT',
-    currencyCode: 'USDT',
+    assetType: 'Crypto',
+    name: 'Tether USDt',
+    ticker: 'USDT',
+    tokenCode: 'USDT',
+    network: { id: 'tron', name: 'Tron Mainnet' },
     networks: [
-      network('bsc', 'BNB Smart Chain', 'USDT', 5.3),
-      network('eth', 'Ethereum Mainnet', 'USDT', 37.4),
-      network('tron', 'Tron Mainnet', 'USDT', 53.1),
-      network('other', 'Outra rede', 'USDT', 4.2),
+      network('tron', 'Tron Mainnet', 1, 0.53055051),
+      network('eth', 'Ethereum', 2, 0.37366936),
+      network('bsc', 'BNB Smart Chain', 3, 0.05340858),
     ],
   },
   {
     id: 'btc',
+    assetType: 'Crypto',
     name: 'Bitcoin',
-    label: 'Bitcoin · BTC',
-    currencyCode: 'BTC',
-    networks: [
-      network('bitcoin', 'Bitcoin Mainnet', 'BTC', 88),
-      network('eth', 'Ethereum Mainnet', 'WBTC', 6),
-      network('bsc', 'BNB Smart Chain', 'BTCB', 6),
-    ],
+    ticker: 'BTC',
+    tokenCode: 'BTC',
+    network: { id: 'bitcoin', name: 'Bitcoin' },
+    networks: [network('bitcoin', 'Bitcoin', 1, null)],
   },
-]
+])
 const read = async () => ({
   data: [{ id: 'b3', name: 'B3', isActive: true, defaultCurrency: { isoCode: 'BRL' } }],
 })

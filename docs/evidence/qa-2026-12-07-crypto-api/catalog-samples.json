@@ -1,0 +1,179 @@
+{
+  "USDT": [
+    {
+      "id": "f171f299-748d-a732-465d-81b25f4245e8",
+      "assetType": "Crypto",
+      "market": null,
+      "network": {
+        "id": "1088717c-9869-f119-9725-0691bbfcd33b",
+        "code": "TRON",
+        "name": "Tron Mainnet"
+      },
+      "name": "Tether USDt",
+      "ticker": "USDT",
+      "currency": null,
+      "tokenCode": "USDT",
+      "createdAtUtc": "2026-12-07T13:35:32.793322+00:00",
+      "updatedAtUtc": null,
+      "networks": [
+        {
+          "network": {
+            "id": "1088717c-9869-f119-9725-0691bbfcd33b",
+            "code": "TRON",
+            "name": "Tron Mainnet"
+          },
+          "position": 1,
+          "allocation": 0.53055051,
+          "contractAddress": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+        },
+        {
+          "network": {
+            "id": "ec759fb7-3b7e-48e7-a055-76861f765d7f",
+            "code": "ETHEREUM",
+            "name": "Ethereum"
+          },
+          "position": 2,
+          "allocation": 0.37366936,
+          "contractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "network": {
+            "id": "ed8889ea-e940-684b-799d-a625b15e5989",
+            "code": "BNB_SMART_CHAIN",
+            "name": "BNB Smart Chain"
+          },
+          "position": 3,
+          "allocation": 0.05340858,
+          "contractAddress": "0x55d398326f99059ff775485246999027b3197955"
+        }
+      ]
+    }
+  ],
+  "WBTC": [
+    {
+      "id": "5a1c911a-21f8-6fa5-70b2-bde743c9edc0",
+      "assetType": "Crypto",
+      "market": null,
+      "network": {
+        "id": "ec759fb7-3b7e-48e7-a055-76861f765d7f",
+        "code": "ETHEREUM",
+        "name": "Ethereum"
+      },
+      "name": "Wrapped Bitcoin",
+      "ticker": "WBTC",
+      "currency": null,
+      "tokenCode": "WBTC",
+      "createdAtUtc": "2026-12-07T13:35:32.793322+00:00",
+      "updatedAtUtc": null,
+      "networks": [
+        {
+          "network": {
+            "id": "ec759fb7-3b7e-48e7-a055-76861f765d7f",
+            "code": "ETHEREUM",
+            "name": "Ethereum"
+          },
+          "position": 1,
+          "allocation": null,
+          "contractAddress": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+        }
+      ]
+    }
+  ],
+  "BTCB": [
+    {
+      "id": "194a0fb9-c573-9d2d-0915-9741d4264a41",
+      "assetType": "Crypto",
+      "market": null,
+      "network": {
+        "id": "ed8889ea-e940-684b-799d-a625b15e5989",
+        "code": "BNB_SMART_CHAIN",
+        "name": "BNB Smart Chain"
+      },
+      "name": "Bitcoin BEP2",
+      "ticker": "BTCB",
+      "currency": null,
+      "tokenCode": "BTCB",
+      "createdAtUtc": "2026-12-07T13:35:32.793322+00:00",
+      "updatedAtUtc": null,
+      "networks": [
+        {
+          "network": {
+            "id": "ed8889ea-e940-684b-799d-a625b15e5989",
+            "code": "BNB_SMART_CHAIN",
+            "name": "BNB Smart Chain"
+          },
+          "position": 1,
+          "allocation": null,
+          "contractAddress": "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c"
+        }
+      ]
+    }
+  ],
+  "M&M": [
+    {
+      "id": "2a436e50-0d15-fcd2-5357-d9cea3e986e3",
+      "assetType": "ExchangeTraded",
+      "market": {
+        "id": "edd05c1b-cd54-c8db-a1d6-d7a22f726fc1",
+        "code": "NSE",
+        "name": "NSE"
+      },
+      "network": null,
+      "name": "Mahindra & Mahindra Limited",
+      "ticker": "M&M",
+      "currency": {
+        "id": "10fa6e7f-3f8e-4bf5-84d7-43b8e5669591",
+        "isoCode": "INR",
+        "name": "Rupia indiana"
+      },
+      "tokenCode": null,
+      "createdAtUtc": "2026-12-07T13:35:35.181105+00:00",
+      "updatedAtUtc": null,
+      "networks": []
+    },
+    {
+      "id": "fb5c0ca9-0b8b-7834-1c4a-7fb9276b8c7f",
+      "assetType": "ExchangeTraded",
+      "market": {
+        "id": "edd05c1b-cd54-c8db-a1d6-d7a22f726fc1",
+        "code": "NSE",
+        "name": "NSE"
+      },
+      "network": null,
+      "name": "Mahindra & Mahindra Financial Services Limited",
+      "ticker": "M&MFIN",
+      "currency": {
+        "id": "10fa6e7f-3f8e-4bf5-84d7-43b8e5669591",
+        "isoCode": "INR",
+        "name": "Rupia indiana"
+      },
+      "tokenCode": null,
+      "createdAtUtc": "2026-12-07T13:35:35.181105+00:00",
+      "updatedAtUtc": null,
+      "networks": []
+    }
+  ],
+  "PE&OLES": [
+    {
+      "id": "596dbec0-97ed-722d-dcc8-6a23fa7aad56",
+      "assetType": "ExchangeTraded",
+      "market": {
+        "id": "471de788-3adb-d620-c9aa-012276f1e06a",
+        "code": "BMV",
+        "name": "México"
+      },
+      "network": null,
+      "name": "Industrias Peñoles, S.A.B. de C.V.",
+      "ticker": "PE&OLES",
+      "currency": {
+        "id": "f925327e-6ae3-4464-8367-99fc150db660",
+        "isoCode": "MXN",
+        "name": "Peso mexicano"
+      },
+      "tokenCode": null,
+      "createdAtUtc": "2026-12-07T13:35:35.181105+00:00",
+      "updatedAtUtc": null,
+      "networks": []
+    }
+  ]
+}

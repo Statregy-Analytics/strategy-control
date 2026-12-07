@@ -395,7 +395,7 @@
                   no-caps
                   label="Adicionar Ativo"
                   :disable="!draft"
-                  @click="assetOpen = true"
+                  @click="openAsset()"
                   ><img src="/icons/contracts/plus.svg" alt="" /></q-btn
                 ><q-btn outline no-caps label="Importar Excel" disable
                   ><img src="/icons/contracts/import.svg" alt="" /><q-tooltip
@@ -415,7 +415,11 @@
                 :key="asset.assetId || asset.id"
                 class="contract-asset-line"
               >
-                <span>{{ asset.ticker }} · {{ asset.name }}</span
+                <span
+                  >{{ asset.ticker }} · {{ asset.name
+                  }}<template v-if="asset.assetType === 'Crypto'">
+                    &middot; {{ contractAssetVenue(asset) }}</template
+                  ></span
                 ><q-btn
                   flat
                   round
@@ -441,7 +445,8 @@
                 editing
                 :busy="busy"
                 @retry="loadAssets"
-                @add="assetOpen = true"
+                @add="openAsset()"
+                @edit="openAsset"
                 @remove="unlinkAsset"
             /></contract-panel>
             <contract-panel
@@ -983,6 +988,7 @@
       v-if="assetOpen"
       :busy="busy"
       :submit="addAsset"
+      :asset="assetEditing"
       @close="assetOpen = false"
     />
     <q-dialog v-model="documentOpen" :persistent="busy"
@@ -1076,6 +1082,11 @@ import {
 } from 'src/services/contractParticipantEntry'
 import { walletCapitalTotal } from 'src/services/contractWalletCapital'
 import { contractPercentageLabel } from 'src/services/contractDistribution'
+import {
+  contractAssetSelection,
+  contractAssetVenue,
+  stageContractAsset,
+} from 'src/services/eligibleCryptoModel'
 import { contractMovements } from 'src/services/contractMovements'
 import { contractTermOptions, contractEndDate } from 'src/services/financeModels'
 import { auditAction, auditField, auditValue } from 'src/services/auditModel'
@@ -1137,6 +1148,7 @@ const termOptions = contractTermOptions,
   currencyCode = ref('BRL'),
   clientOpen = ref(false),
   assetOpen = ref(false),
+  assetEditing = ref(null),
   documentOpen = ref(false),
   selectedClient = ref(null),
   selectedClientData = ref(null),
@@ -1560,21 +1572,32 @@ async function includeParticipant(input) {
 function removeClient(key) {
   form.value.clientAllocations = form.value.clientAllocations.filter((p) => p.clientId !== key)
 }
+function openAsset(asset = null) {
+  assetEditing.value = asset
+  assetOpen.value = true
+}
 async function addAsset(a) {
   if (!a?.id || busy.value) return false
+  if (assetEditing.value?.contractAssetId) {
+    const saved = await writeSection(
+      'patch',
+      `assets/${assetEditing.value.contractAssetId}`,
+      { networkId: (a.selectedNetwork || a.network)?.id },
+      loadAssets,
+    )
+    if (saved) {
+      assetOpen.value = false
+      assetEditing.value = null
+    }
+    return saved
+  }
   if (editing.value && draft.value) {
-    if (!stagedAssets.value.some((x) => (x.assetId || x.id) === a.id)) {
-      stagedAssets.value.push(a)
+    const next = stageContractAsset(stagedAssets.value, a)
+    if (next !== stagedAssets.value) {
+      stagedAssets.value = next
       assetsChanged.value = true
     }
-  } else if (
-    !(await writeSection(
-      'post',
-      'assets',
-      { presetSetId: null, assetIds: [a.id], assets: null },
-      loadAssets,
-    ))
-  )
+  } else if (!(await writeSection('post', 'assets', contractAssetSelection([a]), loadAssets)))
     return
   assetOpen.value = false
   return true

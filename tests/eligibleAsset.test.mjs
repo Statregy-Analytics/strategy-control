@@ -38,3 +38,25 @@ test('CT06 reuses an identical asset without mutating the shared catalog', () =>
   assert.throws(() => existingEligibleAsset([asset], { ...payload, currencyId: 'other' }))
   assert.equal(existingEligibleAsset([asset], { ...payload, ticker: 'OTHER' }), null)
 })
+
+test('tickers preserve special characters and diacritics of non-ASCII alphabets', () => {
+  for (const ticker of ['M&M', 'PE&OLES', '$MOG', '中文', 'Å', 'Ω']) {
+    const payload = eligibleAssetPayload({ ...form, ticker }, markets, currencies)
+    assert.equal(payload.ticker, ticker)
+  }
+  const stored = {
+    id: 'unicode',
+    assetType: 'ExchangeTraded',
+    market: { id: 'market' },
+    ticker: 'Å',
+    name: form.name,
+    currency: { id: 'currency' },
+  }
+  assert.equal(
+    existingEligibleAsset(
+      [stored],
+      eligibleAssetPayload({ ...form, ticker: 'A' }, markets, currencies),
+    ),
+    null,
+  )
+})

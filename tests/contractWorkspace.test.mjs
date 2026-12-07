@@ -77,6 +77,7 @@ async function setup({
     return { id: record.id }
   }
   const modules = {
+    'src/services/eligibleCryptoModel': await import('../src/services/eligibleCryptoModel.js'),
     'src/services/contractValidation': contractValidation,
     vue,
     'src/services/contractDistribution': { distributionState },
@@ -380,7 +381,6 @@ test('field-specific API failure uses localized card guidance without a stale te
   h.dispose()
 })
 
-
 test('draft writes keep staged file references and a selected market set with the existing draft ID', async () => {
   const h = await setup({ existing: true })
   fill(h)
@@ -391,5 +391,26 @@ test('draft writes keep staged file references and a selected market set with th
   assert.equal(h.writes[0].method, 'put')
   assert.equal(h.writes[0].payload.assetUniverse.marketSetId, 'market-set')
   assert.deepEqual(h.writes[0].payload.files, files)
+  h.dispose()
+})
+
+test('draft creation and updates serialize the selected crypto network instead of reverting to its main network', async () => {
+  const h = await setup({ existing: true })
+  fill(h)
+  h.stagedAssets.value = [
+    {
+      assetId: 'usdt',
+      assetType: 'Crypto',
+      network: { id: 'tron' },
+      selectedNetwork: { id: 'eth' },
+    },
+    { id: 'stock', assetType: 'ExchangeTraded' },
+  ]
+  h.assetsChanged.value = true
+  assert.equal(await h.save(false), true)
+  assert.deepEqual(h.writes[0].payload.assetUniverse.assetIds, ['usdt', 'stock'])
+  assert.deepEqual(h.writes[0].payload.assetUniverse.assetNetworks, [
+    { assetId: 'usdt', networkId: 'eth' },
+  ])
   h.dispose()
 })

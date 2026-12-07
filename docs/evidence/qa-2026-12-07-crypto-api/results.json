@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-07",
+  "newAccountsCreated": false,
+  "newContractsCreated": false,
+  "sharedCatalogMutated": false,
+  "references": [
+    "2627:347"
+  ],
+  "catalogAudit": {
+    "cryptoCount": 501,
+    "networkCount": 132,
+    "stockCountIncludingPreexisting": 43045,
+    "maxNetworksPerCrypto": 3,
+    "knownSecondaryBelowFivePercent": 0,
+    "primaryAllocationOmitted": 26,
+    "btcVariantsGrouped": false,
+    "cryptoResponseSha256": "b02dfcee8d87a8a7f087242fae1575ac3fd320d329f3047b6860f5bfaefaac58"
+  },
+  "httpTest": {
+    "uiDraftSavedEthereum": true,
+    "networkPreservedOnSecondSave": true,
+    "patchSelectedBNB": true,
+    "csvSelectedNetwork": true,
+    "postExplicitEthereum": true,
+    "originalEmptyUniverseRestored": true,
+    "otherFieldChanges": {}
+  },
+  "browserLocal": [
+    "real 501-asset catalog and three USDT networks",
+    "draft UI stored Ethereum with assetNetworks; reloaded and preserved",
+    "save same draft again preserved selectedNetwork",
+    "existing pencil opens CT06.1 controls with current network in controlled scenario",
+    "unchanged save disabled, network changed and row updated, reopened with current choice, canceled"
+  ],
+  "limits": [
+    "PATCH transport verified by API; existing-pencil interface exercised with controlled local data, not a finalized real contract",
+    "No new finalized contract or financial operations",
+    "OneDrive shared crypto folder listed 30 spreadsheets; consolidated file not found there",
+    "No mobile breakpoint or complete spreadsheet-import audit performed"
+  ],
+  "backendRemaining": [
+    "BTC/WBTC/BTCB still separate records without grouping/association in HTTP responses"
+  ],
+  "checks": {
+    "rootTests": 526,
+    "cleanSnapshotTests": "pending",
+    "lint": "passed",
+    "build": "pending final snapshot",
+    "securityAudit": "passed"
+  },
+  "publication": "pending"
+}

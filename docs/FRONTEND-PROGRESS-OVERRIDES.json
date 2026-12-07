@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "method": "Estados de implementação atualizados apenas onde existe evidência específica; done significa front pronto, não ausência de dependência HTTP. validation é implementação existente que precisa revalidação/comparação. adjustment inclui completar/corrigir código e não significa necessariamente uma tela do zero.",
   "items": {
     "4:25513": {
@@ -1140,8 +1140,8 @@
       "blockers": [
         "backend"
       ],
-      "reason": "CT06.1 implementado e testado localmente; API vigente ainda não agrupa redes/percentuais/versões. Consultar relatório para limites.",
-      "evidence": "docs/evidence/qa-2026-12-06-phone-crypto/results.json"
+      "reason": "07/12: networks/position/allocation integrados; assetNetworks no rascunho/POST e PATCH de rede. UI de rascunho persistiu seleção; PATCH/GET/CSV e restauração passaram. Lápis validado controlado local. Resta relação BTC/WBTC/BTCB e confirmação da fonte de alocação pelo QA/backend.",
+      "evidence": "docs/evidence/qa-2026-12-07-crypto-api/results.json"
     }
   },
   "validationNotes": [

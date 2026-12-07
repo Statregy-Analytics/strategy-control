@@ -52,11 +52,17 @@
         <template #body-cell-actions="s"
           ><q-td :props="s"
             ><div v-if="editing" class="asset-actions">
-              <q-btn flat dense disable aria-label="Editar ativo"
-                ><img src="/icons/contracts/debt-pen.svg" alt="" /><q-tooltip
-                  >A edição do vínculo aguarda suporte específico; o catálogo é
-                  compartilhado.</q-tooltip
-                ></q-btn
+              <q-btn
+                flat
+                dense
+                :disable="busy || s.row.assetType !== 'Crypto'"
+                aria-label="Editar ativo"
+                @click="$emit('edit', s.row)"
+                ><img src="/icons/contracts/debt-pen.svg" alt="" /><q-tooltip>{{
+                  s.row.assetType === 'Crypto'
+                    ? 'Alterar a rede deste criptoativo.'
+                    : 'A edição do catálogo compartilhado ainda não está disponível.'
+                }}</q-tooltip></q-btn
               ><q-btn
                 flat
                 dense
@@ -99,7 +105,7 @@ const props = defineProps({
   busy: Boolean,
   composition: { type: Object, default: () => ({}) },
 })
-defineEmits(['add', 'remove', 'retry', 'update:composition'])
+defineEmits(['edit', 'add', 'remove', 'retry', 'update:composition'])
 const items = computed(() => props.state.data?.items || [])
 const markets = computed(
   () => new Set(items.value.map((a) => a.market?.id || a.network?.id).filter(Boolean)).size,

@@ -1,28 +1,35 @@
-// UI model: each network option must point to its own catalog asset record.
-// The legacy HTTP catalog provides a single network per asset; do not infer grouping/ranks.
-export function legacyCryptoCatalog(assets, networks) {
-  const active = new Map(networks.filter((n) => n.isActive !== false).map((n) => [n.id, n]))
+// Translate HTTP catalog records into the existing CT06.1 controls.
+// Modern API choices share one asset ID and persist the chosen network explicitly.
+export function catalogCryptoAssets(assets, networks = []) {
+  const known = new Map(networks.map((n) => [n.id, n]))
   return assets
     .filter((a) => a.assetType === 'Crypto')
-    .map((asset) => ({
-      id: asset.id,
-      name: asset.name,
-      ticker: asset.ticker || asset.tokenCode,
-      label: [asset.name, asset.ticker || asset.tokenCode].filter(Boolean).join(' · '),
-      currencyCode: asset.currency?.isoCode || asset.tokenCode || '',
-      networks:
-        asset.network?.id && active.has(asset.network.id)
-          ? [
-              {
-                networkId: asset.network.id,
-                name: active.get(asset.network.id).name,
-                ticker: asset.ticker || asset.tokenCode,
-                asset,
-              },
-            ]
-          : [],
-    }))
+    .map((asset) => {
+      const modern = Array.isArray(asset.networks) && asset.networks.length > 0
+      const rows = modern ? asset.networks : asset.network?.id ? [{ network: asset.network }] : []
+      const id = asset.assetId || asset.id
+      return {
+        id,
+        name: asset.name,
+        ticker: asset.ticker || asset.tokenCode,
+        label: [asset.name, asset.ticker || asset.tokenCode].filter(Boolean).join(' · '),
+        currencyCode: asset.currency?.isoCode || asset.currencyCode || asset.tokenCode || '',
+        networks: rows
+          .filter((r) => r.network?.id && known.get(r.network.id)?.isActive !== false)
+          .map((r) => ({
+            networkId: r.network.id,
+            network: r.network,
+            name: known.get(r.network.id)?.name || r.network.name || r.network.code,
+            position: modern ? Number(r.position) : undefined,
+            allocationPercent: r.allocation == null ? null : Number(r.allocation) * 100,
+            ticker: asset.ticker || asset.tokenCode,
+            asset: { ...asset, id },
+          })),
+      }
+    })
 }
+// Compatibility for the previous single-network response, used in old fixtures too.
+export const legacyCryptoCatalog = catalogCryptoAssets
 export function eligibleCryptoNetworks(coin) {
   const rows = (coin?.networks || []).filter((n) => n.networkId && n.isActive !== false)
   const validAllocation = (n) =>
@@ -30,20 +37,29 @@ export function eligibleCryptoNetworks(coin) {
     Number.isFinite(n.allocationPercent) &&
     n.allocationPercent >= 0 &&
     n.allocationPercent <= 100
-  if (rows.length === 1 && !validAllocation(rows[0])) return [{ ...rows[0], label: rows[0].name }]
-  const ranked = rows
-    .filter(validAllocation)
-    .sort((a, b) => b.allocationPercent - a.allocationPercent)
+  const ordered =
+    rows.length > 0 && rows.every((n) => Number.isInteger(n.position) && n.position > 0)
+  if (!ordered && rows.length === 1 && !validAllocation(rows[0]))
+    return [{ ...rows[0], label: rows[0].name }]
+  const ranked = ordered
+    ? [...rows].sort((a, b) => a.position - b.position)
+    : rows.filter(validAllocation).sort((a, b) => b.allocationPercent - a.allocationPercent)
   return ranked
-    .filter((n, i) => i === 0 || n.allocationPercent >= 5)
+    .filter(
+      (n, i) =>
+        i === 0 ||
+        (ordered && n.allocationPercent == null) ||
+        (validAllocation(n) && n.allocationPercent >= 5),
+    )
     .slice(0, 3)
     .map((n, i) => ({
       ...n,
       isPrimary: i === 0,
       label: n.name + (i === 0 ? ' · Principal' : ''),
-      allocationLabel:
-        new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(n.allocationPercent) +
-        '%',
+      allocationLabel: validAllocation(n)
+        ? new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(n.allocationPercent) +
+          '%'
+        : undefined,
     }))
 }
 export function cryptoLinkAsset(coin, networkId) {
@@ -51,12 +67,44 @@ export function cryptoLinkAsset(coin, networkId) {
   if (
     !choice?.asset?.id ||
     choice.asset.assetType !== 'Crypto' ||
-    choice.asset.network?.id !== networkId
+    (choice.network?.id || choice.asset.network?.id) !== networkId
   )
     throw Error('O catálogo ainda não disponibiliza este ativo na rede escolhida.')
-  return choice.asset
+  const network = choice.network || choice.asset.network
+  return {
+    ...choice.asset,
+    selectedNetwork: network,
+    network,
+    ticker: choice.ticker || choice.asset.ticker,
+  }
 }
 export const contractAssetVenue = (asset) =>
   asset.assetType === 'Crypto'
-    ? asset.network?.name || asset.network?.code || '—'
+    ? asset.selectedNetwork?.name ||
+      asset.selectedNetwork?.code ||
+      asset.network?.name ||
+      asset.network?.code ||
+      '—'
     : asset.market?.code || asset.market?.name || '—'
+export function contractAssetSelection(assets, marketSetId = null) {
+  const assetIds = [...new Set(assets.map((a) => a.assetId || a.id).filter(Boolean))]
+  const assetNetworks = assets
+    .filter((a) => a.assetType === 'Crypto')
+    .map((a) => ({ assetId: a.assetId || a.id, networkId: (a.selectedNetwork || a.network)?.id }))
+    .filter((a) => a.assetId && a.networkId)
+  return {
+    presetSetId: null,
+    marketSetId,
+    assetIds,
+    assets: null,
+    ...(assetNetworks.length ? { assetNetworks } : {}),
+  }
+}
+
+export function stageContractAsset(rows, asset) {
+  const id = asset.assetId || asset.id
+  const index = rows.findIndex((row) => (row.assetId || row.id) === id)
+  if (index === -1) return [...rows, asset]
+  if (asset.assetType !== 'Crypto') return rows
+  return rows.map((row, i) => (i === index ? { ...row, ...asset } : row))
+}

@@ -124,3 +124,44 @@ test('empty catalog never enables save; stale response after disposal cannot pop
   await tick()
   assert.equal(u.m.cryptos.state.data, null)
 })
+
+test('editing a contract network resumes selectedNetwork, locks unchanged save and never reloads the shared catalog', async () => {
+  const asset = {
+    assetId: 'usdt',
+    contractAssetId: 'link',
+    assetType: 'Crypto',
+    name: 'Tether',
+    ticker: 'USDT',
+    tokenCode: 'USDT',
+    network: { id: 'tron', name: 'Tron' },
+    selectedNetwork: { id: 'eth', name: 'Ethereum' },
+    networks: [
+      { network: { id: 'tron', name: 'Tron' }, position: 1, allocation: 0.53 },
+      { network: { id: 'eth', name: 'Ethereum' }, position: 2, allocation: 0.37 },
+    ],
+  }
+  const sent = []
+  const t = await setup({
+    asset,
+    readCryptoCatalog: () => {
+      throw Error('should not fetch full catalog')
+    },
+    submit: async (a) => {
+      sent.push(a)
+      return true
+    },
+  })
+  await tick()
+  assert.equal(t.m.form.value.assetType, 'Crypto')
+  assert.equal(t.m.form.value.networkId, 'eth')
+  assert.equal(t.m.canSave.value, false)
+  t.m.selectType('ExchangeTraded')
+  assert.equal(t.m.form.value.assetType, 'Crypto')
+  t.m.form.value.networkId = 'tron'
+  await nextTick()
+  assert.equal(t.m.canSave.value, true)
+  await t.m.save()
+  assert.equal(sent[0].id, 'usdt')
+  assert.equal(sent[0].selectedNetwork.id, 'tron')
+  t.dispose()
+})

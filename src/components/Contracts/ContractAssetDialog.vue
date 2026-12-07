@@ -5,7 +5,7 @@
     @update:model-value="!$event && !saving && !busy && $emit('close')"
     ><q-card class="contract-asset-dialog" :class="{ 'contract-asset-dialog--crypto': cryptoMode }">
       <header>
-        <h2>Adicionar Ativo Elegível</h2>
+        <h2>{{ asset ? 'Editar Ativo Elegível' : 'Adicionar Ativo Elegível' }}</h2>
         <q-btn
           flat
           round
@@ -36,7 +36,7 @@
             type="button"
             role="radio"
             :aria-checked="!cryptoMode"
-            :disabled="saving || busy"
+            :disabled="saving || busy || !!asset"
             class="asset-type"
             @click="selectType('ExchangeTraded')"
           >
@@ -47,7 +47,7 @@
             type="button"
             role="radio"
             :aria-checked="cryptoMode"
-            :disabled="saving || busy"
+            :disabled="saving || busy || !!asset"
             class="asset-type"
             @click="selectType('Crypto')"
           >
@@ -67,6 +67,7 @@
               option-label="label"
               aria-label="Criptoativo *"
               placeholder="Selecione o criptoativo"
+              :readonly="!!asset"
               dropdown-icon="img:/icons/contracts/ct06-crypto/chevron.svg"
               :disable="saving || busy"
           /></label-form>
@@ -91,7 +92,9 @@
                     ><div class="crypto-network-line">
                       <span>{{ scope.opt.name }}</span
                       ><small v-if="scope.opt.isPrimary"
-                        >Principal · {{ scope.opt.allocationLabel }}</small
+                        >Principal<template v-if="scope.opt.allocationLabel">
+                          · {{ scope.opt.allocationLabel }}</template
+                        ></small
                       ><small v-else-if="scope.opt.allocationLabel">{{
                         scope.opt.allocationLabel
                       }}</small>
@@ -201,11 +204,16 @@ import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { readCurrentPages } from 'src/services/requestContext'
 import { getPreferenceCatalog } from 'src/services/customerService'
 import { financeGet, financeWrite } from 'src/services/financeService'
-import { eligibleCryptoNetworks, cryptoLinkAsset } from 'src/services/eligibleCryptoModel'
+import {
+  eligibleCryptoNetworks,
+  cryptoLinkAsset,
+  catalogCryptoAssets,
+} from 'src/services/eligibleCryptoModel'
 import { readEligibleCryptoCatalog } from 'src/services/eligibleCryptoCatalog'
 import { eligibleAssetPayload, existingEligibleAsset } from 'src/services/eligibleAssetModel'
 const props = defineProps({
   busy: Boolean,
+  asset: { type: Object, default: null },
   submit: { type: Function, required: true },
   read: { type: Function, default: financeGet },
   readCurrencies: { type: Function, default: getPreferenceCatalog },
@@ -218,13 +226,13 @@ const markets = useFinanceResource(),
   saving = ref(false),
   error = ref(''),
   form = ref({
-    assetType: 'ExchangeTraded',
+    assetType: props.asset?.assetType === 'Crypto' ? 'Crypto' : 'ExchangeTraded',
     marketId: null,
     name: '',
     ticker: '',
     currency: '',
-    cryptoId: null,
-    networkId: null,
+    cryptoId: props.asset?.assetId || props.asset?.id || null,
+    networkId: props.asset?.selectedNetwork?.id || props.asset?.network?.id || null,
   })
 let active = true,
   created = null,
@@ -241,6 +249,8 @@ const canSave = computed(() =>
   cryptoMode.value
     ? Boolean(
         selectedNetwork.value?.asset?.id &&
+        (!props.asset ||
+          form.value.networkId !== (props.asset.selectedNetwork || props.asset.network)?.id) &&
         (selectedNetwork.value.currencyCode || selectedCrypto.value?.currencyCode),
       )
     : Boolean(
@@ -250,15 +260,23 @@ const canSave = computed(() =>
         form.value.currency.trim(),
       ),
 )
-const loadCryptos = () => cryptos.load(() => props.readCryptoCatalog(props.read, () => active))
+const loadCryptos = () =>
+  cryptos.load(() =>
+    props.asset
+      ? catalogCryptoAssets([props.asset])
+      : props.readCryptoCatalog(props.read, () => active),
+  )
 function selectType(type) {
-  if (saving.value || props.busy) return
+  if (saving.value || props.busy || props.asset) return
   form.value.assetType = type
   error.value = ''
   if (type === 'Crypto' && !cryptos.state.data) loadCryptos()
 }
 watch(selectedCrypto, () => {
-  form.value.networkId = networkOptions.value[0]?.networkId || null
+  const previous = props.asset && (props.asset.selectedNetwork || props.asset.network)?.id
+  form.value.networkId = networkOptions.value.some((n) => n.networkId === previous)
+    ? previous
+    : networkOptions.value[0]?.networkId || null
 })
 const marketOptions = computed(() =>
   (markets.state.data || [])
@@ -285,7 +303,7 @@ watch(
   },
 )
 async function save() {
-  if (saving.value || props.busy) return
+  if (saving.value || props.busy || (props.asset && !canSave.value)) return
   error.value = ''
   if (cryptoMode.value) {
     saving.value = true
@@ -348,8 +366,11 @@ async function save() {
 }
 onBeforeRouteLeave(() => !saving.value)
 onBeforeRouteUpdate(() => !saving.value)
-loadMarkets()
-loadCurrencies()
+if (props.asset?.assetType === 'Crypto') loadCryptos()
+else {
+  loadMarkets()
+  loadCurrencies()
+}
 onScopeDispose(() => {
   active = false
   markets.reset()

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "baseline": "docs/evidence/qa-2026-11-16-inventory/classification.json",
   "additions": "docs/FRONTEND-PROGRESS-ADDITIONS.json",
   "excludedByReview": [
@@ -7271,9 +7271,10 @@
         "src/services/eligibleCryptoModel.js"
       ],
       "link": "[2627:347](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2627-347)",
-      "reason": "CT06.1 implementado e testado localmente; API vigente ainda não agrupa redes/percentuais/versões. Consultar relatório para limites.",
+      "reason": "07/12: networks/position/allocation integrados; assetNetworks no rascunho/POST e PATCH de rede. UI de rascunho persistiu seleção; PATCH/GET/CSV e restauração passaram. Lápis validado controlado local. Resta relação BTC/WBTC/BTCB e confirmação da fonte de alocação pelo QA/backend.",
       "evidence": [
-        "docs/evidence/qa-2026-12-06-phone-crypto/results.json"
+        "docs/evidence/qa-2026-12-06-phone-crypto/results.json",
+        "docs/evidence/qa-2026-12-07-crypto-api/results.json"
       ],
       "category": "Bloqueio backend"
     }

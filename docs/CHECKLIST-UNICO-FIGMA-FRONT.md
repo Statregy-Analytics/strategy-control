@@ -1,3 +1,7 @@
+## Redes dos criptoativos — atualização de07/12/2026
+
+[Integração, testes e limites](QA-2026-12-07-CRIPTO-REDES-API.md). Novos networks/assetNetworks/selectedNetwork/PATCH integrados nos controles existentes. USDT/Ethereum salvo e retomado na UI local, PATCH BNB e CSV comprovados na API; vínculo temporário removido e rascunho restaurado. Lápis de edição conferido em cenário controlado. Permanecem associação BTC/WBTC/BTCB e confirmação da planilha consolidada, que não foi localizada entre os30 arquivos da pasta compartilhada. Nenhuma nova conta/contrato nem campos/ações extras. Publicação registrada no relatório. Panorama293/292/1/0, implementação100%, prontos99,7%; sem homologação global.
+
 ## Celular e CT06.1 — 06/12/2026
 
 [Correções, testes locais e limites](QA-2026-12-06-CELULAR-CRIPTO.md). Nenhuma nova conta criada. Seletor internacional do celular e modal de redes cripto implementados conforme referências recuperadas. Grupo de redes/alocação/versões aguarda catálogo do backend; sem valores presumidos. Publicados Admin87ae1e5/Cliente b862d3d, hashes conferidos e revisão de leitura no navegador publicado aprovada. Snapshot limpo501 testes Admin/618 Cliente; lint/build/auditoria aprovados. Cadastro real e gravação HTTP cripto não retestados; breakpoint móvel não validado no IAB. Panorama293/292/1/0, implementação100%, prontos99,7%.
@@ -281,7 +285,7 @@ Atualização: 18/11/2026. Este é o índice desta revisão ampla. Evidências a
 <!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em 2026-12-06. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
+Atualizado em 2026-12-07. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
 
 | Situação | Quantidade |
 | --- | ---: |

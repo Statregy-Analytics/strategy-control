@@ -1,3 +1,4 @@
+import { contractAssetSelection } from 'src/services/eligibleCryptoModel'
 import { contractApiIssues } from 'src/services/contractValidation'
 import { compositionPayload } from 'src/services/contractComposition'
 import { ref, computed, watch, onScopeDispose } from 'vue'
@@ -298,12 +299,10 @@ export function useContractWorkspace(props, emit, notify) {
       payload.strategicComposition = compositionPayload(form.value.strategicComposition)
       if (draft.value && draftFiles.length) payload.files = draftFiles
       if (draft.value && assetsChanged.value)
-        payload.assetUniverse = {
-          presetSetId: null,
-          marketSetId: form.value.marketSetId || null,
-          assetIds: stagedAssets.value.map((a) => a.assetId || a.id),
-          assets: null,
-        }
+        payload.assetUniverse = contractAssetSelection(
+          stagedAssets.value,
+          form.value.marketSetId || null,
+        )
     } catch (e) {
       error.value = e.message
       return false

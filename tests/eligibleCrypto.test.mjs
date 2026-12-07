@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  catalogCryptoAssets,
+  stageContractAsset,
+  contractAssetSelection,
   legacyCryptoCatalog,
   eligibleCryptoNetworks,
   cryptoLinkAsset,
@@ -54,7 +57,7 @@ test('legacy catalog preserves single networks without manufacturing allocations
   const options = eligibleCryptoNetworks(list[0])
   assert.equal(options[0].allocationLabel, undefined)
   assert.equal(options[0].isPrimary, undefined)
-  assert.equal(cryptoLinkAsset(list[0], 'bitcoin'), asset)
+  assert.equal(cryptoLinkAsset(list[0], 'bitcoin').id, asset.id)
   assert.equal(
     legacyCryptoCatalog([asset], [{ id: 'bitcoin', isActive: false }])[0].networks.length,
     0,
@@ -70,4 +73,84 @@ test('crypto lists network instead of exchange; exchange presentation unchanged'
     'Tron Mainnet',
   )
   assert.equal(contractAssetVenue({ assetType: 'ExchangeTraded', market: { code: 'B3' } }), 'B3')
+})
+
+test('modern catalog converts allocation fractions, preserves API rank and links one asset ID with an explicit network', () => {
+  const asset = {
+    id: 'usdt',
+    assetType: 'Crypto',
+    name: 'Tether',
+    ticker: 'USDT',
+    tokenCode: 'USDT',
+    network: { id: 'tron' },
+    networks: [
+      { network: { id: 'eth', name: 'Ethereum' }, position: 2, allocation: 0.37366936 },
+      { network: { id: 'tron', name: 'Tron Mainnet' }, position: 1, allocation: 0.53055051 },
+      { network: { id: 'bsc', name: 'BNB' }, position: 3, allocation: 0.05340858 },
+    ],
+  }
+  const [coin] = catalogCryptoAssets([asset])
+  const rows = eligibleCryptoNetworks(coin)
+  assert.deepEqual(
+    rows.map((n) => n.networkId),
+    ['tron', 'eth', 'bsc'],
+  )
+  assert.equal(rows[0].allocationLabel, '53,1%')
+  assert.equal(rows[0].isPrimary, true)
+  const selected = cryptoLinkAsset(coin, 'eth')
+  assert.equal(selected.id, 'usdt')
+  assert.equal(selected.selectedNetwork.id, 'eth')
+  assert.equal(selected.network.id, 'eth')
+  assert.deepEqual(contractAssetSelection([selected]), {
+    presetSetId: null,
+    marketSetId: null,
+    assetIds: ['usdt'],
+    assets: null,
+    assetNetworks: [{ assetId: 'usdt', networkId: 'eth' }],
+  })
+})
+test('null allocation never becomes zero or a fabricated percentage; current selectedNetwork overrides legacy main on reads and draft saves', () => {
+  const asset = {
+    assetId: 'btc',
+    assetType: 'Crypto',
+    ticker: 'BTC',
+    tokenCode: 'BTC',
+    network: { id: 'main', name: 'Main' },
+    selectedNetwork: { id: 'chosen', name: 'Chosen' },
+    networks: [
+      { network: { id: 'main', name: 'Main' }, position: 1, allocation: null },
+      { network: { id: 'chosen', name: 'Chosen' }, position: 2, allocation: 0.1 },
+    ],
+  }
+  const [coin] = catalogCryptoAssets([asset])
+  const rows = eligibleCryptoNetworks(coin)
+  assert.equal(rows[0].isPrimary, true)
+  assert.equal(rows[0].allocationLabel, undefined)
+  assert.equal(contractAssetVenue(asset), 'Chosen')
+  assert.equal(contractAssetSelection([asset], 'set').assetNetworks[0].networkId, 'chosen')
+  assert.equal(
+    contractAssetSelection([{ id: 'stock', assetType: 'ExchangeTraded' }]).assetNetworks,
+    undefined,
+  )
+  assert.throws(() => cryptoLinkAsset(coin, 'absent'))
+})
+
+test('choosing the same draft coin in another network updates its single existing row', () => {
+  const old = {
+    assetId: 'usdt',
+    contractAssetId: 'link',
+    assetType: 'Crypto',
+    selectedNetwork: { id: 'tron' },
+  }
+  const rows = stageContractAsset([old], {
+    id: 'usdt',
+    assetType: 'Crypto',
+    selectedNetwork: { id: 'eth' },
+  })
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].contractAssetId, 'link')
+  assert.equal(rows[0].selectedNetwork.id, 'eth')
+  assert.deepEqual(contractAssetSelection(rows).assetNetworks, [
+    { assetId: 'usdt', networkId: 'eth' },
+  ])
 })
