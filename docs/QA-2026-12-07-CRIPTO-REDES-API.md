@@ -33,4 +33,8 @@ As pendências genéricas anteriores de `networks`, `assetNetworks`, persistênc
 
 ## Publicação e panorama
 
-Código em preparação para publicação isolada; hashes/checks finais serão registrados após ativação. Nenhum novo frame foi acrescentado: **293 estados,292 prontos no front,1 revalidação de designer,0 ajustes identificados;100% com implementação existente e99,7% prontos**. A pendência histórica do designer1:54617 e as13 superfícies sem frame vinculado permanecem separadas. Não representa homologação global do sistema.
+Publicado no Admin: commit `06bf13e`, release `qa-20261207-crypto-06bf13e`, em https://admin.strategyanalytics.com.br/.508 testes, lint, build e auditoria passaram na fonte limpa, sem incorporar alterações locais externas. Diff dos arquivos desta entrega sem erros; CSV de evidência normalizado para LF.
+
+SHA256 HTML local, remoto e público idêntico: `9da38d68f628d6b9d3f0613c62a501ca8f8517f260909e5daea4540c5ba9c4a0`. Revisão publicada de leitura passou: sessão existente, catálogo real e AIOZ com Ethereum46,6% marcado Principal, AIOZ44,9% e BNB8,5%; modal cancelado sem criar/salvar contrato. Não foi repetida gravação na interface publicada; a persistência foi comprovada na UI local contra a mesma API de homologação e por POST/PATCH/GET/CSV.
+
+Conferência de restauração comparou o detalhe completo antes/depois: somente version1→3 e updatedAtUtc mudaram, como esperado pelos dois salvamentos do rascunho; todos os dados de negócio permaneceram iguais. Nenhum novo frame foi acrescentado: **293 estados,292 prontos no front,1 revalidação de designer,0 ajustes identificados;100% com implementação existente e99,7% prontos**. A pendência histórica do designer1:54617 e as13 superfícies sem frame vinculado permanecem separadas. Não representa homologação global do sistema.

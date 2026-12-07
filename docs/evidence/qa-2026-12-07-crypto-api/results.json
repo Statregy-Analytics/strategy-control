@@ -42,6 +42,16 @@
         "name": "Ethereum"
       },
       "restored": true
+    },
+    "restorationDiffOnlyVersionAndTimestamp": {
+      "version": {
+        "before": 1,
+        "after": 3
+      },
+      "updatedAtUtc": {
+        "before": "2026-12-04T15:31:50.121746+00:00",
+        "after": "2026-12-07T15:35:14.898153+00:00"
+      }
     }
   },
   "browserLocal": [
@@ -64,10 +74,22 @@
   ],
   "checks": {
     "rootTests": 526,
-    "cleanSnapshotTests": "pending",
-    "lint": "passed",
-    "build": "pending final snapshot",
-    "securityAudit": "passed"
+    "cleanSnapshotTests": 508,
+    "lint": "passed final clean snapshot",
+    "build": "passed final clean snapshot",
+    "securityAudit": "passed final clean snapshot"
   },
-  "publication": "pending"
+  "publication": {
+    "commit": "06bf13e",
+    "release": "qa-20261207-crypto-06bf13e",
+    "publicUrl": "https://admin.strategyanalytics.com.br/",
+    "htmlSha256": "9da38d68f628d6b9d3f0613c62a501ca8f8517f260909e5daea4540c5ba9c4a0",
+    "localRemoteAndPublicHtmlMatch": true,
+    "browserReadOnlyPassed": [
+      "existing admin session opens contracts",
+      "new contract opens CT06.1 with real catalog",
+      "AIOZ automatically selects Ethereum 46.6% as main, AIOZ44.9%, BNB8.5%",
+      "canceled without creating or saving a contract"
+    ]
+  }
 }
