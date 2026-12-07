@@ -19,4 +19,6 @@
 
 Não houve contrato finalizado/operação financeira. A origem das planilhas e os breakpoints móveis não foram reauditados. O desenho CT06.1 e seus controles existentes foram mantidos; sem novo frame independente ou superfície sem referência.
 
-Publicação em preparação; a revisão final registra commit/hash no fechamento. Inventário permanece **293 estados,292 prontos no front,1 revalidação de designer,0 ajustes identificados;100% implementação existente e99,7% prontos**. A revalidação do designer1:54617 continua separada. Não é homologação global do sistema.
+Publicado no Admin: commit `e4c1b5b`, release `qa-20261207-btc-e4c1b5b`.512 testes, lint, build e auditoria aprovados na cópia limpa do commit. Alterações locais externas não foram incluídas. SHA256 do HTML local, remoto e público iguais: `635a3385c8514e15e43b30bbe0d2064c150e3b451b6610f1ed2163a4b371b173`.
+
+Conferência publicada no navegador passou: sessão Admin existente, Bitcoin com as três opções, seleção BNB mudando Tag/Moeda para BTCB. Modal cancelado sem salvar outro contrato. Persistência WBTC foi comprovada pela UI local contra a API real; gravações das duas versões e CSV foram comprovadas diretamente na API, conforme resultados. Não afirmar que todos os fluxos foram regravados na interface publicada. Inventário permanece **293 estados,292 prontos no front,1 revalidação de designer,0 ajustes identificados;100% implementação existente e99,7% prontos**. A revalidação do designer1:54617 continua separada. Não é homologação global do sistema.

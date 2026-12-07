@@ -1138,7 +1138,7 @@
     "2627:347": {
       "front": "done",
       "blockers": [],
-      "reason": "07/12 reteste posterior: alternatives/alternativeOf explícitos integrados, seleção BTCB/WBTC usa IDs próprios. UI WBTC salvou/recarregou; API comprovou versões/CSV e primeiras inclusões AIOZ/KII/M corretas. Bloqueios HTTP anteriores encerrados; limites específicos no relatório.",
+      "reason": "07/12 reteste posterior: alternatives/alternativeOf explícitos integrados, seleção BTCB/WBTC usa IDs próprios. UI WBTC salvou/recarregou; API comprovou versões/CSV e primeiras inclusões AIOZ/KII/M corretas. Bloqueios HTTP anteriores encerrados; limites específicos no relatório. Publicadoe4c1b5b:512 testes/lint/build/auditoria e seleção BTCB no navegador publicado aprovados.",
       "evidence": "docs/evidence/qa-2026-12-07-btc-alternatives/results.json"
     }
   },

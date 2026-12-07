@@ -1,6 +1,6 @@
 ## BTC/versões e ordem das redes — dois pontos encerrados —07/12/2026
 
-[Integração e reteste posterior](QA-2026-12-07-BTC-ALTERNATIVAS.md). Alternatives/alternativeOf integrados no CT06.1; versão escolhida mantém ID/tag/rede próprios. UI WBTC salvou e retomou; API comprovou BTCB/WBTC/CSV e as três redes padrão corrigidas numa primeira inclusão isolada. Seleções históricas continuam preservadas, sem classificá-las como erro. Vínculos temporários removidos; rascunho de teste ficou vazio, sem clientes/finalização. **As pendências anteriores destes dois pontos não permanecem como bloqueios de API.** Publicação e limites no relatório. Panorama293/292/1/0, implementação100%, prontos99,7%; sem homologação global.
+[Integração e reteste posterior](QA-2026-12-07-BTC-ALTERNATIVAS.md). Alternatives/alternativeOf integrados no CT06.1; versão escolhida mantém ID/tag/rede próprios. UI WBTC salvou e retomou; API comprovou BTCB/WBTC/CSV e as três redes padrão corrigidas numa primeira inclusão isolada. Seleções históricas continuam preservadas, sem classificá-las como erro. Vínculos temporários removidos; rascunho de teste ficou vazio, sem clientes/finalização. **As pendências anteriores destes dois pontos não permanecem como bloqueios de API.** Publicadoe4c1b5b;512 testes da fonte limpa/lint/build/auditoria passaram. Seletor BTCB conferido no publicado sem nova gravação. Publicação e limites no relatório. Panorama293/292/1/0, implementação100%, prontos99,7%; sem homologação global.
 
 ## Redes dos criptoativos — atualização de07/12/2026
 

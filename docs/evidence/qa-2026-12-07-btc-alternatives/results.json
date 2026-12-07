@@ -4,7 +4,7 @@
     "2627:347"
   ],
   "rootTests": 531,
-  "cleanSnapshotTests": "pending",
+  "cleanSnapshotTests": 512,
   "newAccountsCreated": false,
   "sharedCatalogMutated": false,
   "newFictitiousDraft": {
@@ -34,5 +34,24 @@
     "Out-of-order catalog write rejected with asset.network_allocation_order_invalid was not exercised against shared catalog; CT06.1 does not edit crypto catalog",
     "Spreadsheets and mobile breakpoint not reaudited"
   ],
-  "publication": "pending"
+  "publication": {
+    "commit": "e4c1b5b",
+    "release": "qa-20261207-btc-e4c1b5b",
+    "publicUrl": "https://admin.strategyanalytics.com.br/",
+    "htmlSha256": "635a3385c8514e15e43b30bbe0d2064c150e3b451b6610f1ed2163a4b371b173",
+    "localRemotePublicHtmlMatch": true,
+    "browserReadOnlyPassed": [
+      "existing Admin session loaded",
+      "Bitcoin has native main plus BNB and Ethereum options",
+      "choosing BNB changed readonly tag/currency to BTCB",
+      "canceled without saving another contract"
+    ]
+  },
+  "checks": [
+    "lint passed",
+    "512 tests passed on clean committed snapshot",
+    "build passed",
+    "security audit passed",
+    "task diff check passed"
+  ]
 }
