@@ -14,7 +14,12 @@
     "knownSecondaryBelowFivePercent": 0,
     "primaryAllocationOmitted": 26,
     "btcVariantsGrouped": false,
-    "cryptoResponseSha256": "b02dfcee8d87a8a7f087242fae1575ac3fd320d329f3047b6860f5bfaefaac58"
+    "cryptoResponseSha256": "b02dfcee8d87a8a7f087242fae1575ac3fd320d329f3047b6860f5bfaefaac58",
+    "positionAllocationMismatch": [
+      "AIOZ",
+      "KII",
+      "M"
+    ]
   },
   "httpTest": {
     "uiDraftSavedEthereum": true,
@@ -23,14 +28,29 @@
     "csvSelectedNetwork": true,
     "postExplicitEthereum": true,
     "originalEmptyUniverseRestored": true,
-    "otherFieldChanges": {}
+    "otherFieldChanges": {},
+    "defaultNetworkAiozWithoutExplicitChoice": {
+      "ticker": "AIOZ",
+      "serverDefaultNetwork": {
+        "id": "61346c20-9d7b-e23d-073b-ecba5c945262",
+        "code": "AIOZ",
+        "name": "AIOZ Network"
+      },
+      "highestAllocationNetwork": {
+        "id": "ec759fb7-3b7e-48e7-a055-76861f765d7f",
+        "code": "ETHEREUM",
+        "name": "Ethereum"
+      },
+      "restored": true
+    }
   },
   "browserLocal": [
     "real 501-asset catalog and three USDT networks",
     "draft UI stored Ethereum with assetNetworks; reloaded and preserved",
     "save same draft again preserved selectedNetwork",
     "existing pencil opens CT06.1 controls with current network in controlled scenario",
-    "unchanged save disabled, network changed and row updated, reopened with current choice, canceled"
+    "unchanged save disabled, network changed and row updated, reopened with current choice, canceled",
+    "real AIOZ selector: Ethereum 46.6% is main, ahead of AIOZ 44.9% and BNB 8.5%, without mutating source catalog"
   ],
   "limits": [
     "PATCH transport verified by API; existing-pencil interface exercised with controlled local data, not a finalized real contract",
@@ -39,7 +59,8 @@
     "No mobile breakpoint or complete spreadsheet-import audit performed"
   ],
   "backendRemaining": [
-    "BTC/WBTC/BTCB still separate records without grouping/association in HTTP responses"
+    "BTC/WBTC/BTCB still separate records without grouping/association in HTTP responses",
+    "position/main network differs from highest allocation for AIOZ, KII and M; frontend ranks known allocations and sends explicit choice"
   ],
   "checks": {
     "rootTests": 526,

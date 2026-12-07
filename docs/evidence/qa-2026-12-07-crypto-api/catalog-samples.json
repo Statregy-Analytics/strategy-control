@@ -175,5 +175,135 @@
       "updatedAtUtc": null,
       "networks": []
     }
+  ],
+  "AIOZ": [
+    {
+      "id": "025a3fab-b8ae-7180-0b7c-3dc6d3d5ec97",
+      "assetType": "Crypto",
+      "market": null,
+      "network": {
+        "id": "61346c20-9d7b-e23d-073b-ecba5c945262",
+        "code": "AIOZ",
+        "name": "AIOZ Network"
+      },
+      "name": "AIOZ Network",
+      "ticker": "AIOZ",
+      "currency": null,
+      "tokenCode": "AIOZ",
+      "createdAtUtc": "2026-12-07T13:35:32.793322+00:00",
+      "updatedAtUtc": null,
+      "networks": [
+        {
+          "network": {
+            "id": "61346c20-9d7b-e23d-073b-ecba5c945262",
+            "code": "AIOZ",
+            "name": "AIOZ Network"
+          },
+          "position": 1,
+          "allocation": 0.44929918,
+          "contractAddress": null
+        },
+        {
+          "network": {
+            "id": "ec759fb7-3b7e-48e7-a055-76861f765d7f",
+            "code": "ETHEREUM",
+            "name": "Ethereum"
+          },
+          "position": 2,
+          "allocation": 0.46577018,
+          "contractAddress": "0x626E8036dEB333b408Be468F951bdB42433cBF18"
+        },
+        {
+          "network": {
+            "id": "ed8889ea-e940-684b-799d-a625b15e5989",
+            "code": "BNB_SMART_CHAIN",
+            "name": "BNB Smart Chain"
+          },
+          "position": 3,
+          "allocation": 0.08493064,
+          "contractAddress": "0x33d08D8C7a168333a85285a68C0042b39fC3741D"
+        }
+      ]
+    }
+  ],
+  "KII": [
+    {
+      "id": "b611f901-871c-64d5-e8cc-264f6a724049",
+      "assetType": "Crypto",
+      "market": null,
+      "network": {
+        "id": "f7ec0d57-3a1f-bb41-bbef-e7251bc0660f",
+        "code": "KIICHAIN",
+        "name": "KiiChain"
+      },
+      "name": "KiiChain",
+      "ticker": "KII",
+      "currency": null,
+      "tokenCode": "KII",
+      "createdAtUtc": "2026-12-07T13:35:32.793322+00:00",
+      "updatedAtUtc": null,
+      "networks": [
+        {
+          "network": {
+            "id": "f7ec0d57-3a1f-bb41-bbef-e7251bc0660f",
+            "code": "KIICHAIN",
+            "name": "KiiChain"
+          },
+          "position": 1,
+          "allocation": 0.09551625,
+          "contractAddress": null
+        },
+        {
+          "network": {
+            "id": "ed8889ea-e940-684b-799d-a625b15e5989",
+            "code": "BNB_SMART_CHAIN",
+            "name": "BNB Smart Chain"
+          },
+          "position": 2,
+          "allocation": 0.89166143,
+          "contractAddress": "0xeec6574eabba52bac3f0277f2cd5ac7e67197886"
+        }
+      ]
+    }
+  ],
+  "M": [
+    {
+      "id": "5b097c58-c4a6-98fa-e149-c362745b160d",
+      "assetType": "Crypto",
+      "market": null,
+      "network": {
+        "id": "fa247a66-7227-f526-0f96-7761c887ca09",
+        "code": "MEMECORE",
+        "name": "MemeCore Mainnet"
+      },
+      "name": "MemeCore",
+      "ticker": "M",
+      "currency": null,
+      "tokenCode": "M",
+      "createdAtUtc": "2026-12-07T13:35:32.793322+00:00",
+      "updatedAtUtc": null,
+      "networks": [
+        {
+          "network": {
+            "id": "fa247a66-7227-f526-0f96-7761c887ca09",
+            "code": "MEMECORE",
+            "name": "MemeCore Mainnet"
+          },
+          "position": 1,
+          "allocation": 0.49958676,
+          "contractAddress": null
+        },
+        {
+          "network": {
+            "id": "ed8889ea-e940-684b-799d-a625b15e5989",
+            "code": "BNB_SMART_CHAIN",
+            "name": "BNB Smart Chain"
+          },
+          "position": 2,
+          "allocation": 0.50041324,
+          "contractAddress": "0x22b1458e780f8fa71e2f84502cee8b5a3cc731fa"
+        }
+      ]
+    }
   ]
 }

@@ -4,7 +4,7 @@
 
 ## Integrado no front
 
-- [x] Catálogo paginado com501 criptoativos e lista `networks`, mantendo a ordem `position` da API. `allocation` é fração:0,53055051 vira53,1%, nunca0,5%. Máximo3, principal automática, filtro5% nas secundárias informadas.
+- [x] Catálogo paginado com501 criptoativos e lista `networks`, ordenando pela alocação conhecida, conforme o Figma; `position` serve de desempate e quando não há percentual. `allocation` é fração:0,53055051 vira53,1%, nunca0,5%. Máximo3, principal automática, filtro5% nas secundárias informadas.
 - [x] Percentual nulo não vira0 nem é inventado. Os26 ativos sem alocação principal informada mostram Principal sem percentual; a alocação é opcional no novo contrato HTTP, portanto isso não é tratado como bug.
 - [x] Seleção usa o mesmo assetId e envia `{assetId,networkId}` em `assetNetworks` no POST e no PUT do rascunho. Não depende mais de existir outro registro de ativo para cada rede.
 - [x] `selectedNetwork` prevalece sobre a rede principal na consulta, tabela e retomada do rascunho. Salvar outros dados não reverte a rede. Escolher novamente a mesma moeda no rascunho atualiza uma única linha, sem duplicar o ativo.
@@ -24,6 +24,8 @@
 ## O que ainda depende de dados/decisão do backend e do QA
 
 **BTC, WBTC e BTCB:** a API devolve três ativos separados. O BTC tem somente a rede Bitcoin; não há relação de versão/grupo que permita mostrar WBTC e BTCB como alternativas dentro dele, conforme a nota do CT06.1. É preciso devolver a associação e identificar o assetId/tag correto de cada alternativa. O front não transforma todos os tokens de nome parecido em Bitcoin nem inventa alocação. WBTC e BTCB continuam disponíveis como ativos separados com suas redes reais.
+
+**Ordem/principal divergente nos dados:** AIOZ, KII e M trazem `position:1` com alocação menor que a rede seguinte. AIOZ: AIOZ44,929918% antes de Ethereum46,577018%; KII: KiiChain9,551625% antes de BNB89,166143%; M: MemeCore49,958676% antes de BNB50,041324%. O front aplica a maior alocação primeiro e a envia explicitamente em `assetNetworks`, conforme o Figma. O backend precisa alinhar sua ordenação/rede principal para que a seleção automática de outros consumidores não divirja. Não foram alteradas essas porcentagens nem o catálogo. Teste real adicional: POST de AIOZ sem `assetNetworks` escolheu AIOZ Network44,9% no servidor, embora Ethereum46,6% seja maior; vínculo removido e universo vazio restaurado. O seletor local já mostrou Ethereum46,6% como Principal, seguido de AIOZ44,9% e BNB8,5%, conforme o Figma.
 
 **Planilha consolidada:** o compartilhamento do OneDrive abriu sem login; a pasta Criptomoedas - Blockchain lista30 arquivos por rede, incluindo Outras redes.xlsx e coinmarketcap-top-500.xlsx. Não foi encontrada ali a pasta A verificar/Cripto_todas_as_redes.xlsx citada. A confirmação de que os percentuais/ordem publicados refletem a fonte aprovada depende desse arquivo e da avaliação Éric/Jaquiel. Isso não bloqueia consumir `position`/`allocation` da API vigente. Não foi feita auditoria financeira ou conferência de todas as linhas de bolsa.
 

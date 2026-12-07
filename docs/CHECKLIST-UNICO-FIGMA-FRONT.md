@@ -1,6 +1,6 @@
 ## Redes dos criptoativos — atualização de07/12/2026
 
-[Integração, testes e limites](QA-2026-12-07-CRIPTO-REDES-API.md). Novos networks/assetNetworks/selectedNetwork/PATCH integrados nos controles existentes. USDT/Ethereum salvo e retomado na UI local, PATCH BNB e CSV comprovados na API; vínculo temporário removido e rascunho restaurado. Lápis de edição conferido em cenário controlado. Permanecem associação BTC/WBTC/BTCB e confirmação da planilha consolidada, que não foi localizada entre os30 arquivos da pasta compartilhada. Nenhuma nova conta/contrato nem campos/ações extras. Publicação registrada no relatório. Panorama293/292/1/0, implementação100%, prontos99,7%; sem homologação global.
+[Integração, testes e limites](QA-2026-12-07-CRIPTO-REDES-API.md). Novos networks/assetNetworks/selectedNetwork/PATCH integrados nos controles existentes. USDT/Ethereum salvo e retomado na UI local, PATCH BNB e CSV comprovados na API; vínculo temporário removido e rascunho restaurado. Lápis de edição conferido em cenário controlado. Permanecem associação BTC/WBTC/BTCB, ordem/principal divergente em AIOZ/KII/M e confirmação da planilha consolidada, que não foi localizada entre os30 arquivos da pasta compartilhada. Nenhuma nova conta/contrato nem campos/ações extras. Publicação registrada no relatório. Panorama293/292/1/0, implementação100%, prontos99,7%; sem homologação global.
 
 ## Celular e CT06.1 — 06/12/2026
 

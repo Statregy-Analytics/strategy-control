@@ -41,9 +41,14 @@ export function eligibleCryptoNetworks(coin) {
     rows.length > 0 && rows.every((n) => Number.isInteger(n.position) && n.position > 0)
   if (!ordered && rows.length === 1 && !validAllocation(rows[0]))
     return [{ ...rows[0], label: rows[0].name }]
-  const ranked = ordered
-    ? [...rows].sort((a, b) => a.position - b.position)
-    : rows.filter(validAllocation).sort((a, b) => b.allocationPercent - a.allocationPercent)
+  const ranked = rows.every(validAllocation)
+    ? [...rows].sort(
+        (a, b) =>
+          b.allocationPercent - a.allocationPercent || (a.position || 0) - (b.position || 0),
+      )
+    : ordered
+      ? [...rows].sort((a, b) => a.position - b.position)
+      : rows.filter(validAllocation).sort((a, b) => b.allocationPercent - a.allocationPercent)
   return ranked
     .filter(
       (n, i) =>

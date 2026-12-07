@@ -154,3 +154,25 @@ test('choosing the same draft coin in another network updates its single existin
     { assetId: 'usdt', networkId: 'eth' },
   ])
 })
+
+test('highest known allocation is primary even when API position contradicts the Figma rule', () => {
+  const asset = {
+    id: 'kii',
+    assetType: 'Crypto',
+    ticker: 'KII',
+    networks: [
+      { network: { id: 'kiichain', name: 'KiiChain' }, position: 1, allocation: 0.09551625 },
+      { network: { id: 'bsc', name: 'BNB Smart Chain' }, position: 2, allocation: 0.89166143 },
+    ],
+  }
+  const [coin] = catalogCryptoAssets([asset])
+  const choices = eligibleCryptoNetworks(coin)
+  assert.equal(choices[0].networkId, 'bsc')
+  assert.equal(choices[0].isPrimary, true)
+  assert.equal(choices[0].allocationLabel, '89,2%')
+  assert.equal(
+    contractAssetSelection([cryptoLinkAsset(coin, choices[0].networkId)]).assetNetworks[0]
+      .networkId,
+    'bsc',
+  )
+})
