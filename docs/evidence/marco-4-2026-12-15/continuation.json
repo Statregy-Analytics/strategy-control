@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "admin": {
+    "runtimeCommit": "442c003",
+    "release": "/var/www/strategy-control/releases/m4-20261215-442c003",
+    "publicIndexSha256": "804ae7af72525c35098877cb6fff64741c94db63b6c1dfd1e1d9fe70f1107c7a",
+    "cleanTests": 528,
+    "worktreeTests": 547,
+    "lint": "passed",
+    "build": "passed",
+    "securityAudit": "passed"
+  },
+  "client": {
+    "runtimeCommit": "81b365f",
+    "release": "/data/strategy-v2/releases/81b365fe75e93574d87d4bbb5102752ff68401a0",
+    "publicIndexSha256": "06cd0b566621cdc7027f1fccf08cb0444f81c60f7577bbaaf65afd24f418bebe",
+    "tests": 623,
+    "ciRun": 49653974209,
+    "ciConclusion": "success"
+  },
+  "browser": {
+    "published": [
+      "Logicas: cards, ficha, LG09",
+      "Transacoes: totais e carteira Strategy, rendimento indisponivel preservado"
+    ],
+    "local": [
+      "lista e abertura do rascunho do contrato sem participantes",
+      "carteira real com variation NotAvailable",
+      "regressao visual do contrato do cliente em cenario explicitamente ficticio, sem API"
+    ],
+    "notPassedAsIntegrated": [
+      "participante com currentValue Available",
+      "engine-paper com serie real autenticada",
+      "Home autenticada da nova conta"
+    ]
+  },
+  "testData": {
+    "contractDrafts": 4,
+    "participants": 0,
+    "strategyWalletRows": 1,
+    "linkedContracts": 0,
+    "oldClientCredentialsHttp": 401,
+    "newAccount": "form prepared; awaiting user password, terms and verification; no submission performed by agent"
+  },
+  "safety": {
+    "financialWrites": false,
+    "newFieldsOrActions": false,
+    "foreignWorktreeChangesPublished": false
+  }
+}

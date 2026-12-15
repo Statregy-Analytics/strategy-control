@@ -60,3 +60,11 @@ Inventário visual anterior: **293 telas/estados, 292 prontos no frontend, 1 em 
 - **Conta Cliente:**usuário autorizou criar conta com seu e-mail/celular de homologação; cadastro será deixado aberto para ele definir a senha e confirmar os códigos. Não aceitar termos nem registrar senha por ele nessa preparação.
 - **Preservação do trabalho existente:**alterações externas de patrimônio, documentos, dívidas, perfil e estados vazios não fazem parte do commit/publicação desta rodada. No adaptador de carteiras, publicar somente o vínculo com a projeção indexada, preservando as demais alterações no worktree.
 - **Ainda falta:**criação/ativação/novo ciclo/encerramento pela UI do motor, tabela de papéis do motor, complementação LG09/camadas/exportação, variação global pelo período e teste positivo com contrato indexado vinculado ao cliente. Execução manual e fila continuam para o designer, por decisão explícita.
+
+
+### Publicação desta continuação
+
+- Admin:commit`442c003`, release`m4-20261215-442c003`.528 testes da cópia isolada, lint, build e auditoria passaram. O trabalho externo no worktree permaneceu fora da publicação. Carteira Strategy retestada no domínio publicado: consolidado/capital zero reais, rendimento “—” conforme NotAvailable.
+- Cliente:commit`81b365f`, [CI49653974209](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/49653974209) concluído com sucesso.623 testes locais e todas as etapas da CI aprovadas. Release e hash público conferidos.
+- [Evidências da continuação](evidence/marco-4-2026-12-15/continuation.json). Layout do contrato revisado no cenário visual local existente, identificado como fictício/sem backend; isso não valida o engine-paper integrado.
+- Cadastro do usuário preenchido no domínio de homologação, sem enviar, sem definir senha e sem aceitar os termos por ele. Falta a ação manual do usuário para criar a conta e confirmar e-mail/celular; depois retomar o teste autenticado. Não houve novos contratos nem movimentações financeiras nesta rodada.
