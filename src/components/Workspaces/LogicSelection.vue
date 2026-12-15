@@ -197,12 +197,14 @@ const summaryRows = computed(() =>
       i === 0
         ? props.state.data
           ? rows.value.length
-          : 'Indisponível'
+          : '—'
         : i === 3
-          ? logicPercent(props.summary.performancePercent, 1)
+          ? logicNumber(props.summary.performancePercent) === null
+            ? '—'
+            : logicPercent(props.summary.performancePercent, 1)
           : (logicNumber(
               props.summary[['total', 'active', 'analysis', 'performancePercent', 'links'][i]],
-            ) ?? 'Indisponível'),
+            ) ?? '—'),
   })),
 )
 </script>

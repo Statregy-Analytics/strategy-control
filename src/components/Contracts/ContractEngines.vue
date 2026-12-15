@@ -3,8 +3,13 @@
     <section class="contract-engine-card">
       <header>
         <h3><img src="/icons/contracts/ct11-chart-pie.svg" alt="" />Motor Principal</h3>
-        <q-badge outline>{{ financeLabel(primary?.connectionStatus) }}</q-badge>
+        <q-badge outline>{{ primaryStatus }}</q-badge>
       </header>
+      <resource-state
+        v-if="primary?.connectionStatus === 'Connected'"
+        :state="operation.state"
+        @retry="loadOperation"
+      />
       <div class="engine-identity">
         <small>Motor Principal</small
         ><strong>{{ primary?.name || 'Nenhum motor vinculado' }}</strong
@@ -22,12 +27,15 @@
         </div>
         <div>
           <dt>Índice Atual</dt>
-          <dd>{{ index(primary?.currentIndex) }}</dd>
+          <dd>
+            {{ index(primary?.connectionStatus === 'Connected' ? primary?.currentIndex : null) }}
+          </dd>
         </div>
         <div>
           <dt>Variação desde Conexão</dt>
           <dd>
             {{
+              primary?.connectionStatus !== 'Connected' ||
               primary?.variationSinceConnectionPercentage == null
                 ? 'Indisponível'
                 : index(primary.variationSinceConnectionPercentage) + '%'
@@ -167,7 +175,10 @@
   <contract-operation-dialog v-if="operationOpen" @close="operationOpen = false" />
 </template>
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onScopeDispose, ref, watch } from 'vue'
+import { useFinanceResource } from 'src/composables/useFinanceResource'
+import { readEngineOperation } from 'src/services/engineOperations'
+import { contractEngineState } from 'src/services/indexedProjection'
 import ContractOperationDialog from './ContractOperationDialog.vue'
 import ResourceState from 'src/components/Finance/ResourceState.vue'
 import { dateLabel, financeLabel } from 'src/services/financeService'
@@ -202,6 +213,22 @@ const dividendExplanation = computed(() =>
 
 defineEmits(['retry'])
 const primary = computed(() => props.state.data?.find((e) => e.role === 'Primary'))
+const operation = useFinanceResource()
+const primaryStatus = computed(() => contractEngineState(primary.value, operation.state.data))
+function loadOperation() {
+  const id = primary.value?.engineId
+  if (id && primary.value?.connectionStatus === 'Connected')
+    return operation.load(() => readEngineOperation(id))
+}
+watch(
+  () => [primary.value?.engineId, primary.value?.connectionStatus],
+  ([id, status]) => {
+    operation.reset()
+    if (id && status === 'Connected') loadOperation()
+  },
+  { immediate: true },
+)
+onScopeDispose(() => operation.reset())
 const dividend = computed(() =>
   props.state.data?.find((e) => ['Dividend', 'Dividends'].includes(e.role)),
 )

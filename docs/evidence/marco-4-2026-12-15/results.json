@@ -2,7 +2,7 @@
   "date": "2026-12-15",
   "frontend": "localhost:8080",
   "backend": "homologacao",
-  "published": false,
+  "published": true,
   "scope": "Primeira integracao operacional; Marco 4 nao concluido",
   "testEngine": {
     "id": "5240276a-11fc-4cf5-9a9e-4eba8bfcc764",
@@ -53,5 +53,17 @@
     "lint": "passed",
     "build": "passed after final refinements",
     "diffCheck": "preexisting whitespace in docs/Api/milestone-3-swagger.json; check task files separately"
+  },
+  "publication": {
+    "commit": "17589ac",
+    "release": "/var/www/strategy-control/releases/m4-20261215-17589ac",
+    "indexSha256": "46bec49d33cac98021023fb9041e99ec8b934aecded3284b8d345733b7ba8d55",
+    "publicBrowser": [
+      "cards",
+      "ficha",
+      "LG09"
+    ],
+    "cleanTests": 524,
+    "securityAudit": "passed"
   }
 }

@@ -1,3 +1,4 @@
+import { availableIndexedValue } from './indexedProjection.js'
 export function profileDocumentSections(overview, catalog = {}) {
   const sections = overview?.sections || []
   return [
@@ -151,7 +152,7 @@ export function projectClientContract(contract, customerId) {
     percentage: participant.allocationPercentage,
     // Whole-contract capital/currentBalance is not a participant's balance.
     baseValue: participant.baseAmount ?? null,
-    currentValue: null,
+    currentValue: availableIndexedValue(participant.currentValue),
     blockedValue: null,
   }
 }

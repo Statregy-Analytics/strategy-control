@@ -741,7 +741,7 @@
                   </div>
                   <div>
                     <dt>Posição atual</dt>
-                    <dd>{{ money(p.currentValue?.value, currencyCode) }}</dd>
+                    <dd>{{ money(availableIndexedValue(p.currentValue), currencyCode) }}</dd>
                   </div>
                 </dl>
                 <dl class="contract-participant-activity">
@@ -1032,6 +1032,7 @@
 </template>
 
 <script setup>
+import { availableIndexedValue } from 'src/services/indexedProjection'
 import ContractComposition from './ContractComposition.vue'
 import InformationIcon from 'src/components/Entity/InformationIcon.vue'
 import { WALLET_CURRENCIES } from 'src/services/walletModel'
@@ -1342,7 +1343,11 @@ const participantColumns = computed(() =>
     ],
     ['contributedAmount', 'Aportes', (row) => money(row.contributedAmount, currencyCode.value)],
     ['withdrawals', 'Retiradas', () => 'Indisponível'],
-    ['position', 'Posição Atual', (row) => money(row.currentValue?.value, currencyCode.value)],
+    [
+      'position',
+      'Posição Atual',
+      (row) => money(availableIndexedValue(row.currentValue), currencyCode.value),
+    ],
     ['lastDeposit', 'Último Depósito', () => 'Indisponível'],
     ['lastWithdrawal', 'Última Retirada', () => 'Indisponível'],
     ['actions', 'Ações'],

@@ -1,3 +1,4 @@
+import { indexedWalletRow } from './indexedProjection.js'
 import { readCurrentPages } from './requestContext.js'
 import { numberInputValue } from './numberInputValue.js'
 const sets = { deposit: 'Free', strategy: 'Applied', assets: 'Patrimony', total: 'Total' }
@@ -25,33 +26,37 @@ export function walletClientRow(item, type) {
         ? Number(c.currentValue) - Number(c.declaredValue)
         : null,
   }))
-  return {
-    key: `${item.client.id}:${type}`,
+  return indexedWalletRow(
+    {
+      key: `${item.client.id}:${type}`,
+      type,
+      customerId: item.client.id,
+      clientName: item.client.name,
+      clientCode: item.client.publicCode || item.client.id,
+      currencyCount: currencies.filter((c) =>
+        [c.balance, c.declared, c.current, c.contracted, c.idle].some((v) => v !== null && v !== 0),
+      ).length,
+      status: item.status,
+      currencies,
+      principalCurrency: item.primaryCurrencyIsoCode,
+      consolidated: item.consolidated,
+      total: numberInputValue(item.consolidated?.amount),
+      base: numberInputValue(item.capitalBase),
+      contractCount: item.contractCount,
+      assetCount: item.assetCount,
+      assetDescription: (item.assets || [])
+        .map((asset) => asset.name)
+        .filter(Boolean)
+        .join(' · '),
+      yieldPercentage: numberInputValue(item.yield),
+      currentTotal: null,
+      contracts: (item.contracts || []).map((c) => ({ ...c, id: c.contractId })),
+      assets: item.assets || [],
+      model: { source: 'marco3', yieldAvailable: false, [type]: { currencies } },
+    },
+    item,
     type,
-    customerId: item.client.id,
-    clientName: item.client.name,
-    clientCode: item.client.publicCode || item.client.id,
-    currencyCount: currencies.filter((c) =>
-      [c.balance, c.declared, c.current, c.contracted, c.idle].some((v) => v !== null && v !== 0),
-    ).length,
-    status: item.status,
-    currencies,
-    principalCurrency: item.primaryCurrencyIsoCode,
-    consolidated: item.consolidated,
-    total: numberInputValue(item.consolidated?.amount),
-    base: numberInputValue(item.capitalBase),
-    contractCount: item.contractCount,
-    assetCount: item.assetCount,
-    assetDescription: (item.assets || [])
-      .map((asset) => asset.name)
-      .filter(Boolean)
-      .join(' · '),
-    yieldPercentage: numberInputValue(item.yield),
-    currentTotal: null,
-    contracts: (item.contracts || []).map((c) => ({ ...c, id: c.contractId })),
-    assets: item.assets || [],
-    model: { source: 'marco3', yieldAvailable: false, [type]: { currencies } },
-  }
+  )
 }
 export async function readWalletClients(read, current, type = 'total') {
   // The Figma consolidated directory keeps one card per wallet, not one per endpoint row.

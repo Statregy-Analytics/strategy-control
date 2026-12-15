@@ -11,13 +11,13 @@ Reutilizar as telas de Lógicas, contratos, carteiras e Área do Cliente já apr
 | Área | Situação | Próximo passo / limite |
 |---|---|---|
 | Leitura do estado operacional e configuração na ficha do motor | Implementada; testada localmente com API de homologação | Motor de catálogo sem operação recebe tratamento específico para `engine.operation_not_found`; não equivale a falha geral nem saldo zero. |
-| Gravação de configuração e pausar/retomar | Implementadas; testadas na UI local | PUT versiona configuração; retomada envia POST sem corpo. Criação da configuração de motor já cadastrado usa POST da operação. Essa primeira configuração foi testada pela API; sua entrada pela UI não foi repetida. |
+| Gravação de configuração e pausar/retomar | Implementadas; testadas na UI local | PUT versiona configuração; retomada envia POST sem corpo. Criação da configuração de motor já cadastrado usa POST da operação. Essa primeira configuração foi testada pela API; sua entrada pela UI não foi repetida. Rodada inicial publicada no commit17589ac e validada no navegador do domínio administrativo. |
 | Indicadores da seleção de motores | Integração implementada | Cards, lista, expansão do motor ativo e entrada na ficha testados localmente. Catálogo e leituras operacionais independentes; consultas em lotes de quatro. |
 | Performance, OHLC, tabela de atualizações e LG09 | Integração inicial implementada; dados reais conferidos localmente | Testados gráfico, tabela, Hoje/Hora e retorno. Ainda faltam teste da matriz completa de períodos/granularidades, camadas, eventos e modo Dias + Períodos. Tabela completa de atualizações pagina até obter todos os resultados do intervalo. Agregação horária não é substituída silenciosamente por diária. |
 | Criação/ativação inicial, novo ciclo e encerramento | **Pendente de frontend** | Integrar ações já desenhadas com POST da operação, primeiro ciclo e estados Draft/Active/Paused/Closed. A ativação foi usada somente pela API para preparar massa isolada. Não declarar a criação completa entregue. |
-| Papéis vinculados, contratos Admin e saldos indexados | **Pendente de frontend** | Consumir vínculos, posição/resultado e estados de conexão sem recalcular o saldo financeiro no navegador. |
-| Carteiras e resumo de transações | **Pendente de frontend** | Consumir capital, rendimento, valor consolidado, variação e `requestedFrom` a partir do período selecionado. |
-| Contrato do cliente / engine-paper e Home | **Pendente de frontend** | Integrar série/parcelas e envelopes aos componentes aprovados; não inferir valores indisponíveis. Nenhuma alteração no portal nesta rodada. |
+| Papéis vinculados, contratos Admin e saldos indexados | Integração de posição do participante e status do motor implementada; validação positiva integrada pendente de massa | Ficha do cliente e participantes usam currentValue/calculationStatus. Status combina vínculo e estado operacional. Saldo global do contrato não substitui saldo individual. Tabela de papéis na ficha do motor ainda pendente de integração. |
+| Carteiras e resumo de transações | Variação da Strategy integrada; restante parcial | Consolidado/capital vêm da API; rendimento usa variation.percentage/amount apenas quando Available. Resposta real e estado indisponível testados. Resumo de Transações com requestedFrom e sua apresentação ainda pendentes; não acrescentar informações aos cards fora do desenho. |
+| Contrato do cliente / engine-paper e Home | Leitura e projeções implementadas; teste autenticado pendente | Série monetária Day liga ao gráfico aprovado, com loading/erro/retry independente e proteção de rota/sessão. Lista/detalhe usam myParticipation.currentValue. Home aceita envelopes novos sem somar cards. Não há série percentual fabricada nem índice tratado como dinheiro. |
 | Exportações, simulação e comparação | **Não concluídas** | CSV/PDF ainda não ligados; avaliar geração no frontend usando as ações existentes. Não classificar automaticamente como falha da API. Simulação/comparação permanecem indisponíveis. |
 
 ## Contrato HTTP e dados
@@ -43,10 +43,20 @@ Reutilizar as telas de Lógicas, contratos, carteiras e Área do Cliente já apr
 
 - API de homologação: criação da identidade fictícia, POST da configuração, ativação inicial e uma execução isolada passaram; operation/chart/history/aggregates retornaram 200. Nenhum contrato ou saldo de cliente foi alterado. O motor fictício foi deixado pausado ao final.
 - Navegador em `localhost:8080`, com sessão administrativa existente: ficha, índices reais, datas, pausa/retomada, edição da intensidade 20 → 21 e nova consulta, tabela de atualizações, LG09, período Hoje, gráfico por Hora e retorno à ficha passaram.
-- O teste usa frontend **local** e backend de homologação. Não é teste do novo bundle no domínio publicado. Esta rodada ainda não foi publicada.
+- O teste usa frontend **local** e backend de homologação. Não é teste do novo bundle no domínio publicado. A rodada inicial de Lógicas foi publicada no commit17589ac, release m4-20261215-17589ac; hash público46bec49d33cac98021023fb9041e99ec8b934aecded3284b8d345733b7ba8d55. A continuação tem registro próprio abaixo.
 - Testes automatizados: 543 passaram no worktree, incluindo 12 novos testes do modelo/serviço do motor. Cobertura de valores indisponíveis, sinais dos limites, probabilidades, faixas preservadas, OHLC, datas, códigos de erro, POST/PUT corretos, retomada sem corpo e paginação abandonada.
 - Lint e build executados. Verificação final após os últimos ajustes passou. `git diff --check` geral acusa whitespace preexistente em `docs/Api/milestone-3-swagger.json`; não alterar esse arquivo externo para encobrir o resultado. Conferir separadamente os arquivos desta entrega.
 
 ## Panorama
 
 Inventário visual anterior: **293 telas/estados, 292 prontos no frontend, 1 em revalidação de designer e 0 ajustes visuais identificados; 100% com implementação existente, 99,7% prontos.** Esses números não significam integração do Marco 4 ou homologação geral concluídas. O Marco 4 tem integrações de frontend explicitamente pendentes na tabela acima; ainda não há percentual de conclusão global validado para ele.
+
+
+## Continuação — contratos, carteiras e cliente
+
+- **Testes:**547 Admin no worktree e623 Cliente. Testes novos cobrem participante correto, zero real/NotAvailable, variação negativa sem recomputar consolidado, estados Connected/Paused/Disconnected, série de valor em vez de índice, Home convertida e descarte de respostas atrasadas ao trocar contrato/sessão. Lint/build passaram nos dois projetos.
+- **Navegador:**Lógicas publicadas (cards, ficha e LG09); Admin local com lista/rascunho de contrato e carteira Strategy real, mostrando saldos zero e rendimento indisponível. Estados positivos de contrato indexado não foram simulados como teste integrado.
+- **Massa/autenticação:**GET admin/contracts mostrou quatro rascunhos, todos sem participantes. Carteira Strategy consultada sem contratos e com variation NotAvailable. Éric/Cláudio retornaram401 auth.invalid_credentials. Isso é impedimento de acesso/massa, não defeito comprovado das rotas financeiras.
+- **Conta Cliente:**usuário autorizou criar conta com seu e-mail/celular de homologação; cadastro será deixado aberto para ele definir a senha e confirmar os códigos. Não aceitar termos nem registrar senha por ele nessa preparação.
+- **Preservação do trabalho existente:**alterações externas de patrimônio, documentos, dívidas, perfil e estados vazios não fazem parte do commit/publicação desta rodada. No adaptador de carteiras, publicar somente o vínculo com a projeção indexada, preservando as demais alterações no worktree.
+- **Ainda falta:**criação/ativação/novo ciclo/encerramento pela UI do motor, tabela de papéis do motor, complementação LG09/camadas/exportação, variação global pelo período e teste positivo com contrato indexado vinculado ao cliente. Execução manual e fila continuam para o designer, por decisão explícita.
