@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-15",
+  "frontendTested": "localhost:9010 e localhost:8080",
+  "backend": "homologacao codebiz",
+  "account": "Conta confirmada pelo usuario; sem registrar senha, telefone, documento ou codigos nesta evidencia",
+  "fixture": {
+    "contractId": "0a3bb601-8bde-427a-8828-ec6b3553a074",
+    "engineId": "7993dcbf-41f9-4a93-9897-446e150be253",
+    "name": "QA Marco 4 - Conta Confirmada - FICTICIO",
+    "capital": 1000,
+    "currency": "BRL",
+    "origin": "CONTRACT_VALUE",
+    "creationVia": "API para preparar massa; nao homologacao do cadastro de contrato pela UI"
+  },
+  "passed": [
+    "acesso autenticado e nivel1",
+    "Home e contratos vazios antes da massa",
+    "contrato finalizado com uma participacao",
+    "posicao Admin/Cliente em1000 antes da execucao",
+    "execucao Applied com posicao999.24 e indice99.9235183502",
+    "serie monetaria real no grafico do detalhe",
+    "Home total/Strategy999.24 enquanto conectado",
+    "ocultar/mostrar valores",
+    "status Pausado no motor do contrato",
+    "retomada sem novo ciclo",
+    "repeticao AlreadyApplied sem segunda variacao",
+    "Closed e vinculo Disconnected/Encerrado",
+    "historico grafico preservado apos desconexao"
+  ],
+  "frontendCorrections": [
+    "saldo atual do contrato na Home agora usa myParticipation.currentValue",
+    "contador 1 ativo no singular",
+    "datas do grafico seguem fuso da conta/aparelho"
+  ],
+  "beforeAfter": {
+    "initialCapital": 1000,
+    "connectedCurrent": 999.24,
+    "connectedVariation": {
+      "percentage": -0.08,
+      "amount": -0.76,
+      "asOfUtc": "2026-12-15T22:07:00.317391+00:00",
+      "source": "IndexedVariationEngine",
+      "status": "Available"
+    },
+    "sameCycleAfterResume": true,
+    "repeatOutcome": "AlreadyApplied",
+    "ledgerWalletsUnchanged": true,
+    "disconnectValue": 999.24,
+    "closedContractCurrent": null,
+    "closedParticipantMetric": {
+      "value": null,
+      "asOfUtc": null,
+      "source": "IndexedVariationEngine",
+      "calculationStatus": "NotAvailable"
+    },
+    "closedWalletConsolidated": {
+      "currencyIsoCode": "BRL",
+      "amount": 1000.0,
+      "converted": false
+    },
+    "closedWalletValueSource": "Capital"
+  },
+  "backendPending": [
+    {
+      "id": "M4-PROJECTION-DISCONNECTED",
+      "classification": "Projecao/regra de backend a confirmar ou corrigir",
+      "actual": "Disconnected guarda999.24; participante/currentBalance passam a NotAvailable/null; Strategy e consolidado voltam a1000 com valueSource Capital. Confirmar valor a preservar apos desconexao e alinhar consultas.",
+      "frontendWorkaround": false
+    }
+  ],
+  "notTested": [
+    "mesma sessao autenticada no dominio hml; usuario entrou no frontend local",
+    "varias moedas e varios participantes neste teste integrado",
+    "aporte/resgate durante ciclo e fechamento soberano",
+    "novo ciclo pela UI",
+    "falhas de rede induzidas no navegador"
+  ],
+  "remainingFrontend": [
+    "sparkline e grafico expandido dos contratos na Home ainda nao consomem engine-paper",
+    "tabela de papeis na ficha do motor e integracoes do checklist principal"
+  ],
+  "checks": {
+    "portalTests": 624,
+    "portalLint": "passed",
+    "portalBuild": "passed",
+    "adminWorktreeTests": 547,
+    "publication": {
+      "commit": "c611c70",
+      "ciRun": 49661873483,
+      "ciConclusion": "success",
+      "release": "/data/strategy-v2/releases/c611c70f9c0ef0c2b7d40be5ca8f5caeffeaf701",
+      "publicIndexSha256": "3b930a4b22e2bc53b2ed12e67b947134d0399238758e24988c4929dfa43ff988",
+      "matchedRemoteIndex": true
+    }
+  }
+}

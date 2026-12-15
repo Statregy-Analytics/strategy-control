@@ -15,9 +15,9 @@ Reutilizar as telas de Lógicas, contratos, carteiras e Área do Cliente já apr
 | Indicadores da seleção de motores | Integração implementada | Cards, lista, expansão do motor ativo e entrada na ficha testados localmente. Catálogo e leituras operacionais independentes; consultas em lotes de quatro. |
 | Performance, OHLC, tabela de atualizações e LG09 | Integração inicial implementada; dados reais conferidos localmente | Testados gráfico, tabela, Hoje/Hora e retorno. Ainda faltam teste da matriz completa de períodos/granularidades, camadas, eventos e modo Dias + Períodos. Tabela completa de atualizações pagina até obter todos os resultados do intervalo. Agregação horária não é substituída silenciosamente por diária. |
 | Criação/ativação inicial, novo ciclo e encerramento | **Pendente de frontend** | Integrar ações já desenhadas com POST da operação, primeiro ciclo e estados Draft/Active/Paused/Closed. A ativação foi usada somente pela API para preparar massa isolada. Não declarar a criação completa entregue. |
-| Papéis vinculados, contratos Admin e saldos indexados | Integração de posição do participante e status do motor implementada; validação positiva integrada pendente de massa | Ficha do cliente e participantes usam currentValue/calculationStatus. Status combina vínculo e estado operacional. Saldo global do contrato não substitui saldo individual. Tabela de papéis na ficha do motor ainda pendente de integração. |
+| Papéis vinculados, contratos Admin e saldos indexados | Integração testada com participante real da conta de homologação e contrato fictício; divergência após desconexão registrada | Ficha do cliente e participantes usam currentValue/calculationStatus. Status combina vínculo e estado operacional. Saldo global do contrato não substitui saldo individual. Tabela de papéis na ficha do motor ainda pendente de integração. |
 | Carteiras e resumo de transações | Variação da Strategy integrada; restante parcial | Consolidado/capital vêm da API; rendimento usa variation.percentage/amount apenas quando Available. Resposta real e estado indisponível testados. Resumo de Transações com requestedFrom e sua apresentação ainda pendentes; não acrescentar informações aos cards fora do desenho. |
-| Contrato do cliente / engine-paper e Home | Leitura e projeções implementadas; teste autenticado pendente | Série monetária Day liga ao gráfico aprovado, com loading/erro/retry independente e proteção de rota/sessão. Lista/detalhe usam myParticipation.currentValue. Home aceita envelopes novos sem somar cards. Não há série percentual fabricada nem índice tratado como dinheiro. |
+| Contrato do cliente / engine-paper e Home | Leitura e projeções testadas com conta confirmada; hotfix do resumo da Home retestado | Série monetária Day liga ao gráfico aprovado, com loading/erro/retry independente e proteção de rota/sessão. Lista/detalhe usam myParticipation.currentValue. Home aceita envelopes novos sem somar cards. Não há série percentual fabricada nem índice tratado como dinheiro. |
 | Exportações, simulação e comparação | **Não concluídas** | CSV/PDF ainda não ligados; avaliar geração no frontend usando as ações existentes. Não classificar automaticamente como falha da API. Simulação/comparação permanecem indisponíveis. |
 
 ## Contrato HTTP e dados
@@ -67,4 +67,53 @@ Inventário visual anterior: **293 telas/estados, 292 prontos no frontend, 1 em 
 - Admin:commit`442c003`, release`m4-20261215-442c003`.528 testes da cópia isolada, lint, build e auditoria passaram. O trabalho externo no worktree permaneceu fora da publicação. Carteira Strategy retestada no domínio publicado: consolidado/capital zero reais, rendimento “—” conforme NotAvailable.
 - Cliente:commit`81b365f`, [CI49653974209](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/49653974209) concluído com sucesso.623 testes locais e todas as etapas da CI aprovadas. Release e hash público conferidos.
 - [Evidências da continuação](evidence/marco-4-2026-12-15/continuation.json). Layout do contrato revisado no cenário visual local existente, identificado como fictício/sem backend; isso não valida o engine-paper integrado.
-- Cadastro do usuário preenchido no domínio de homologação, sem enviar, sem definir senha e sem aceitar os termos por ele. Falta a ação manual do usuário para criar a conta e confirmar e-mail/celular; depois retomar o teste autenticado. Não houve novos contratos nem movimentações financeiras nesta rodada.
+- Cadastro do usuário preenchido no domínio de homologação, sem enviar, sem definir senha e sem aceitar os termos por ele. Falta a ação manual do usuário para criar a conta e confirmar e-mail/celular; depois retomar o teste autenticado. Na rodada inicial não houve novos contratos nem movimentações financeiras. O reteste abaixo criou somente a massa de contrato fictício, sem débito das carteiras.
+
+
+## Reteste com conta confirmada — 15/12/2026
+
+[Evidência sanitizada e dados de reprodução](evidence/marco-4-2026-12-15/confirmed-account.json).
+
+A conta criada e confirmada pelo usuário ficou acessível no frontend local9010, conectado à API de homologação. Perfil Nível1, preferências e acesso financeiro disponíveis. O bloqueio anterior por credenciais deixou de impedir esse reteste. Não foi obtida/copied senha nem sessão para outro domínio.
+
+### Passou
+
+- Home com quatro carteiras zeradas, lista de contratos vazia e navegação de Perfil/Contratos.
+- Preparada pela API uma massa isolada claramente fictícia: contrato de R$1.000,00, uma participação, origem CONTRACT_VALUE, motor próprio. Isso **não** valida a criação do contrato pela UI.
+- Finalização200 sem pendências; ledger/carteiras existentes permaneceram iguais antes/depois. Nenhum depósito real, transferência ou saque foi feito.
+- Índice100 e posição inicial1.000; uma execução Applied levou o índice a99,9235183502 e a posição a999,24. Card/lista/detalhe do Admin, participante e detalhe do Cliente conferiram. Gráfico do Cliente usa valor monetário real, não índice.
+- Home mostrou Total e Strategy999,24, mantendo Depósito e Patrimônio zero. Ocultar/mostrar valores passou.
+- Pausa manteve999,24, com badge Pausado. Retomada preservou o mesmo ciclo; execução repetida respondeu AlreadyApplied e não aplicou outra variação.
+- Encerramento do motor fictício respondeu200, vínculo Disconnected e badge Encerrado; série gráfica histórica continuou visível. Motor de teste ficou definitivamente Closed, sem reaproveitar motor de outro contrato.
+
+### Corrigido no frontend
+
+- O saldo atual do resumo de contrato na Home dependia de uma apresentação opcional nunca fornecida. Agora usa a posição individual disponível da API, preservando NotAvailable e sem adicionar campos.
+- Contador corrigido para “1 ativo”.
+- Rótulos/tooltip de data do gráfico respeitam o fuso escolhido, com fallback para o aparelho; não exibirUTC quando a conta estiver em automático no Brasil.
+
+### Pendência real de backend/produto — M4-PROJECTION-DISCONNECTED
+
+Após fechar o motor da massa, o vínculo guarda `valueAtDisconnection=999.24`, mas:
+
+- GET admin/contracts/{id}: `currentBalance=null`, participante `currentValue.calculationStatus=NotAvailable`;
+- GET admin/wallets/clients: contrato `currentBalance=1000`, `valueSource=Capital`, consolidado1000 e variação NotAvailable;
+- no cliente, valor atual/aquisição ficam “—”, enquanto Strategy/Total voltam a1000 e o gráfico conserva a trajetória anterior.
+
+Confirmar a regra de posição após desconexão e alinhar as projeções. Não assumir no front que é preciso restaurar o capital inicial nem usar o snapshot para sobrescrever um NotAvailable. Os IDs do contrato/motor fictícios estão na evidência. Não é falta de depósito da conta: a divergência aparece depois de uma posição indexada Available e do encerramento bem-sucedido.
+
+### Limites e próximos testes
+
+- Os testes autenticados ocorreram nos frontends locais8080/9010 com API de homologação; não declarar login autenticado no domínio publicado como refeito.
+- Ainda faltam várias moedas/participantes, movimentos durante ciclo, próximo ciclo e fechamento soberano. Permanecem os pendentes de implementação da tabela principal.
+- Gráfico geral da Home continua indisponível conforme retorno do backend. Já a evolução dos contratos no card/expansão da Home tem endpoint engine-paper e ainda precisa integração no front; não atribuir isso ao backend.
+- Não foram alterados dados pessoais, preferência de moeda, documentos ou perfil real preenchidos pelo usuário.
+
+
+### Qualidade e publicação do hotfix do reteste
+
+- Cliente:624 testes passaram, lint e build aprovados. Hotfix`c611c70` publicado em homologação; todas as etapas da CI concluíram com sucesso: [execução49661873483](https://github.com/WillTbn/Strategy-analytics-v2/actions/runs/49661873483). Não inclui trabalho externo em PRODUCT.md ou no checklist legado do portal.
+- Admin:sem alteração de código publicada neste reteste; testes do worktree547 passaram. Runtime permanece442c003.
+- Testados localmente após os ajustes: saldo do contrato na Home999,24 antes do encerramento, contador1 ativo, ocultação/restauração e fuso automático do gráfico. Não há novos campos/ações nem alteração visual das telas aprovadas.
+
+Release final do Cliente: `/data/strategy-v2/releases/c611c70f9c0ef0c2b7d40be5ca8f5caeffeaf701`; hash do index público `3b930a4b22e2bc53b2ed12e67b947134d0399238758e24988c4929dfa43ff988`, igual ao arquivo ativado no servidor. Teste autenticado da conta continuou no frontend local com API de homologação; nenhuma sessão foi copiada para outro domínio.
