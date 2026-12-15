@@ -16,15 +16,26 @@
         <nav aria-label="Ações do motor">
           <button type="button" disabled title="Edição de tooltips indisponível">
             <img :src="img('imgInfo')" alt="" />Editar Tooltips</button
-          ><button type="button" disabled title="Pausa operacional indisponível">
-            <img :src="img('imgCirclePause')" alt="" />Pausar Lógica</button
+          ><button
+            type="button"
+            :disabled="loading || editing || !['Active', 'Paused'].includes(operationStatus)"
+            @click="$emit('pause')"
+          >
+            <img :src="img('imgCirclePause')" alt="" />{{
+              operationStatus === 'Paused' ? 'Retomar Lógica' : 'Pausar Lógica'
+            }}</button
           ><template v-if="editing"
-            ><button type="button" @click="$emit('cancel')">
+            ><button type="button" :disabled="loading" @click="$emit('cancel')">
               <img :src="asset('1484:80088', 'imgIcon')" alt="" />Cancelar</button
             ><button type="button" :disabled="!dirty || loading" @click="$emit('save')">
               <img :src="asset('1484:80088', 'imgSave')" alt="" />Salvar Alterações
             </button></template
-          ><button v-else type="button" :disabled="loading || !record" @click="$emit('edit')">
+          ><button
+            v-else
+            type="button"
+            :disabled="loading || !record || operationStatus === 'Closed'"
+            @click="$emit('edit')"
+          >
             <img :src="asset('1484:78333', 'imgPen')" alt="" />Editar Lógica
           </button>
         </nav>
@@ -52,9 +63,11 @@
             />{{
               metrics.configurationValid === true
                 ? 'Válida'
-                : metrics.configurationValid === false
-                  ? 'Inválida'
-                  : unavailable
+                : metrics.configurationStatus === 'Warning'
+                  ? 'Com avisos'
+                  : metrics.configurationValid === false
+                    ? 'Inválida'
+                    : unavailable
             }}</strong
           >
         </div>
@@ -94,8 +107,9 @@ const props = defineProps({
   loading: Boolean,
   metrics: { type: Object, default: () => ({}) },
   simulationAvailable: Boolean,
+  operationStatus: { type: String, default: null },
 })
-defineEmits(['close', 'cancel', 'save', 'edit'])
+defineEmits(['close', 'cancel', 'save', 'edit', 'pause'])
 const img = (name) => asset(props.editing ? '1484:80088' : '1484:78333', name)
 </script>
 <style scoped>

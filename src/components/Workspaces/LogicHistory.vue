@@ -25,7 +25,15 @@
         <div class="logic-history__group" role="group" aria-label="Período">
           <span>Período:</span>
           <div class="logic-history__options">
-            <q-btn v-for="label in periods" :key="label" outline no-caps disable :label="label" />
+            <q-btn
+              v-for="label in periods"
+              :key="label"
+              outline
+              no-caps
+              :aria-pressed="period === label"
+              :label="label"
+              @click="period = label"
+            />
           </div>
         </div>
         <div class="logic-history__group" role="group" aria-label="Granularidade">
@@ -36,8 +44,10 @@
               :key="label"
               outline
               no-caps
-              disable
               :label="label"
+              :aria-pressed="granularity === label"
+              :disable="view === 'table' && ['Atualização', 'Hora'].includes(label)"
+              @click="granularity = label"
             />
           </div>
         </div>
@@ -59,13 +69,30 @@
       </div>
     </header>
     <main class="logic-history__body">
+      <resource-state :state="chart.state" @retry="load" />
+      <resource-state v-if="view === 'table'" :state="aggregates.state" @retry="loadAggregates" />
       <template v-if="view === 'table'">
-        <p class="logic-history__availability" role="status">Histórico operacional indisponível.</p>
-        <grouped-temporal-table :groups="logicHistoryGroups" />
+        <p
+          v-if="
+            !chart.state.loading &&
+            !chart.state.error &&
+            !aggregates.state.loading &&
+            !aggregates.state.error &&
+            !aggregatePeriods.length
+          "
+          class="logic-history__availability"
+          role="status"
+        >
+          Nenhuma atualização disponível neste período.
+        </p>
+        <grouped-temporal-table :groups="logicHistoryGroups" :periods="aggregatePeriods" />
       </template>
       <temporal-chart
         v-else
-        :points="[]"
+        :points="points"
+        :fraction-digits="4"
+        notation="standard"
+        time-zone="America/Sao_Paulo"
         label="Histórico completo do motor"
         empty-text="Histórico operacional indisponível."
       />
@@ -73,17 +100,53 @@
   </section>
 </template>
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, onScopeDispose, ref, watch } from 'vue'
 import TemporalChart from 'src/components/Entity/TemporalChart.vue'
 import GroupedTemporalTable from 'src/components/Entity/GroupedTemporalTable.vue'
 import { logicHistoryGroups } from 'src/services/logicHistoryModel'
+import ResourceState from 'src/components/Finance/ResourceState.vue'
+import { useEnginePerformance } from 'src/composables/useEnginePerformance'
+import { useFinanceResource } from 'src/composables/useFinanceResource'
+import { financeGet } from 'src/services/financeService'
+import { operationPath } from 'src/services/engineOperations'
+import { engineAggregatePeriods, engineGranularity } from 'src/services/engineOperationModel'
+const props = defineProps({ engineId: { type: String, default: null } })
 defineEmits(['close'])
 const heading = ref(null)
 const view = ref('table')
+const period = ref('Ciclo trimestral'),
+  granularity = ref('Dia')
+const { chart, points, load } = useEnginePerformance(() => props.engineId, period, granularity)
+const aggregates = useFinanceResource()
+const aggregatePeriods = computed(() => engineAggregatePeriods(aggregates.state.data || []))
+async function loadAggregates() {
+  const data = chart.state.data
+  if (!data || !props.engineId) {
+    aggregates.reset()
+    return
+  }
+  await aggregates.load(
+    async () =>
+      (
+        await financeGet(`${operationPath(props.engineId)}/history/aggregates`, {
+          granularity: ['Week', 'Month'].includes(engineGranularity[granularity.value])
+            ? engineGranularity[granularity.value]
+            : 'Day',
+          fromUtc: data.fromUtc,
+          toUtc: data.toUtc,
+        })
+      ).data,
+  )
+}
+watch(() => chart.state.data, loadAggregates)
+onScopeDispose(() => aggregates.reset())
 const periods = ['Hoje', '7D', '30D', 'Mês', 'Ciclo trimestral', 'Tudo']
 const granularities = ['Atualização', 'Hora', 'Dia', 'Semana', 'Mês']
-// The published API exposes the engine catalog, not operational history.
-// Keep data-dependent controls unavailable until their HTTP contract exists.
+watch(view, (value) => {
+  if (value === 'table' && ['Atualização', 'Hora'].includes(granularity.value))
+    granularity.value = 'Dia'
+})
+// Export routes are not part of the published operational API.
 onMounted(() => heading.value?.focus())
 </script>
 <style scoped>

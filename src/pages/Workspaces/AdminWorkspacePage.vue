@@ -1,9 +1,16 @@
 <template>
   <q-page class="workspace" :class="'workspace--' + module">
+    <resource-state
+      v-if="module === 'logic' && !editor"
+      :state="logicOperations.state"
+      @retry="load"
+    />
     <keep-alive>
       <logic-selection
         v-if="module === 'logic' && !editor"
         :state="resource.state"
+        :metrics-by-id="logicMetrics"
+        :summary="logicSummary"
         @retry="load"
         @create="create"
         @select="(row, action) => openRow(row, action)"
@@ -400,10 +407,32 @@ import {
 } from 'src/services/adminWorkspaceModel'
 import { financeGet, money, dateLabel, columns } from 'src/services/financeService'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
+import { readEngineOperation } from 'src/services/engineOperations'
+import { operationMetrics } from 'src/services/engineOperationModel'
 const props = defineProps({ module: { type: String, required: true } })
 const route = useRoute(),
   router = useRouter(),
   resource = useFinanceResource()
+const logicOperations = useFinanceResource()
+const logicMetrics = computed(() =>
+  Object.fromEntries(
+    (logicOperations.state.data || []).map(([id, op]) => [id, operationMetrics(op)]),
+  ),
+)
+const logicSummary = computed(() => {
+  const entries = logicOperations.state.data
+  if (!entries) return {}
+  const ops = entries.map(([, op]) => op)
+  const active = ops.filter((op) => op?.status === 'Active')
+  const values = active.map((op) => operationMetrics(op).performancePercent)
+  return {
+    active: active.length,
+    performancePercent:
+      values.length && values.every((v) => v !== null)
+        ? values.reduce((a, b) => a + b, 0) / values.length
+        : null,
+  }
+})
 const tab = ref('main'),
   search = ref(''),
   status = ref(null),
@@ -661,9 +690,31 @@ const tableColumns = computed(() =>
 )
 async function load() {
   const r = ++revision
+  logicOperations.reset()
   await resource.load(() =>
     readWorkspaceCollection(financeGet, props.module, () => active && r === revision),
   )
+  if (active && r === revision && props.module === 'logic' && resource.state.data) {
+    const rows = [...resource.state.data]
+    const operations = await logicOperations.load(async () => {
+      const all = []
+      for (let i = 0; i < rows.length; i += 4) {
+        const batch = await Promise.all(
+          rows.slice(i, i + 4).map(async (row) => [row.id, await readEngineOperation(row.id)]),
+        )
+        if (!active || r !== revision) return []
+        all.push(...batch)
+      }
+      return all
+    })
+    if (active && r === revision && operations) {
+      const byId = Object.fromEntries(operations)
+      resource.state.data = rows.map((row) => ({
+        ...row,
+        status: byId[row.id]?.status ?? row.status,
+      }))
+    }
+  }
 }
 function create() {
   error.value = ''
@@ -711,6 +762,7 @@ function openRow(row, action) {
 }
 function closeEditor() {
   router.push({ query: {} })
+  if (props.module === 'logic') load()
 }
 function onSaved() {
   closeEditor()
@@ -747,6 +799,7 @@ onScopeDispose(() => {
   active = false
   revision++
   resource.reset()
+  logicOperations.reset()
 })
 </script>
 <style src="src/css/workspaces.scss" lang="scss"></style>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "baseline": "docs/evidence/qa-2026-11-16-inventory/classification.json",
   "additions": "docs/FRONTEND-PROGRESS-ADDITIONS.json",
   "excludedByReview": [
@@ -2075,7 +2075,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "LG05 — abertura: cabeçalho com seis indicadores, sete grupos estruturais e vínculos comparados com contextos completos. Edição, valores anteriores, cálculos condicionados a dados reais, descarte, teclado e celular testados; publicado. Persistência/projeções operacionais continuam bloqueios HTTP explícitos.",
+      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global.",
       "sources": [
         "src/components/Workspaces/LogicWorkspace.vue",
         "src/components/Workspaces/LogicPerformance.vue"
@@ -2083,7 +2083,7 @@
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#lógicas--estados-de-performance-e-simulação",
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-18-logic-structural/results.json"
+        "docs/evidence/marco-4-2026-12-15/results.json"
       ],
       "browser": "parcial histórica; frame integral pendente",
       "historicalCategory": "Ajuste de front"
@@ -2411,7 +2411,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "LG06 — edição: cabeçalho com seis indicadores, sete grupos estruturais e vínculos comparados com contextos completos. Edição, valores anteriores, cálculos condicionados a dados reais, descarte, teclado e celular testados; publicado. Persistência/projeções operacionais continuam bloqueios HTTP explícitos.",
+      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global.",
       "sources": [
         "src/components/Workspaces/LogicWorkspace.vue",
         "src/components/Workspaces/LogicPerformance.vue"
@@ -2419,7 +2419,7 @@
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#lógicas--estados-de-performance-e-simulação",
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/qa-2026-11-18-logic-structural/results.json"
+        "docs/evidence/marco-4-2026-12-15/results.json"
       ],
       "browser": "parcial histórica; frame integral pendente",
       "historicalCategory": "Ajuste de front"
@@ -2489,7 +2489,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Estados específicos têm evidência local/publicada; resultados, filtros operacionais, séries e gravação não são fornecidos pelo catálogo. Teste de estado isolado não aprova a execução real.",
+      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global.",
       "sources": [
         "src/components/Workspaces/LogicCard.vue",
         "src/components/Workspaces/LogicHistory.vue",
@@ -2497,7 +2497,8 @@
       ],
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#lg09--tabela-completa-recuperada-1411-complemento",
-        "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json"
+        "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
+        "docs/evidence/marco-4-2026-12-15/results.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"

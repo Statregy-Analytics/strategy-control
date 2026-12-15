@@ -70,17 +70,23 @@ const props = defineProps({
   currency: { type: String, default: null },
   label: { type: String, default: 'Evolução histórica' },
   emptyText: { type: String, default: 'Performance histórica indisponível.' },
+  fractionDigits: { type: Number, default: 2 },
+  notation: { type: String, default: 'compact' },
+  timeZone: { type: String, default: undefined },
 })
 const geometry = computed(() => chartGeometry(props.points, props.mode))
 const dateLabel = (timestamp) =>
-  new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' }).format(
-    timestamp,
-  )
+  new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+    timeZone: props.timeZone,
+  }).format(timestamp)
 const valueLabel = (value) =>
   new Intl.NumberFormat('pt-BR', {
     ...(props.currency ? { style: 'currency', currency: props.currency } : {}),
-    notation: 'compact',
-    maximumFractionDigits: 2,
+    notation: props.notation,
+    maximumFractionDigits: props.fractionDigits,
   }).format(value)
 </script>
 <style scoped>

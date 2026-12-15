@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-15",
+  "frontend": "localhost:8080",
+  "backend": "homologacao",
+  "published": false,
+  "scope": "Primeira integracao operacional; Marco 4 nao concluido",
+  "testEngine": {
+    "id": "5240276a-11fc-4cf5-9a9e-4eba8bfcc764",
+    "selectable": false,
+    "linkedContracts": 0,
+    "finalStatus": "Paused",
+    "finalIntensityPercent": 21
+  },
+  "api": {
+    "operation": {
+      "httpStatus": 200
+    },
+    "/chart?period=All&granularity=Update": {
+      "httpStatus": 200
+    },
+    "/history?page=1&pageSize=200": {
+      "httpStatus": 200
+    },
+    "/history/aggregates?granularity=Day": {
+      "httpStatus": 200
+    }
+  },
+  "browserPassed": [
+    "ficha sem operacao: erro especifico e pausa indisponivel",
+    "leitura de configuracao e indice real",
+    "pausar: Active -> Paused",
+    "retomar: Paused -> Active sem novo ciclo",
+    "editar intensidade:20 ->21 e reconsulta",
+    "tabela de atualizacoes com indice e direcao",
+    "LG09 com agregados reais e contagem zero",
+    "periodo Hoje e granularidade Hora no grafico",
+    "retorno do historico para a ficha",
+    "cards e lista com indice/status reais apos enriquecimento",
+    "expansao de linha ativa e entrada no detalhe",
+    "Hora/Atualizacao indisponiveis na tabela de agregados; habilitadas no grafico"
+  ],
+  "notValidated": [
+    "dominio publicado com novo bundle",
+    "matriz integral de periodos/granularidades",
+    "primeira configuracao pela UI",
+    "contratos/carteiras/portal Marco 4"
+  ],
+  "automated": {
+    "passed": 543,
+    "newTests": 12
+  },
+  "checks": {
+    "lint": "passed",
+    "build": "passed after final refinements",
+    "diffCheck": "preexisting whitespace in docs/Api/milestone-3-swagger.json; check task files separately"
+  }
+}

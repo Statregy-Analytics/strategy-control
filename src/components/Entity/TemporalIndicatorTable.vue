@@ -4,23 +4,30 @@
       <thead>
         <tr>
           <th scope="col">Indicador</th>
-          <th scope="col">—</th>
+          <th v-for="column in displayColumns" :key="column.id" scope="col">{{ column.label }}</th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="indicator in indicators" :key="indicator">
+        <tr v-for="(indicator, index) in indicators" :key="indicator">
           <th scope="row">{{ indicator }}</th>
-          <td>Indisponível</td>
+          <td v-for="column in displayColumns" :key="column.id">
+            {{ column.values?.[index] ?? '—' }}
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
 </template>
 <script setup>
-defineProps({
+import { computed } from 'vue'
+const props = defineProps({
   indicators: { type: Array, required: true },
   label: { type: String, default: 'Indicadores temporais' },
+  columns: { type: Array, default: () => [] },
 })
+const displayColumns = computed(() =>
+  props.columns.length ? props.columns : [{ id: 'empty', label: '—' }],
+)
 </script>
 <style scoped>
 .indicator-scroll {

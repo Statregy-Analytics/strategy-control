@@ -30,12 +30,14 @@
       </div>
     </template>
     <div class="logic-summary">
-      <div v-for="label in metrics" :key="label">
+      <div v-for="(label, index) in metrics" :key="label">
         <small>{{ label }}</small
-        ><strong>Indisponível</strong>
+        ><strong>{{ metricValues[index] }}</strong>
       </div>
     </div>
     <div class="logic-performance__body">
+      <resource-state :state="chartResource.state" @retry="load" />
+      <resource-state v-if="view === 'table'" :state="updates.state" @retry="load" />
       <div class="logic-controls logic-filters">
         <div>
           <small>Período</small><q-btn-toggle v-model="period" no-caps :options="periodOptions" />
@@ -65,7 +67,10 @@
           </div>
         </aside>
         <temporal-chart
-          :points="[]"
+          :points="subject === 'Motor' ? points : []"
+          :fraction-digits="4"
+          notation="standard"
+          time-zone="America/Sao_Paulo"
           :mode="chart"
           :label="subject === 'Motor' ? 'Índice do motor' : subject"
           :empty-text="
@@ -80,6 +85,7 @@
       <temporal-indicator-table
         v-else-if="subject === 'Motor'"
         :indicators="logicTemporalIndicators"
+        :columns="updateColumns"
         :label="'Indicadores — ' + subject"
       />
       <div v-else class="workspace-empty" role="status">
@@ -116,13 +122,24 @@
   </profile-section>
 </template>
 <script setup>
-import { ref } from 'vue'
+import { computed, onScopeDispose, ref, watch } from 'vue'
 import LogicSimulationTables from './LogicSimulationTables.vue'
 import ProfileSection from 'src/components/Entity/ProfileSection.vue'
 import TemporalChart from 'src/components/Entity/TemporalChart.vue'
 import TemporalIndicatorTable from 'src/components/Entity/TemporalIndicatorTable.vue'
 import { logicTemporalIndicators } from 'src/services/logicPerformanceModel'
-defineProps({ editing: Boolean })
+import ResourceState from 'src/components/Finance/ResourceState.vue'
+import { useEnginePerformance } from 'src/composables/useEnginePerformance'
+import { structuralNumber, structuralPercent } from 'src/services/logicStructuralModel'
+import { logicStateLabel } from 'src/services/logicDirectoryModel'
+import { useFinanceResource } from 'src/composables/useFinanceResource'
+import { readEngineUpdates } from 'src/services/engineOperations'
+import { engineUpdateColumns } from 'src/services/engineOperationModel'
+const props = defineProps({
+  editing: Boolean,
+  engineId: { type: String, default: null },
+  operation: { type: Object, default: null },
+})
 defineEmits(['history'])
 const historyButton = ref(null)
 defineExpose({ focusHistory: () => historyButton.value?.$el?.focus() })
@@ -133,6 +150,59 @@ const days = ref('days'),
   chart = ref('line'),
   subject = ref('Motor'),
   arrangement = ref('below')
+const {
+  chart: chartResource,
+  points,
+  load,
+} = useEnginePerformance(() => props.engineId, period, granularity)
+const updates = useFinanceResource()
+let active = true,
+  request = 0
+const updateColumns = computed(() => engineUpdateColumns(updates.state.data || []))
+watch(
+  [() => chartResource.state.data, view, subject],
+  async ([data, currentView, currentSubject]) => {
+    const current = ++request
+    updates.reset()
+    if (!data || currentView !== 'table' || currentSubject !== 'Motor') return
+    await updates.load(() =>
+      readEngineUpdates(
+        props.engineId,
+        { fromUtc: data.fromUtc, toUtc: data.toUtc },
+        () => active && current === request,
+      ),
+    )
+  },
+)
+onScopeDispose(() => {
+  active = false
+  request++
+  updates.reset()
+})
+const metricValues = computed(() => {
+  const op = props.operation,
+    cycle = op?.currentCycle
+  const initial = cycle?.initialIndex,
+    current = op?.currentIndex,
+    final = cycle?.sovereignFinalIndex
+  return [
+    structuralNumber(current, 4),
+    structuralPercent(
+      typeof initial === 'number' && initial !== 0 && typeof current === 'number'
+        ? (current / initial - 1) * 100
+        : null,
+    ),
+    structuralPercent(cycle?.targetPercent),
+    structuralNumber(final, 4),
+    structuralNumber(
+      typeof final === 'number' && typeof current === 'number' ? final - current : null,
+      4,
+    ),
+    '—',
+    '—',
+    op?.status ? logicStateLabel(op.status) : '—',
+  ]
+})
 const options = (labels) => labels.map((label) => ({ label, value: label }))
 const dayOptions = [
   { label: 'Dias', value: 'days' },

@@ -1,5 +1,11 @@
 ## BTC/versões e ordem das redes — dois pontos encerrados —07/12/2026
 
+## Marco 4 — integração iniciada — 15/12/2026
+
+[Checklist de integração, testes e pendências](MARCO-4-CHECKLIST.md) · [Evidências](evidence/marco-4-2026-12-15/results.json).
+
+Primeira integração operacional de Lógicas testada localmente com a API de homologação: parâmetros reais, gravação versionada, pausa/retomada, gráfico e histórico. Sem novas telas/ações; execução manual e monitor de fila aguardam designer por decisão do usuário. Contratos, carteiras, transações e portal do Marco 4 ainda precisam integração. Ainda não publicado nesta rodada. O inventário visual 293/292/1/0 (implementação existente100%, prontos99,7%) não representa conclusão do Marco 4.
+
 [Integração e reteste posterior](QA-2026-12-07-BTC-ALTERNATIVAS.md). Alternatives/alternativeOf integrados no CT06.1; versão escolhida mantém ID/tag/rede próprios. UI WBTC salvou e retomou; API comprovou BTCB/WBTC/CSV e as três redes padrão corrigidas numa primeira inclusão isolada. Seleções históricas continuam preservadas, sem classificá-las como erro. Vínculos temporários removidos; rascunho de teste ficou vazio, sem clientes/finalização. **As pendências anteriores destes dois pontos não permanecem como bloqueios de API.** Publicadoe4c1b5b;512 testes da fonte limpa/lint/build/auditoria passaram. Seletor BTCB conferido no publicado sem nova gravação. Publicação e limites no relatório. Panorama293/292/1/0, implementação100%, prontos99,7%; sem homologação global.
 
 ## Redes dos criptoativos — atualização de07/12/2026
@@ -289,7 +295,7 @@ Atualização: 18/11/2026. Este é o índice desta revisão ampla. Evidências a
 <!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em 2026-12-07. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
+Atualizado em 2026-12-15. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
 
 | Situação | Quantidade |
 | --- | ---: |

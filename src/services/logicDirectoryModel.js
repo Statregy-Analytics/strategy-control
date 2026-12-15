@@ -22,6 +22,7 @@ export function logicState(value) {
       Inativo: 'inactive',
       Inativa: 'inactive',
       Closed: 'closed',
+      Draft: 'draft',
       Encerrado: 'closed',
     }[value] || null
   )
@@ -34,6 +35,7 @@ export function logicStateLabel(value) {
       analysis: 'Em Análise',
       inactive: 'Inativo',
       closed: 'Encerrado',
+      draft: 'Rascunho',
     }[logicState(value)] ||
     value ||
     '—'

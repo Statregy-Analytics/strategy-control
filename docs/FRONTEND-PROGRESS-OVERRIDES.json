@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "method": "Estados de implementação atualizados apenas onde existe evidência específica; done significa front pronto, não ausência de dependência HTTP. validation é implementação existente que precisa revalidação/comparação. adjustment inclui completar/corrigir código e não significa necessariamente uma tela do zero.",
   "items": {
     "4:25513": {
@@ -776,13 +776,13 @@
     },
     "1484:78227": {
       "front": "done",
-      "reason": "LG05 — abertura: cabeçalho com seis indicadores, sete grupos estruturais e vínculos comparados com contextos completos. Edição, valores anteriores, cálculos condicionados a dados reais, descarte, teclado e celular testados; publicado. Persistência/projeções operacionais continuam bloqueios HTTP explícitos.",
-      "evidence": "docs/evidence/qa-2026-11-18-logic-structural/results.json"
+      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global.",
+      "evidence": "docs/evidence/marco-4-2026-12-15/results.json"
     },
     "1484:79982": {
       "front": "done",
-      "reason": "LG06 — edição: cabeçalho com seis indicadores, sete grupos estruturais e vínculos comparados com contextos completos. Edição, valores anteriores, cálculos condicionados a dados reais, descarte, teclado e celular testados; publicado. Persistência/projeções operacionais continuam bloqueios HTTP explícitos.",
-      "evidence": "docs/evidence/qa-2026-11-18-logic-structural/results.json"
+      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global.",
+      "evidence": "docs/evidence/marco-4-2026-12-15/results.json"
     },
     "1484:82147": {
       "front": "done",
@@ -1140,6 +1140,10 @@
       "blockers": [],
       "reason": "07/12 reteste posterior: alternatives/alternativeOf explícitos integrados, seleção BTCB/WBTC usa IDs próprios. UI WBTC salvou/recarregou; API comprovou versões/CSV e primeiras inclusões AIOZ/KII/M corretas. Bloqueios HTTP anteriores encerrados; limites específicos no relatório. Publicadoe4c1b5b:512 testes/lint/build/auditoria e seleção BTCB no navegador publicado aprovados.",
       "evidence": "docs/evidence/qa-2026-12-07-btc-alternatives/results.json"
+    },
+    "1484:83540": {
+      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global.",
+      "evidence": "docs/evidence/marco-4-2026-12-15/results.json"
     }
   },
   "validationNotes": [

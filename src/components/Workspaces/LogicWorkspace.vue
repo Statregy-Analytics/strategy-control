@@ -3,17 +3,20 @@
     class="workspace"
     :class="{ 'logic-creation': !recordId, 'logic-detail': Boolean(recordId) }"
   >
-    <logic-history v-if="historyOpen" @close="closeHistory" />
+    <logic-history v-if="historyOpen" :engine-id="recordId" @close="closeHistory" />
     <logic-detail-header
       v-if="recordId && !historyOpen"
       :record="source"
       :editing="editing"
       :dirty="dirty"
-      :loading="resource.state.loading"
+      :loading="resource.state.loading || operation.state.loading || saving"
+      :metrics="operationMetrics"
+      :operation-status="operation.state.data?.status"
       @close="$emit('close')"
       @edit="editing = true"
       @cancel="cancel"
       @save="confirm"
+      @pause="pause"
     />
     <header v-if="!recordId" v-show="!historyOpen" class="workspace-header">
       <div>
@@ -66,15 +69,17 @@
         >Não foi possível carregar as moedas.
         <q-btn flat no-caps label="Tentar novamente" @click="loadCatalog"
       /></q-banner>
-      <q-banner v-if="error" class="workspace-error" role="alert">{{ error }}</q-banner
-      ><resource-state :state="resource.state" @retry="load">
+      <q-banner v-if="error" class="workspace-error" role="alert">{{ error }}</q-banner>
+      <resource-state v-if="recordId" :state="operation.state" @retry="loadOperation" />
+      <resource-state :state="resource.state" @retry="load">
         <logic-structural-definitions
           v-if="recordId && configurationExpanded"
           :model-value="form"
           @collapse="configurationExpanded = false"
           @patch="patchStructural"
           :baseline="baselineForm"
-          :editing="editing"
+          :editing="editing && !saving && operation.state.data?.status !== 'Closed'"
+          :interval-options="engineIntervals"
         />
         <logic-configuration
           v-else-if="recordId"
@@ -159,7 +164,13 @@
           >
             <logic-detail-links :editing="editing" />
           </section>
-          <logic-performance ref="performance" :editing="editing" @history="historyOpen = true" />
+          <logic-performance
+            ref="performance"
+            :editing="editing"
+            :engine-id="recordId"
+            :operation="operation.state.data"
+            @history="historyOpen = true"
+          />
         </template>
       </resource-state>
     </main>
@@ -197,6 +208,18 @@ import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { financeGet } from 'src/services/financeService'
 import { getPreferenceCatalog } from 'src/services/customerService'
 import {
+  readEngineOperation,
+  saveEngineConfiguration,
+  toggleEnginePause,
+} from 'src/services/engineOperations'
+import {
+  operationForm,
+  engineConfiguration,
+  engineIntervals,
+  engineError,
+  engineDate,
+} from 'src/services/engineOperationModel'
+import {
   initialLogic,
   projectedFinalIndex,
   validateLogic,
@@ -223,6 +246,8 @@ const form = ref(initialLogic()),
   editing = ref(!props.recordId || props.startEditing),
   error = ref(''),
   resource = useFinanceResource(),
+  operation = useFinanceResource(),
+  saving = ref(false),
   contracts = useFinanceResource(),
   currencyOptions = ref([]),
   catalogError = ref(false),
@@ -241,6 +266,22 @@ watch(
 )
 
 const baseline = ref('')
+const operationMetrics = computed(() => {
+  const value = operation.state.data
+  return {
+    currentIndex: value?.currentIndex,
+    configurationValid:
+      value?.configuration?.validationStatus === 'Valid'
+        ? true
+        : value?.configuration?.validationStatus === 'Invalid'
+          ? false
+          : null,
+    configurationStatus: value?.configuration?.validationStatus,
+    lastRun: value?.lastWindowStartUtc,
+    startDate: engineDate(value?.currentCycle?.startsAtUtc),
+    endDate: engineDate(value?.currentCycle?.endsAtUtc),
+  }
+})
 const baselineForm = computed(() => (baseline.value ? JSON.parse(baseline.value) : {}))
 const dirty = computed(() => JSON.stringify(form.value) !== baseline.value),
   validationError = computed(() => validateLogic(form.value))
@@ -338,6 +379,17 @@ async function load() {
     }
     return row
   })
+  if (active && source.value) await loadOperation()
+}
+async function loadOperation() {
+  const value = await operation.load(() => readEngineOperation(props.recordId))
+  if (!active || value === undefined) return
+  if (value) {
+    source.value = { ...source.value, status: value.status }
+    form.value = { ...catalogLogicForm(source.value), ...operationForm(value) }
+    if (value.status === 'Closed') editing.value = false
+  }
+  baseline.value = JSON.stringify(form.value)
 }
 function patchStructural(patch) {
   form.value = { ...form.value, ...patch }
@@ -349,15 +401,63 @@ function saveDraft() {
   error.value = form.value.name.trim() ? '' : 'Informe o nome do motor.'
   if (!error.value) unavailable()
 }
-function confirm() {
+async function confirm() {
+  if (saving.value) return
   if (props.recordId) {
     error.value = validateStructuralDraft(form.value, baselineForm.value)
-    if (!error.value) unavailable()
+    if (error.value) return
+    if (
+      operation.state.loading ||
+      operation.state.error ||
+      operation.state.data?.status === 'Closed'
+    )
+      return
+    if (
+      ['initialIndex', 'target', 'startDate', 'endDate', 'closingAt'].some(
+        (key) => form.value[key] !== baselineForm.value[key],
+      )
+    ) {
+      error.value =
+        'Os parâmetros do ciclo não podem ser alterados pela gravação da configuração operacional.'
+      return
+    }
+    let payload
+    try {
+      payload = engineConfiguration(form.value, operation.state.data.configuration)
+    } catch (e) {
+      error.value = e.message
+      return
+    }
+    saving.value = true
+    try {
+      await saveEngineConfiguration(props.recordId, payload, Boolean(operation.state.data))
+      if (!active) return
+      editing.value = false
+      await loadOperation()
+      emit('readonly')
+    } catch (e) {
+      if (active) error.value = engineError(e)
+    } finally {
+      saving.value = false
+    }
     return
   }
   error.value = validateLogic(form.value)
   validationOpen.value = true
   if (!error.value) unavailable()
+}
+async function pause() {
+  if (saving.value || editing.value) return
+  saving.value = true
+  error.value = ''
+  try {
+    await toggleEnginePause(props.recordId, operation.state.data?.status)
+    if (active) await loadOperation()
+  } catch (e) {
+    if (active) error.value = engineError(e)
+  } finally {
+    saving.value = false
+  }
 }
 function cancel() {
   if (props.recordId && editing.value) {
@@ -387,6 +487,7 @@ loadCatalog()
 onScopeDispose(() => {
   active = false
   resource.reset()
+  operation.reset()
   contracts.reset()
 })
 </script>
