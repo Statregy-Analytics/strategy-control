@@ -10,7 +10,8 @@
   ],
   "automated": {
     "client": 629,
-    "adminWorktree": 550
+    "adminWorktree": 550,
+    "adminIsolatedRelease": 531
   },
   "notBrowserValidated": [
     "Connected paper current balance",
@@ -26,5 +27,23 @@
     "LG09 complement, exports, simulation and comparison"
   ],
   "personalDataChanged": false,
-  "financialWrites": false
+  "financialWrites": false,
+  "adminCommit": "907721a",
+  "published": {
+    "admin": {
+      "release": "m4-20261215-907721a",
+      "sha256": "508aa52b0ac8b26e04d47b4321e1d1ffa1c0530bbf9aa3e8814c0f6879308878",
+      "browserPassed": [
+        "Disconnected link with entry BRL1000, index100.0000 and unavailable current position",
+        "Empty links table and zero connected count"
+      ]
+    },
+    "client": {
+      "commit": "a2ed606",
+      "ciRun": 49691980212,
+      "ciConclusion": "success",
+      "sha256": "2c4e1715f2fccfdb2ee7e003ff38399d070b9fbd5150e7568c62f4f51ef5fb2b",
+      "browser": "Login visible; authenticated graphs validated locally with homologation API"
+    }
+  }
 }
