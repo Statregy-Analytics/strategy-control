@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "clientCommit": "a2ed606",
+  "browserEnvironment": "localhost:8080/9010 with homologation API",
+  "browserPassed": [
+    "Home contract sparkline and expanded chart",
+    "Contract list historical sparkline",
+    "Closed engine historical link and entry amount",
+    "Paused engine no links and confirmed zero count"
+  ],
+  "automated": {
+    "client": 629,
+    "adminWorktree": 550
+  },
+  "notBrowserValidated": [
+    "Connected paper current balance",
+    "injected HTTP failures and session changes",
+    "authenticated client published bundle"
+  ],
+  "backendPending": [
+    "M4-PROJECTION-DISCONNECTED"
+  ],
+  "frontendRemaining": [
+    "engine create/initial activation/new cycle/close UI",
+    "transaction period variation",
+    "LG09 complement, exports, simulation and comparison"
+  ],
+  "personalDataChanged": false,
+  "financialWrites": false
+}

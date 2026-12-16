@@ -162,7 +162,12 @@
             tabindex="-1"
             aria-label="Papéis Vinculados ao Motor"
           >
-            <logic-detail-links :editing="editing" />
+            <logic-detail-links
+              :editing="editing"
+              :state="papers.state"
+              :operation="operation.state.data"
+              @retry="loadPapers"
+            />
           </section>
           <logic-performance
             ref="performance"
@@ -206,6 +211,7 @@ import LogicDetailLinks from './LogicDetailLinks.vue'
 import { catalogLogicForm, validateStructuralDraft } from 'src/services/logicStructuralModel'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { financeGet } from 'src/services/financeService'
+import { readEnginePapers } from 'src/services/enginePapers'
 import { getPreferenceCatalog } from 'src/services/customerService'
 import {
   readEngineOperation,
@@ -247,6 +253,7 @@ const form = ref(initialLogic()),
   error = ref(''),
   resource = useFinanceResource(),
   operation = useFinanceResource(),
+  papers = useFinanceResource(),
   saving = ref(false),
   contracts = useFinanceResource(),
   currencyOptions = ref([]),
@@ -270,6 +277,10 @@ const operationMetrics = computed(() => {
   const value = operation.state.data
   return {
     currentIndex: value?.currentIndex,
+    linkCount:
+      papers.state.loading || papers.state.error || !Array.isArray(papers.state.data)
+        ? null
+        : papers.state.data.filter((row) => row.binding.connectionStatus === 'Connected').length,
     configurationValid:
       value?.configuration?.validationStatus === 'Valid'
         ? true
@@ -379,7 +390,12 @@ async function load() {
     }
     return row
   })
-  if (active && source.value) await loadOperation()
+  if (active && source.value) await Promise.all([loadOperation(), loadPapers()])
+}
+async function loadPapers() {
+  if (!props.recordId) return
+  const id = props.recordId
+  await papers.load(() => readEnginePapers(id, () => active && props.recordId === id))
 }
 async function loadOperation() {
   const value = await operation.load(() => readEngineOperation(props.recordId))
@@ -488,6 +504,7 @@ onScopeDispose(() => {
   active = false
   resource.reset()
   operation.reset()
+  papers.reset()
   contracts.reset()
 })
 </script>

@@ -4367,7 +4367,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "Itens5/6: bloqueios por nivel, estados vazios/lista e destinos do perfil conforme referencias353/359. Nivel0 e navegacao real testados publicados; niveis1-3 controlados. 15/12 Marco4: conta confirmada testada localmente com API de homologacao, Home vazia e com contrato ficticio indexado1000 ->999.24, ocultacao e posicao do resumo corrigida. Divergencia de projecao apos desconexao registrada; isso nao conclui Marco4.",
+      "reason": "Itens5/6: bloqueios por nivel, estados vazios/lista e destinos do perfil conforme referencias353/359. Nivel0 e navegacao real testados publicados; niveis1-3 controlados. 15/12 Marco4: conta confirmada testada localmente com API de homologacao, Home vazia e com contrato ficticio indexado1000 ->999.24, ocultacao e posicao do resumo corrigida. Divergencia de projecao apos desconexao registrada; isso nao conclui Marco4. 15/12: integrados gráficos engine-paper na Home/lista e leitura independente dos papéis na ficha do motor; vínculo encerrado e vazio testados localmente com API de homologação. Não encerra integração Marco4.",
       "sources": [
         "portal:src/system/pages/DashboardPage.vue",
         "portal:src/system/components/wallet/WalletTotal.vue"
@@ -4375,7 +4375,7 @@
       "evidence": [
         "portal:docs/QA-2026-10-19-HOME.md",
         "docs/QA-2026-11-12-RETESTE-PERFIL-CONTRATOS.md",
-        "docs/evidence/marco-4-2026-12-15/confirmed-account.json"
+        "docs/evidence/marco-4-2026-12-15/paper-charts.json"
       ],
       "browser": "histórica; não repetida em 16/11",
       "historicalCategory": "Bloqueio backend"

@@ -2014,3 +2014,8 @@ A matriz [itens do Éric](QA-2026-11-21-ITENS-ERIC-PUBLICACAO.md) foi atualizada
 ### Revisão visual de 25/11 — lote de 14
 
 12 estados revalidados visualmente; EC01 vazio e documentos de imóvel com referências conflitantes permanecem em revalidação. Cadastro e empréstimos por etapas preservados. [Evidências e limites da revisão](QA-2026-11-25-REVALIDACAO-18.md#resultado-da-revisão-visual-dos-14--2511). Correções publicadas em 25/11; Home zerada, Contratos e LG07 conferidos no ambiente. Comunicação/Empréstimos limitados pelos níveis 2/3. Aprovação visual não encerra integração HTTP.
+
+
+### Marco4 — gráficos e papéis · 15/12/2026
+
+Integrados os gráficos por contrato da Home/listagem e a leitura de papéis na ficha do motor, mantendo as composições existentes. Testes/limites/publicação e pendências reais em [MARCO-4-CHECKLIST.md](MARCO-4-CHECKLIST.md). O inventário visual não mede a conclusão HTTP do Marco4.

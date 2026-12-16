@@ -28,17 +28,17 @@
             <tbody>
               <tr v-for="row in state.data || []" :key="row.id">
                 <th scope="row">{{ row.name || row.id }}</th>
-                <td>{{ num(row.entryAmount) }}</td>
-                <td>{{ num(row.connectionIndex) }}</td>
-                <td>{{ num(row.currentIndex) }}</td>
+                <td>{{ amount(row.entryAmount, row.currencyCode) }}</td>
+                <td>{{ num(row.connectionIndex, 4) }}</td>
+                <td>{{ num(row.currentIndex, 4) }}</td>
                 <td>
-                  <strong>{{ num(row.currentAmount) }}</strong>
+                  <strong>{{ amount(row.currentAmount, row.currencyCode) }}</strong>
                 </td>
                 <td :class="tone(row.variationPercent)">
                   {{ percent(row.variationPercent, 3, true) }}
                 </td>
-                <td :class="{ positive: row.status === 'Active' }">
-                  {{ row.status === 'Active' ? 'Ativo' : row.status || 'Indisponível' }}
+                <td :class="{ positive: status(row) === 'Ativo' }">
+                  {{ status(row) }}
                 </td>
               </tr>
               <tr v-if="!state.data?.length">
@@ -86,12 +86,23 @@ import {
   structuralNumber as num,
   structuralPercent as percent,
 } from 'src/services/logicStructuralModel'
+import { money } from 'src/services/financeService'
+import { enginePaperStatus } from 'src/services/enginePapers'
 import { numberInputValue } from 'src/services/numberInputValue'
 const props = defineProps({
   editing: Boolean,
+  operation: { type: Object, default: null },
   state: { type: Object, default: () => ({ loading: false, error: null, data: null }) },
 })
 defineEmits(['retry'])
+const amount = (value, currency) =>
+  value === null || !/^[A-Z]{3}$/.test(currency || '') ? '—' : money(value, currency)
+const status = (row) =>
+  row.binding
+    ? enginePaperStatus(row, props.operation)
+    : row.status === 'Active'
+      ? 'Ativo'
+      : row.status || 'Indisponível'
 const info = computed(() => structuralAsset(props.editing ? '1484:80717' : '1484:78914', 'imgInfo'))
 const tone = (value) =>
   numberInputValue(value) > 0 ? 'positive' : numberInputValue(value) < 0 ? 'negative' : ''
