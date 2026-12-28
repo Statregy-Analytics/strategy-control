@@ -58,7 +58,12 @@
               :model-value="
                 modelValue.noCycle
                   ? 'Sem ciclo'
-                  : modelValue.startMoment ? cycleMomentLabel({ date: modelValue.startDate, moment: modelValue.startMoment }) : engineTime(modelValue.cycleStartsAt)
+                  : modelValue.startMoment
+                    ? cycleMomentLabel({
+                        date: modelValue.startDate,
+                        moment: modelValue.startMoment,
+                      })
+                    : engineTime(modelValue.cycleStartsAt)
               "
               kind="text"
               :info="img('imgInfo')"
@@ -238,11 +243,11 @@
                 <dl>
                   <div>
                     <dt>Teto {{ band.lower }}:</dt>
-                    <dd>{{ num(projection[band.key + 'Top']) }}</dd>
+                    <dd>{{ num(projection[band.key + 'Top'], 4) }}</dd>
                   </div>
                   <div>
                     <dt>Piso {{ band.lower }}:</dt>
-                    <dd>{{ num(projection[band.key + 'Bottom']) }}</dd>
+                    <dd>{{ num(projection[band.key + 'Bottom'], 4) }}</dd>
                   </div>
                 </dl>
               </div>
@@ -256,10 +261,10 @@
             </p>
             <div class="logic-structural-grid two">
               <div>
-                <small>Teto efetivo</small><strong>{{ num(projection.effectiveTop) }}</strong>
+                <small>Teto efetivo</small><strong>{{ num(projection.effectiveTop, 4) }}</strong>
               </div>
               <div>
-                <small>Piso efetivo</small><strong>{{ num(projection.effectiveBottom) }}</strong>
+                <small>Piso efetivo</small><strong>{{ num(projection.effectiveBottom, 4) }}</strong>
               </div>
             </div>
           </div>
@@ -272,7 +277,13 @@
         <div class="logic-structural-box">
           <div class="logic-structural-damping-head">
             <div>
-              <span>Ativada</span
+              <span>{{
+                modelValue.buffer === true
+                  ? 'Ativada'
+                  : modelValue.buffer === false
+                    ? 'Desativada'
+                    : 'Indisponível'
+              }}</span
               ><button
                 type="button"
                 role="switch"
@@ -437,6 +448,9 @@ function field(key, label, editable = false, kind = 'number') {
     modelValue: props.modelValue[key],
     label,
     kind,
+    ...(['initialIndex', 'dayOpeningIndex', 'monthOpeningIndex'].includes(key)
+      ? { digits: 4 }
+      : {}),
     editable: props.editing && editable,
     highlight: key === 'target',
     dimmed:
