@@ -1032,7 +1032,7 @@
 </template>
 
 <script setup>
-import { availableIndexedValue } from 'src/services/indexedProjection'
+import { primaryEngineBinding, availableIndexedValue } from 'src/services/indexedProjection'
 import ContractComposition from './ContractComposition.vue'
 import InformationIcon from 'src/components/Entity/InformationIcon.vue'
 import { WALLET_CURRENCIES } from 'src/services/walletModel'
@@ -1302,13 +1302,13 @@ function setCurrencyCode(code) {
   form.value.currencyCode = code
 }
 const primaryConnection = computed(
-  () =>
-    engines.state.data?.find((e) => e.engineId === form.value.primaryEngineId) ||
-    detail.state.data?.primaryEngine,
+  () => primaryEngineBinding(engines.state.data) || detail.state.data?.primaryEngine,
 )
 const connectionDate = computed(() =>
   primaryConnection.value?.connectedAtUtc
-    ? new Date(primaryConnection.value.connectedAtUtc).toLocaleString('pt-BR')
+    ? new Date(primaryConnection.value.connectedAtUtc).toLocaleString('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+      })
     : '',
 )
 const expectedEnd = computed(() => {

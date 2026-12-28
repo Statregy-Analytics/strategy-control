@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-28",
+  "environment": "Frontend localhost:8080 e API de homologação codebiz; publicação será registrada após ativação",
+  "backendDocumentation": {
+    "repository": "https://github.com/jaquiel/strategy-analytics/tree/docs",
+    "engineBlob": "dce0116bb72eb551304a089c72cb2a127b868403",
+    "contractsBlob": "2089812b8c2ad816fdd0a597f5a882cbe1f1211f"
+  },
+  "fixture": {
+    "engineId": "a6d791ba-e79d-440f-aa08-2095981a1024",
+    "name": "QA M4 28-12 SEM VINCULOS - FICTICIO",
+    "selectable": false,
+    "contracts": 0,
+    "finalStatus": "Closed",
+    "currentIndex": 100.0412301,
+    "walletWrites": false
+  },
+  "browserPassed": [
+    "Sem ciclo, adicionar e editar ciclo futuro",
+    "Alvo zero não bloqueante; salvar somente após mudança",
+    "Programar pausa e início; cancelar programação; pausa/retomada imediatas",
+    "Pausa na última atualização efetiva à meia-noite seguinte em Brasília",
+    "Novo ciclo na próxima atualização; sequência e sobreposição 409 sem perder formulário",
+    "Editar alvo/fechamento de ciclo Running e configuração em escritas separadas; releitura confirma",
+    "Prévia de exclusão e cancelar",
+    "CSV baixado pelo botão: datas Brasília, índice 4 casas; PDF indisponível desabilitado",
+    "Ciclo encerrado exibe índice real 100,0412 e fechamento real 28/12 15:34, sem aplicar alvo 102 artificialmente",
+    "Criação: desligar primeiro ciclo desabilita campos de ciclo, mantém índice inicial"
+  ],
+  "apiPassed": [
+    "Intervalo omitido assume 15 minutos",
+    "Ativação inicial sem primeiro ciclo",
+    "Execução manual isolada para preparar histórico; não valida worker automático",
+    "Excluir ciclo futuro; encerrar motor sem contratos",
+    "GET changes confirma alvo 1→2, final soberano 101→102, probabilidade 50→55; índice real preservado"
+  ],
+  "legacyBackendPending": [
+    {
+      "code": "M4-PROJECTION-DISCONNECTED",
+      "contractId": "0a3bb601-8bde-427a-8828-ec6b3553a074",
+      "snapshot": 999.24,
+      "currentBalance": null,
+      "participantCalculationStatus": "NotAvailable",
+      "note": "Reteste permanece divergente no contrato legado. Motor novo encerrado não reproduz currentCycle Running legado."
+    }
+  ],
+  "notValidated": [
+    "OnHold integrado no navegador",
+    "Matriz completa de gráficos/períodos/LG09",
+    "Frontend publicado: validar após deploy",
+    "Movimentação de contratos e carteiras nesta rodada",
+    "Portal: sem nova alteração nem sessão cliente testada nesta rodada"
+  ],
+  "remaining": [
+    "Criação completa do motor: campos desenhados versus catálogo sem correspondência definida",
+    "Encerrar com Disconnect/Move e desconectar contrato: endpoints existem; falta confirmar entrada/desenho aprovado, sem inventar ações",
+    "PDF de ciclo não implementado pela API; simulação integral, alerta de alvo alto e apresentação financeira cliente permanecem limites documentados"
+  ],
+  "quality": {
+    "worktreeTests": 566,
+    "lint": "passed",
+    "build": "passed",
+    "externalChanges": "Preservadas e excluídas da publicação; whitespace antigo do Swagger separado"
+  }
+}

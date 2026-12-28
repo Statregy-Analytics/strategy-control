@@ -692,7 +692,7 @@ test('138: unavailable current capital/index blocks even keyboard submission; fa
   assert.equal(failed.control.password.value, '')
 })
 
-test('participant entry preserves source currencies and index precision and rejects an inconsistent total', () => {
+test('participant entry preserves source currencies, sends at most eight index decimals and rejects an inconsistent total', () => {
   const input = {
     clientId: 'client',
     allocatedAmount: '200000',
@@ -706,7 +706,7 @@ test('participant entry preserves source currencies and index precision and reje
     { wallet: 'Free', currencyId: 'currency-BRL', amount: '145000.00' },
     { wallet: 'Applied', currencyId: 'currency-EUR', amount: '10000' },
   ])
-  assert.equal(payload.engineIndexAtEntry, input.engineIndexAtEntry)
+  assert.equal(payload.engineIndexAtEntry, 101.35001235)
   assert.equal(payload.contractRequestId, 'request')
   assert.equal(payload.observation, 'teste')
   assert.equal('entryDate' in payload, false)

@@ -17,42 +17,70 @@
     </h2>
     <div class="logic-structural-panel">
       <section class="logic-structural-group">
-        <h3><img :src="img('imgTarget')" alt="" />Parâmetros do Ciclo Trimestral</h3>
+        <h3><img :src="img('imgTarget')" alt="" />Parâmetros do Ciclo</h3>
         <div class="logic-structural-box">
           <p>
-            Define o alvo soberano do ciclo trimestral.<br />As atualizações, limites diários e
-            limites mensais controlam o percurso, mas o índice final soberano é aplicado no
-            fechamento do ciclo.
+            O alvo do ciclo e o índice final soberano são o mesmo dado: o alvo em percentual e o
+            índice final em valor.<br />As atualizações, limites diários e limites mensais controlam
+            o percurso, mas o índice final soberano é aplicado no fechamento do ciclo.
           </p>
           <div class="logic-structural-grid five">
             <parameter
-              v-bind="field('initialIndex', 'Índice inicial do motor')"
+              label="Índice inicial do ciclo"
+              :model-value="modelValue.initialIndex"
+              :digits="4"
               :info="img('imgInfo')"
-            /><parameter
-              v-bind="field('target', 'Alvo do Ciclo Trimestral', true)"
+              hint="Índice do motor no início do ciclo"
+            />
+            <parameter
+              v-bind="field('target', 'Alvo do Ciclo (%)', modelValue.cycleStatus === 'Running')"
               :info="img('imgInfo')"
-              tall
               :previous="editing ? percent(baseline.target, 2, true) : undefined"
-              previous-tone="positive"
-            /><parameter
+            />
+            <parameter
               label="Índice Final Soberano"
               :model-value="projection.finalIndex"
               :digits="4"
               :info="img('imgInfo')"
-              tall
               tone="strong"
               :hint="
-                'Calculado: ' +
-                num(modelValue.initialIndex) +
-                ' × (1 + ' +
-                percent(modelValue.target) +
-                ')'
+                modelValue.noCycle
+                  ? 'Sem ciclo'
+                  : 'Calculado: ' +
+                    num(modelValue.initialIndex, 4) +
+                    ' × (1 + ' +
+                    percent(modelValue.target) +
+                    ')'
               "
-            /><parameter
-              v-bind="field('startDate', 'Início do ciclo', false, 'date')"
+            />
+            <parameter
+              label="Início do ciclo"
+              :model-value="
+                modelValue.noCycle
+                  ? 'Sem ciclo'
+                  : modelValue.startMoment ? cycleMomentLabel({ date: modelValue.startDate, moment: modelValue.startMoment }) : engineTime(modelValue.cycleStartsAt)
+              "
+              kind="text"
               :info="img('imgInfo')"
-            /><parameter
-              v-bind="field('endDate', 'Fechamento do ciclo', false, 'date')"
+              hint="Definido na criação do ciclo"
+            />
+            <engine-moment-field
+              v-if="editing && modelValue.cycleStatus === 'Running'"
+              :date="modelValue.endDate"
+              :moment="modelValue.closingMoment"
+              label="Fechamento do ciclo"
+              @update:date="set('endDate', $event)"
+              @update:moment="set('closingMoment', $event)"
+            />
+            <parameter
+              v-else
+              label="Fechamento do ciclo"
+              :model-value="
+                modelValue.noCycle
+                  ? 'Sem ciclo'
+                  : cycleMomentLabel({ date: modelValue.endDate, moment: modelValue.closingMoment })
+              "
+              kind="text"
               :info="img('imgInfo')"
             />
           </div>
@@ -90,13 +118,13 @@
               grouped
               tall
             /><parameter
-              v-bind="field('startDate', 'Início do Ciclo Trimestral', false, 'date')"
+              v-bind="field('startDate', 'Início do Ciclo', false, 'date')"
               tall
             /><parameter
-              v-bind="field('endDate', 'Fechamento do Ciclo Trimestral', false, 'date')"
+              v-bind="field('endDate', 'Fechamento do Ciclo', false, 'date')"
               tall
             /><parameter
-              v-bind="field('estimatedUpdates', 'Atualizações estimadas no ciclo trimestral')"
+              v-bind="field('estimatedUpdates', 'Atualizações estimadas no ciclo')"
               :digits="0"
               grouped
               tall
@@ -310,11 +338,11 @@
         </div>
       </section>
       <section class="logic-structural-group">
-        <h3><img :src="img('imgCircleCheck')" alt="" />Fechamento Soberano do Ciclo Trimestral</h3>
+        <h3><img :src="img('imgCircleCheck')" alt="" />Fechamento Soberano do Ciclo</h3>
         <div class="logic-structural-box">
           <p>
             <strong
-              >No último ponto do ciclo trimestral, o índice do motor é forçado para o índice final
+              >No último ponto do ciclo, o índice do motor é forçado para o índice final
               soberano.</strong
             >
           </p>
@@ -324,7 +352,7 @@
               :info="img('imgInfo')"
               tall
             /><parameter
-              label="Alvo do ciclo trimestral"
+              label="Alvo do ciclo"
               :model-value="percent(modelValue.target, 2, true)"
               kind="text"
               :info="img('imgInfo')"
@@ -351,7 +379,7 @@
               tall
             /><parameter
               label="Status"
-              model-value="Obrigatório"
+              :model-value="modelValue.noCycle ? 'Sem ciclo' : 'Obrigatório'"
               kind="text"
               :info="img('imgInfo')"
               tall
@@ -359,7 +387,7 @@
           </div>
           <p class="logic-structural-principle">
             As bandas e probabilidades controlam o percurso. O fechamento soberano controla o índice
-            final do ciclo trimestral.
+            final do ciclo.
           </p>
         </div>
       </section>
@@ -380,6 +408,9 @@ import {
   structuralDateTime,
 } from 'src/services/logicStructuralModel'
 import { dampingRows, dampingPercent, dampingTone } from 'src/services/logicDampingModel'
+import EngineMomentField from './EngineMomentField.vue'
+import { engineTime } from 'src/services/engineOperationModel'
+import { cycleMomentLabel } from 'src/services/engineCycleModel'
 import { numberInputValue } from 'src/services/numberInputValue'
 const props = defineProps({
   modelValue: { type: Object, required: true },

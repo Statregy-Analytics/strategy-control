@@ -2,10 +2,24 @@
   <profile-section
     v-if="kind === 'cycle'"
     class="logic-create-cycle"
-    title="Ciclo Trimestral"
+    title="Ciclo"
     caption="Defina o período, índices e alvo do ciclo operacional."
     icon-src="/icons/logics/limits/calendar.svg"
   >
+    <div class="logic-create-first">
+      <div>
+        <strong>Criar com o primeiro ciclo</strong>
+        <p>
+          Desativado, o motor é criado sem ciclo e roda sem alvo nem fechamento até um ciclo ser
+          adicionado.
+        </p>
+      </div>
+      <q-toggle
+        :model-value="modelValue.createFirstCycle !== false"
+        aria-label="Criar com o primeiro ciclo"
+        @update:model-value="set('createFirstCycle', $event)"
+      />
+    </div>
     <div class="logic-create-three">
       <label-form text-label="Índice Inicial do Motor"
         ><q-input
@@ -22,7 +36,8 @@
       /></label-form>
       <percent-input
         :model-value="modelValue.target"
-        label="Alvo do Ciclo Trimestral (%) *"
+        label="Alvo do Ciclo (%) *"
+        :disabled="modelValue.createFirstCycle === false"
         localized
         @update:model-value="set('target', $event)"
       />
@@ -38,21 +53,35 @@
       /></label-form>
     </div>
     <div class="logic-create-two">
-      <label-form v-for="f in dates" :key="f.key" :text-label="f.label"
-        ><q-input
-          :model-value="modelValue[f.key]"
-          :aria-label="f.label"
-          type="date"
-          outlined
-          dense
-          dark
-          hide-bottom-space
-          @update:model-value="set(f.key, $event || '')"
-      /></label-form>
+      <engine-moment-field
+        :date="modelValue.startDate"
+        :moment="modelValue.startMoment || 'FirstUpdate'"
+        :next="modelValue.startAtNextUpdate"
+        :disabled="modelValue.createFirstCycle === false"
+        label="Data de Início do Ciclo"
+        allow-next
+        @update:date="set('startDate', $event)"
+        @update:moment="set('startMoment', $event)"
+        @update:next="set('startAtNextUpdate', $event)"
+      />
+      <engine-moment-field
+        :date="modelValue.endDate"
+        :moment="modelValue.closingMoment || 'LastUpdate'"
+        :disabled="modelValue.createFirstCycle === false"
+        label="Data de Fechamento do Ciclo"
+        @update:date="set('endDate', $event)"
+        @update:moment="set('closingMoment', $event)"
+      />
     </div>
     <p class="logic-create-note">
       <img src="/icons/logics/create/1484-77672-imgTarget.svg" alt="" />O índice final obrigatório
-      será alcançado no fechamento do ciclo, independentemente das oscilações intermediárias.
+      <template v-if="modelValue.createFirstCycle !== false"
+        >será alcançado no fechamento do ciclo, independentemente das oscilações
+        intermediárias.</template
+      ><template v-else
+        >fica sem efeito até um ciclo ser adicionado. Sem ciclo, o motor roda sem alvo nem
+        fechamento.</template
+      >
     </p>
   </profile-section>
   <profile-section
@@ -82,6 +111,7 @@
 </template>
 <script setup>
 import { computed, ref } from 'vue'
+import EngineMomentField from './EngineMomentField.vue'
 import ProfileSection from 'src/components/Entity/ProfileSection.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import PercentInput from 'src/components/Form/PercentInput.vue'
@@ -95,7 +125,9 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue'])
 const indexEditing = ref(false),
   rawIndex = ref('')
-const finalIndex = computed(() => projectedFinalIndex(props.modelValue))
+const finalIndex = computed(() =>
+  props.modelValue.createFirstCycle === false ? null : projectedFinalIndex(props.modelValue),
+)
 function indexDisplay(value) {
   const n = numberInputValue(value)
   return n === null
@@ -118,12 +150,20 @@ function updateIndex(value) {
   rawIndex.value = String(value ?? '')
   set('initialIndex', decimalInputValue(value))
 }
-const dates = [
-  { key: 'startDate', label: 'Data de Início do Ciclo' },
-  { key: 'endDate', label: 'Data de Fechamento do Ciclo' },
-]
 </script>
 <style scoped>
+.logic-create-first {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.logic-create-first p {
+  color: #ffffff99;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
 .logic-create-two,
 .logic-create-three {
   display: grid;

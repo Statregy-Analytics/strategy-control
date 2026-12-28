@@ -28,6 +28,37 @@ export const toggleEnginePause = (id, status) => {
     undefined,
   )
 }
+export const readEngineCycles = async (id) => (await financeGet(`${operationPath(id)}/cycles`)).data
+export const saveEngineCycle = (id, payload, cycleId = null) =>
+  financeWrite(
+    cycleId ? 'put' : 'post',
+    `${operationPath(id)}/cycles${cycleId ? '/' + encodeURIComponent(cycleId) : ''}`,
+    payload,
+  )
+export const deleteEngineCycle = (id, cycleId) =>
+  financeWrite('delete', `${operationPath(id)}/cycles/${encodeURIComponent(cycleId)}`, undefined)
+export const changeEngineCycle = (id, cycleId, payload) =>
+  financeWrite(
+    'put',
+    `${operationPath(id)}/cycles/${encodeURIComponent(cycleId)}/target-and-closing`,
+    payload,
+  )
+export const readEngineCycleChanges = async (id, cycleId) =>
+  (await financeGet(`${operationPath(id)}/cycles/${encodeURIComponent(cycleId)}/changes`)).data
+export const scheduleEngineChange = (id, status, payload) => {
+  if (!['Active', 'Paused'].includes(status)) throw Error('Estado operacional inválido.')
+  return financeWrite(
+    'post',
+    `${operationPath(id)}/${status === 'Active' ? 'pause' : 'activate'}`,
+    payload,
+  )
+}
+export const cancelEngineSchedule = (id) =>
+  financeWrite('delete', `${operationPath(id)}/scheduled-change`, undefined)
+export const activateEngine = (id, payload) =>
+  financeWrite('post', `${operationPath(id)}/activate`, payload)
+export const closeEngine = (id, payload) =>
+  financeWrite('post', `${operationPath(id)}/close`, payload)
 export async function readEngineUpdates(id, params, active = () => true) {
   const rows = []
   let page = 1,

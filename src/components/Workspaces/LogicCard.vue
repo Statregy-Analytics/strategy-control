@@ -49,7 +49,15 @@
       </dl>
       <div class="logic-card-cycle">
         <p>
-          <span>Ciclo Atual:</span><span>{{ cycle }}</span>
+          <span>Ciclo Atual:</span><span>{{ cycle }}</span
+          ><button
+            v-if="metrics.noCycle && ['active', 'paused'].includes(logicState(record.status))"
+            class="logic-card-add-cycle"
+            type="button"
+            @click.stop="emit('select', 'add-cycle')"
+          >
+            <img src="/icons/logics/m4/aef4c8fb6547f75c.svg" alt="" />Adicionar ciclo
+          </button>
         </p>
         <p>
           <span>Performance do Ciclo Atual:</span
@@ -113,11 +121,13 @@ const values = computed(() => [
   { label: 'Papéis/Contratos', value: logicCount(props.metrics.links) },
 ])
 const cycle = computed(() =>
-  props.metrics.cycleStart && props.metrics.cycleEnd
-    ? logicDate(props.metrics.cycleStart).split(',')[0] +
-      ' — ' +
-      logicDate(props.metrics.cycleEnd).split(',')[0]
-    : 'Indisponível',
+  props.metrics.noCycle
+    ? 'Sem ciclo'
+    : props.metrics.cycleStart && props.metrics.cycleEnd
+      ? logicDate(props.metrics.cycleStart).split(',')[0] +
+        ' — ' +
+        logicDate(props.metrics.cycleEnd).split(',')[0]
+      : 'Indisponível',
 )
 const performanceTone = computed(() =>
   logicNumber(props.metrics.performancePercent) > 0
@@ -251,6 +261,24 @@ const actions = [
   line-height: 20px;
   color: #fff;
   overflow-wrap: anywhere;
+}
+.logic-card-add-cycle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  font:
+    500 12px/16px Inter,
+    sans-serif;
+  color: #ffffffb8;
+  border: 1px solid #ffffff33;
+  border-radius: 8px;
+  background: #ffffff0f;
+  cursor: pointer;
+}
+.logic-card-add-cycle img {
+  width: 12px;
+  height: 12px;
 }
 .logic-card-cycle {
   padding-top: 12px;

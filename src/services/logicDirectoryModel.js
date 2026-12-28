@@ -66,16 +66,16 @@ export function logicDate(value) {
   return typeof value === 'string' &&
     /^\d{4}-\d{2}-\d{2}(T|$)/.test(value) &&
     Number.isFinite(Date.parse(value))
-    ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00' : value).toLocaleString(
-        'pt-BR',
-        {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        },
-      )
+    ? new Date(
+        /^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00-03:00' : value,
+      ).toLocaleString('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
     : 'Indisponível'
 }
 const fields = {

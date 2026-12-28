@@ -84,7 +84,7 @@ test('aggregates only fill fields supplied by API and retain zero counts', () =>
   const [period] = engineAggregatePeriods([
     { periodStartUtc: '2026-12-15T03:00:00Z', openIndex: 100, locksCount: 0 },
   ])
-  assert.equal(period.cells['1484:83623'], '100')
+  assert.equal(period.cells['1484:83623'], '100,0000')
   assert.equal(period.cells['1484:84562'], '0')
   assert.equal(period.cells['1484:83677'], '—')
   assert.equal(period.cells['1484:83650'], undefined)
@@ -102,11 +102,11 @@ test('update columns preserve sovereign closing and negative monetary results wi
       accumulatedResult: -10,
     },
   ])
-  assert.equal(column.values[0], '0')
+  assert.equal(column.values[0], '0,0000')
   assert.equal(column.values[6], 'Negativa')
   assert.equal(column.values[16], 'Não')
   assert.equal(column.values[18], 'Sim')
-  assert.equal(column.values[21], '-10')
+  assert.equal(column.values[21], '-10,00')
 })
 test('API errors are localized by code and never expose backend messages', () => {
   assert.match(

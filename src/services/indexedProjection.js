@@ -33,3 +33,20 @@ export function contractEngineState(binding, operation) {
     { Active: 'Ativo', Paused: 'Pausado', Closed: 'Encerrado' }[operation?.status] || 'Conectado'
   )
 }
+
+export function primaryEngineBinding(rows) {
+  const candidates = (Array.isArray(rows) ? rows : []).filter((row) => row.role === 'Primary')
+  return (
+    candidates.find((row) => row.connectionStatus === 'Connected') ||
+    candidates.find((row) => row.connectionStatus === 'PendingConnection') ||
+    candidates
+      .filter((row) => row.connectionStatus === 'Disconnected')
+      .sort(
+        (a, b) =>
+          Date.parse(b.disconnectedAtUtc || b.connectedAtUtc || '') -
+          Date.parse(a.disconnectedAtUtc || a.connectedAtUtc || ''),
+      )[0] ||
+    candidates[0] ||
+    null
+  )
+}

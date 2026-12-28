@@ -1,6 +1,27 @@
 # Marco 4 — integração do motor de variação indexada
 
-Atualizado em 15/12/2026. Este documento integra o índice do checklist único. O inventário visual anterior não mede a conclusão da integração do Marco 4.
+Atualizado em 28/12/2026. Este documento integra o índice do checklist único. O inventário visual anterior não mede a conclusão da integração do Marco 4.
+
+
+## Atualização operacional — 28/12/2026
+
+[Evidências e limites desta rodada](evidence/marco-4-2026-12-28/results.json). Documentação conferida no [repositório atual do backend](https://github.com/jaquiel/strategy-analytics/blob/docs/architecture/indexed-variation-engine.md), branch `docs`, além do OpenAPI publicado. O projeto PHP antigo não foi usado como contrato.
+
+| Fluxo | Resultado desta rodada | Limite real |
+|---|---|---|
+| Ciclos: adicionar, editar e excluir futuro | Integrado aos endpoints existentes; adicionar/editar e confirmação/cancelamento testados no navegador local contra homologação; exclusão efetiva testada pela API | OnHold está implementado, mas ainda aguarda massa integrada e conferência no navegador |
+| Início/pausa programados e imediatos | Testados na UI, inclusive cancelar programação e retomar sem reenviar índice inicial | Horários são Primeira/Última atualização do dia em Brasília; pausa na última vale na meia-noite seguinte |
+| Motor sem ciclo e primeiro ciclo opcional | Cabeçalho/card e alternância visual implementados; ativação sem ciclo testada pela API | Criação completa pela UI continua pendente: catálogo exige código/nome, enquanto moeda/tipo e outros campos desenhados não têm correspondência definida. Não foi criado formulário alternativo |
+| Edição de configuração e alvo/fechamento | PUTs separados, erros independentes e recuperação após gravação parcial; releitura real confirmou alvo 1→2, fechamento 10→12/01 e probabilidade 50→55 | Estimativas mostram somente valores deriváveis; nenhuma simulação probabilística ou saldo foi fabricado |
+| Histórico/exportação de ciclo encerrado | CSV baixado pela UI, horário Brasília e índice com quatro casas; encerramento manual mostra 100,0412, sem apresentar o alvo 102 como aplicado | PDF de ciclo permanece desabilitado. Exportações gerais LG09 não foram concluídas nesta rodada |
+| Vínculos e desconexão | Seleção do vínculo Connected prioritária; valor congelado usa snapshot autoritativo | Move/Disconnect com contratos e ação de desconectar contrato têm API, mas precisam de entrada/desenho confirmado antes de acrescentar ações |
+| Projeção legada após encerramento | Reteste confirmou snapshot 999,24, mas posição do contrato/participante segue NotAvailable | Correção/recálculo do dado legado pelo backend. Motor novo sem vínculos encerrou corretamente com currentCycle=null; não generalizar o problema antigo |
+
+**Qualidade:** 566 testes passaram no worktree, lint e build passaram. Testes de serviço/modelo cobrem erro, resposta tardia, formulário preservado, fuso, intervalos sem divisão exata do dia, precisão de oito casas no envio e quatro na apresentação. Mudanças externas do worktree serão excluídas do artefato publicado.
+
+**Sem validação global:** execução manual isolada preparou a massa; não comprova worker automático. Não foram repetidos todos os períodos/granularidades, OnHold, movimentos de contratos/carteiras ou o portal nesta rodada. Telas aprovadas da Área do Cliente foram preservadas.
+
+**Inventário visual:** 14 estados independentes novos recuperados do Figma foram adicionados à base, sem contar molduras ou regras como telas. O percentual visual não mede conclusão da integração M4. Os registros históricos abaixo descrevem rodadas anteriores; esta seção substitui os seus limites onde há resultado novo.
 
 ## Escopo e decisão visual
 

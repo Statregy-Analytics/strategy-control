@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-28",
   "baseline": "docs/evidence/qa-2026-11-16-inventory/classification.json",
   "additions": "docs/FRONTEND-PROGRESS-ADDITIONS.json",
   "excludedByReview": [
@@ -17,13 +17,13 @@
     "adjustment": "Ainda precisa implementação/complemento/correção de frontend."
   },
   "metrics": {
-    "total": 293,
-    "done": 292,
-    "validation": 1,
+    "total": 307,
+    "done": 305,
+    "validation": 2,
     "adjustment": 0,
-    "implemented": 293,
+    "implemented": 307,
     "implementedPercent": 100,
-    "readyPercent": 99.7
+    "readyPercent": 99.3
   },
   "withoutLinkedFigmaReference": {
     "count": 13,
@@ -2075,7 +2075,7 @@
       "blockers": [
         "backend"
       ],
-      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global. Publicado no Admin442c003; cards/ficha/LG09 conferidos no dominio. Continuação de contratos/carteiras/cliente tem limites em continuation.json; não promove novos estados nem conclui Marco4. 15/12 Marco4: tabela de papeis integrada com paginacao, estados independentes e dados reais; vinculo Encerrado e estado vazio conferidos no dominio administrativo publicado907721a. Sem recomputar posicao financeira.",
+      "reason": "28/12: parâmetros de ciclo, datas locais, pausa/retomada e ciclos integrados e testados com massa sem vínculos. Criação inicial e encerramento com contratos continuam limites explícitos no checklist M4.",
       "sources": [
         "src/components/Workspaces/LogicWorkspace.vue",
         "src/components/Workspaces/LogicPerformance.vue"
@@ -2083,7 +2083,7 @@
       "evidence": [
         "docs/CHECKLIST-UNICO-FIGMA-FRONT.md#lógicas--estados-de-performance-e-simulação",
         "docs/evidence/qa-2026-11-16-inventory/api-contract-review.json",
-        "docs/evidence/marco-4-2026-12-15/paper-charts.json"
+        "docs/evidence/marco-4-2026-12-28/results.json"
       ],
       "browser": "parcial histórica; frame integral pendente",
       "historicalCategory": "Ajuste de front"
@@ -7274,6 +7274,260 @@
       "evidence": [
         "docs/evidence/qa-2026-12-06-phone-crypto/results.json",
         "docs/evidence/qa-2026-12-07-btc-alternatives/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2672:284",
+      "name": "EC08 — Cabeçalho sem ciclo",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/LogicDetailHeader.vue"
+      ],
+      "link": "[2672:284](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2672-284)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2672:386",
+      "name": "EC09 — Card sem ciclo",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/LogicCard.vue"
+      ],
+      "link": "[2672:386](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2672-386)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2672:471",
+      "name": "EC10.1 — Adicionar ciclo",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineCycleDialog.vue"
+      ],
+      "link": "[2672:471](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2672-471)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2693:284",
+      "name": "EC10.2 — Início na próxima atualização",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineCycleDialog.vue"
+      ],
+      "link": "[2693:284](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2693-284)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2672:621",
+      "name": "EC11 — Ciclos e intervalos sem ciclo",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineCycles.vue"
+      ],
+      "link": "[2672:621](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2672-621)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2704:283",
+      "name": "EC13.1 — Programar pausa",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineScheduleDialog.vue"
+      ],
+      "link": "[2704:283](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2704-283)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2704:394",
+      "name": "EC13.2 — Pausa na próxima atualização",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineScheduleDialog.vue"
+      ],
+      "link": "[2704:394](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2704-394)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2704:504",
+      "name": "EC14 — Programar início",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineScheduleDialog.vue"
+      ],
+      "link": "[2704:504](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2704-504)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2705:281",
+      "name": "EC15 — Aviso de pausa programada",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/LogicDetailHeader.vue"
+      ],
+      "link": "[2705:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2705-281)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2705:390",
+      "name": "EC16 — Aviso de início programado",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/LogicDetailHeader.vue"
+      ],
+      "link": "[2705:390](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2705-390)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2705:504",
+      "name": "EC17 — Ciclo aguardando início",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "validation",
+      "blockers": [
+        "backend"
+      ],
+      "sources": [
+        "src/components/Workspaces/EngineCycles.vue"
+      ],
+      "link": "[2705:504](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2705-504)",
+      "reason": "Apresentação e permissões implementadas; falta massa integrada OnHold e conferência desse estado no navegador. Não marcar como validado.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Revalidação pendente"
+    },
+    {
+      "id": "2710:281",
+      "name": "EC18 — Primeiro ciclo desligado",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/LogicCreationFields.vue"
+      ],
+      "link": "[2710:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2710-281)",
+      "reason": "Alternância do primeiro ciclo testada visualmente. Criação completa do motor continua pendente de correspondência entre campos desenhados e contrato de catálogo; não houve criação pela UI.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2729:281",
+      "name": "EC19 — Editar ciclo agendado",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineCycleDialog.vue"
+      ],
+      "link": "[2729:281](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2729-281)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
+      ],
+      "category": "Já correto"
+    },
+    {
+      "id": "2729:393",
+      "name": "EC20 — Confirmar exclusão do ciclo",
+      "area": "Admin",
+      "counted": true,
+      "group": "M4-CYCLES",
+      "front": "done",
+      "blockers": [],
+      "sources": [
+        "src/components/Workspaces/EngineCycles.vue"
+      ],
+      "link": "[2729:393](https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=2729-393)",
+      "reason": "Referência recuperada em 28/12. Testes e limites separados no relatório; estado visual pronto não equivale a integração global concluída.",
+      "evidence": [
+        "docs/evidence/marco-4-2026-12-28/results.json"
       ],
       "category": "Já correto"
     }

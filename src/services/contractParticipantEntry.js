@@ -140,7 +140,7 @@ export function participantEntryPayload(input, currency, contractRequestId = nul
       currencyId: row.currencyId,
       amount: row.amount,
     })),
-    engineIndexAtEntry: input.engineIndexAtEntry,
+    engineIndexAtEntry: Number(Number(input.engineIndexAtEntry).toFixed(8)),
     password: input.password,
     observation: input.note?.trim() || null,
     ...(contractRequestId ? { contractRequestId } : {}),

@@ -178,7 +178,7 @@
 import { computed, onScopeDispose, ref, watch } from 'vue'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { readEngineOperation } from 'src/services/engineOperations'
-import { contractEngineState } from 'src/services/indexedProjection'
+import { primaryEngineBinding, contractEngineState } from 'src/services/indexedProjection'
 import ContractOperationDialog from './ContractOperationDialog.vue'
 import ResourceState from 'src/components/Finance/ResourceState.vue'
 import { dateLabel, financeLabel } from 'src/services/financeService'
@@ -212,7 +212,7 @@ const dividendExplanation = computed(() =>
 )
 
 defineEmits(['retry'])
-const primary = computed(() => props.state.data?.find((e) => e.role === 'Primary'))
+const primary = computed(() => primaryEngineBinding(props.state.data))
 const operation = useFinanceResource()
 const primaryStatus = computed(() => contractEngineState(primary.value, operation.state.data))
 function loadOperation() {

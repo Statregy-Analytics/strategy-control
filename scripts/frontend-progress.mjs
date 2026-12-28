@@ -91,7 +91,7 @@ writeFileSync('docs/FRONTEND-PROGRESS.json', JSON.stringify(report, null, 2) + '
 const text = `<!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em ${overrides.updatedAt}. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Os 14 novos frames/estados de 04/12 foram acrescentados em registro separado da base histórica.
+Atualizado em ${overrides.updatedAt}. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Novos frames/estados das devolutivas de dezembro estão registrados separadamente da base histórica; consultar a data e a evidência de cada lote.
 
 | Situação | Quantidade |
 | --- | ---: |

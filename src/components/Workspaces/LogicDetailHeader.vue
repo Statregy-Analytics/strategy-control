@@ -14,6 +14,16 @@
           de Variação <span>— {{ record?.name || 'Motor' }}</span>
         </h1>
         <nav aria-label="Ações do motor">
+          <button
+            v-if="
+              operationLoaded && !currentCycle && ['Active', 'Paused'].includes(operationStatus)
+            "
+            type="button"
+            :disabled="loading || editing"
+            @click="$emit('add-cycle')"
+          >
+            <img src="/icons/logics/m4/55134636428aeb1e.svg" alt="" />Adicionar ciclo
+          </button>
           <button type="button" disabled title="Edição de tooltips indisponível">
             <img :src="img('imgInfo')" alt="" />Editar Tooltips</button
           ><button
@@ -21,9 +31,14 @@
             :disabled="loading || editing || !['Active', 'Paused'].includes(operationStatus)"
             @click="$emit('pause')"
           >
-            <img :src="img('imgCirclePause')" alt="" />{{
-              operationStatus === 'Paused' ? 'Retomar Lógica' : 'Pausar Lógica'
-            }}</button
+            <img
+              :src="
+                operationStatus === 'Paused'
+                  ? '/icons/logics/m4/f5e8070a4d9d7ab5.svg'
+                  : img('imgCirclePause')
+              "
+              alt=""
+            />{{ operationStatus === 'Paused' ? 'Iniciar Lógica' : 'Pausar Lógica' }}</button
           ><template v-if="editing"
             ><button type="button" :disabled="loading" @click="$emit('cancel')">
               <img :src="asset('1484:80088', 'imgIcon')" alt="" />Cancelar</button
@@ -39,6 +54,16 @@
             <img :src="asset('1484:78333', 'imgPen')" alt="" />Editar Lógica
           </button>
         </nav>
+      </div>
+      <div v-if="scheduledChange" class="logic-scheduled" role="status">
+        <span
+          ><img src="/icons/logics/m4/9271f48339154e63.svg" alt="" />{{
+            scheduledChange.action === 'Pause' ? 'Pausa programada' : 'Início programado'
+          }}: {{ cycleMomentLabel(scheduledChange.at) }} ·
+          {{ engineTime(scheduledChange.effectiveAtUtc) }} (Brasília)</span
+        ><button type="button" :disabled="loading || editing" @click="$emit('cancel-schedule')">
+          {{ scheduledChange.action === 'Pause' ? 'Cancelar pausa' : 'Cancelar início' }}
+        </button>
       </div>
       <div class="logic-detail-header-metrics">
         <div>
@@ -76,10 +101,12 @@
           ><strong><img :src="img('imgClock')" alt="" />{{ time(metrics.lastRun, true) }}</strong>
         </div>
         <div>
-          <small>Ciclo Trimestral</small
+          <small>{{ currentCycle ? 'Ciclo ' + currentCycle.sequence : 'Ciclo' }}</small
           ><strong class="logic-detail-cycle"
             ><img :src="img('imgCalendar')" alt="" />{{
-              cycle(metrics.startDate, metrics.endDate)
+              operationLoaded && !currentCycle
+                ? 'Sem ciclo'
+                : cycle(metrics.startDate, metrics.endDate)
             }}</strong
           >
         </div>
@@ -88,6 +115,8 @@
   </header>
 </template>
 <script setup>
+import { cycleMomentLabel } from 'src/services/engineCycleModel'
+import { engineTime } from 'src/services/engineOperationModel'
 import { structuralAsset as asset } from 'src/services/logicStructuralAssets'
 import {
   structuralNumber as num,
@@ -107,12 +136,44 @@ const props = defineProps({
   loading: Boolean,
   metrics: { type: Object, default: () => ({}) },
   simulationAvailable: Boolean,
+  operationLoaded: Boolean,
+  currentCycle: { type: Object, default: null },
+  scheduledChange: { type: Object, default: null },
   operationStatus: { type: String, default: null },
 })
-defineEmits(['close', 'cancel', 'save', 'edit', 'pause'])
+defineEmits(['close', 'cancel', 'save', 'edit', 'pause', 'add-cycle', 'cancel-schedule'])
 const img = (name) => asset(props.editing ? '1484:80088' : '1484:78333', name)
 </script>
 <style scoped>
+.logic-scheduled {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  border: 1px solid #ffffff33;
+  border-radius: 8px;
+  background: #00a3ff0f;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+.logic-scheduled span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-scheduled img {
+  width: 16px;
+  height: 16px;
+}
+.logic-scheduled button {
+  color: #ffffffb8;
+  background: #ffffff0f;
+  border: 1px solid #ffffff33;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 6px 10px;
+}
 .logic-detail-header {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: linear-gradient(183deg, rgba(0, 0, 0, 0.118), rgba(0, 0, 0, 0.02));
@@ -247,6 +308,9 @@ const img = (name) => asset(props.editing ? '1484:80088' : '1484:78333', name)
 @media (max-width: 1400px) {
   .logic-detail-heading-line {
     flex-wrap: wrap;
+  }
+  .logic-detail-heading-line h1 {
+    min-width: min(340px, 100%);
   }
   .logic-detail-heading-line nav {
     margin-left: auto;

@@ -16,7 +16,12 @@
       @edit="editing = true"
       @cancel="cancel"
       @save="confirm"
-      @pause="pause"
+      @pause="openSchedule"
+      @add-cycle="cyclesPanel?.open()"
+      @cancel-schedule="cancelSchedule"
+      :scheduled-change="operation.state.data?.scheduledChange"
+      :current-cycle="operation.state.data?.currentCycle"
+      :operation-loaded="Boolean(operation.state.data)"
     />
     <header v-if="!recordId" v-show="!historyOpen" class="workspace-header">
       <div>
@@ -60,6 +65,15 @@
         />
       </div>
     </header>
+    <engine-schedule-dialog
+      v-if="scheduleOpen"
+      :status="operation.state.data?.status"
+      :interval="Number(operation.state.data?.configuration?.updateIntervalMinutes) || 15"
+      :busy="saving"
+      :error="scheduleError"
+      @close="scheduleOpen = false"
+      @save="pause"
+    />
     <main
       v-show="!historyOpen"
       class="workspace-main"
@@ -71,6 +85,14 @@
       /></q-banner>
       <q-banner v-if="error" class="workspace-error" role="alert">{{ error }}</q-banner>
       <resource-state v-if="recordId" :state="operation.state" @retry="loadOperation" />
+      <q-banner
+        v-for="alert in operation.state.data?.alerts || []"
+        :key="alert.code + (alert.cycleId || '')"
+        class="engine-operation-alert"
+        :class="{ information: alert.severity === 'Information' }"
+        role="status"
+        >{{ engineAlertText(alert) }}</q-banner
+      >
       <resource-state :state="resource.state" @retry="load">
         <logic-structural-definitions
           v-if="recordId && configurationExpanded"
@@ -162,6 +184,19 @@
             tabindex="-1"
             aria-label="Papéis Vinculados ao Motor"
           >
+            <engine-cycle-impact
+              v-if="editing && operation.state.data?.currentCycle?.status === 'Running'"
+              :operation="operation.state.data"
+              :model-value="form"
+            />
+            <engine-cycles
+              ref="cyclesPanel"
+              :engine-id="recordId"
+              :start-adding="startCycle"
+              :operation="operation.state.data"
+              :disabled="editing || saving"
+              @changed="loadOperation"
+            />
             <logic-detail-links
               :editing="editing"
               :state="papers.state"
@@ -208,6 +243,9 @@ import LogicIdentity from './LogicIdentity.vue'
 import LogicDetailHeader from './LogicDetailHeader.vue'
 import LogicStructuralDefinitions from './LogicStructuralDefinitions.vue'
 import LogicDetailLinks from './LogicDetailLinks.vue'
+import EngineCycles from './EngineCycles.vue'
+import EngineCycleImpact from './EngineCycleImpact.vue'
+import EngineScheduleDialog from './EngineScheduleDialog.vue'
 import { catalogLogicForm, validateStructuralDraft } from 'src/services/logicStructuralModel'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { financeGet } from 'src/services/financeService'
@@ -216,13 +254,18 @@ import { getPreferenceCatalog } from 'src/services/customerService'
 import {
   readEngineOperation,
   saveEngineConfiguration,
-  toggleEnginePause,
+  scheduleEngineChange,
+  cancelEngineSchedule,
+  changeEngineCycle,
 } from 'src/services/engineOperations'
+import { engineMomentAt } from 'src/services/engineCycleModel'
+import { numberInputValue } from 'src/services/numberInputValue'
 import {
   operationForm,
   engineConfiguration,
   engineIntervals,
   engineError,
+  engineAlertText,
   engineDate,
 } from 'src/services/engineOperationModel'
 import {
@@ -235,11 +278,15 @@ import {
 const props = defineProps({
     recordId: { type: String, default: null },
     startEditing: Boolean,
+    startCycle: Boolean,
     focusLinks: Boolean,
   }),
   emit = defineEmits(['close', 'readonly'])
 const performance = ref(null)
 const linksPanel = ref(null)
+const cyclesPanel = ref(null),
+  scheduleOpen = ref(false),
+  scheduleError = ref('')
 const configurationExpanded = ref(true)
 const intensityConstraint = computed(() => logicIntensityConstraint(form.value))
 async function closeHistory() {
@@ -290,7 +337,7 @@ const operationMetrics = computed(() => {
     configurationStatus: value?.configuration?.validationStatus,
     lastRun: value?.lastWindowStartUtc,
     startDate: engineDate(value?.currentCycle?.startsAtUtc),
-    endDate: engineDate(value?.currentCycle?.endsAtUtc),
+    endDate: engineDate(value?.currentCycle?.closingAtUtc),
   }
 })
 const baselineForm = computed(() => (baseline.value ? JSON.parse(baseline.value) : {}))
@@ -429,32 +476,84 @@ async function confirm() {
     )
       return
     if (
-      ['initialIndex', 'target', 'startDate', 'endDate', 'closingAt'].some(
+      ['initialIndex', 'startDate', 'startMoment'].some(
         (key) => form.value[key] !== baselineForm.value[key],
       )
     ) {
-      error.value =
-        'Os parâmetros do ciclo não podem ser alterados pela gravação da configuração operacional.'
+      error.value = 'O índice inicial e o início de um ciclo em andamento não podem ser alterados.'
       return
     }
-    let payload
+    const draft = { ...form.value }
+    const cycleChanged = ['target', 'endDate', 'closingMoment'].some(
+      (key) => draft[key] !== baselineForm.value[key],
+    )
+    const configChanged = [
+      'interval',
+      'positive',
+      'negative',
+      'intensity',
+      'dailyCeiling',
+      'dailyFloor',
+      'monthlyCeiling',
+      'monthlyFloor',
+      'buffer',
+    ].some((key) => draft[key] !== baselineForm.value[key])
+    let payload, cyclePayload
     try {
-      payload = engineConfiguration(form.value, operation.state.data.configuration)
+      if (configChanged) payload = engineConfiguration(draft, operation.state.data?.configuration)
+      if (cycleChanged) {
+        if (operation.state.data?.currentCycle?.status !== 'Running')
+          throw Error('O motor não possui um ciclo em andamento para alterar.')
+        const target = numberInputValue(draft.target),
+          at = engineMomentAt(draft.endDate, draft.closingMoment, draft.interval)
+        if (target === null || target <= -100) throw Error('Informe um alvo maior que -100%.')
+        if (at === null || at <= Date.now())
+          throw Error('O fechamento do ciclo deve estar no futuro.')
+        cyclePayload = {
+          targetPercent: target,
+          closing: { date: draft.endDate, moment: draft.closingMoment },
+        }
+      }
     } catch (e) {
       error.value = e.message
       return
     }
+    if (!configChanged && !cycleChanged) return
     saving.value = true
+    let configurationSaved = false
     try {
-      await saveEngineConfiguration(props.recordId, payload, Boolean(operation.state.data))
+      if (configChanged) {
+        await saveEngineConfiguration(props.recordId, payload, Boolean(operation.state.data))
+        configurationSaved = true
+      }
+      if (!active) return
+      if (cycleChanged)
+        await changeEngineCycle(props.recordId, operation.state.data.currentCycle.id, cyclePayload)
       if (!active) return
       editing.value = false
       await loadOperation()
+      cyclesPanel.value?.reload()
       emit('readonly')
     } catch (e) {
-      if (active) error.value = engineError(e)
+      if (active) {
+        if (configurationSaved) {
+          await loadOperation()
+          if (active)
+            form.value = {
+              ...form.value,
+              target: draft.target,
+              endDate: draft.endDate,
+              closingMoment: draft.closingMoment,
+            }
+        }
+        if (active)
+          error.value =
+            (configurationSaved
+              ? 'A configuração foi salva; a alteração do ciclo não foi concluída. '
+              : '') + engineError(e)
+      }
     } finally {
-      saving.value = false
+      if (active) saving.value = false
     }
     return
   }
@@ -462,15 +561,37 @@ async function confirm() {
   validationOpen.value = true
   if (!error.value) unavailable()
 }
-async function pause() {
+function openSchedule() {
+  if (saving.value || editing.value || !['Active', 'Paused'].includes(operation.state.data?.status))
+    return
+  scheduleError.value = ''
+  scheduleOpen.value = true
+}
+async function cancelSchedule() {
+  if (saving.value || editing.value || !operation.state.data?.scheduledChange) return
+  saving.value = true
+  error.value = ''
+  try {
+    await cancelEngineSchedule(props.recordId)
+    if (active) await loadOperation()
+  } catch (e) {
+    if (active) error.value = engineError(e)
+  } finally {
+    if (active) saving.value = false
+  }
+}
+async function pause(payload) {
   if (saving.value || editing.value) return
   saving.value = true
   error.value = ''
   try {
-    await toggleEnginePause(props.recordId, operation.state.data?.status)
-    if (active) await loadOperation()
+    await scheduleEngineChange(props.recordId, operation.state.data?.status, payload)
+    if (active) {
+      scheduleOpen.value = false
+      await loadOperation()
+    }
   } catch (e) {
-    if (active) error.value = engineError(e)
+    if (active) scheduleError.value = engineError(e)
   } finally {
     saving.value = false
   }
@@ -509,6 +630,18 @@ onScopeDispose(() => {
 })
 </script>
 <style scoped>
+.engine-operation-alert {
+  color: #fee685;
+  border: 1px solid #fee68555;
+  border-radius: 8px;
+  background: #fee6850a;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.engine-operation-alert.information {
+  color: #a4dfff;
+  border-color: #00a3ff55;
+}
 .logic-links {
   scroll-margin-top: 20px;
 }

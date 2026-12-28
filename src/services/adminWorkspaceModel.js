@@ -163,14 +163,18 @@ function validDate(value) {
 export function validateLogic(form) {
   if (!requiredText(form.name)) return 'Informe o nome do motor.'
   if (!form.currency || !form.engineType) return 'Selecione a moeda e o tipo do motor.'
-  if (!validDate(form.startDate) || !validDate(form.endDate) || form.endDate <= form.startDate)
+  if (
+    form.createFirstCycle !== false &&
+    ((!form.startAtNextUpdate && !validDate(form.startDate)) ||
+      !validDate(form.endDate) ||
+      (!form.startAtNextUpdate && form.endDate < form.startDate))
+  )
     return 'O fechamento deve ser posterior ao início do ciclo.'
   if (
     !(Number(form.initialIndex) > 0) ||
     !Number.isFinite(Number(form.initialIndex)) ||
-    form.target == null ||
-    form.target === '' ||
-    !Number.isFinite(Number(form.target))
+    (form.createFirstCycle !== false &&
+      (form.target == null || form.target === '' || !Number.isFinite(Number(form.target))))
   )
     return 'Revise o índice inicial e o alvo do ciclo.'
   if (!form.interval) return 'Selecione o intervalo operacional.'
@@ -226,7 +230,11 @@ export function initialLogic() {
     target: null,
     startDate: '',
     endDate: '',
-    interval: null,
+    interval: 15,
+    createFirstCycle: true,
+    startAtNextUpdate: false,
+    startMoment: 'FirstUpdate',
+    closingMoment: 'LastUpdate',
     positive: 50,
     negative: 50,
     intensityMode: null,

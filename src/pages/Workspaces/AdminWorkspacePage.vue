@@ -22,6 +22,7 @@
       :record-id="recordId"
       :start-editing="editor === 'edit'"
       :focus-links="route.query.section === 'links'"
+      :start-cycle="route.query.section === 'cycles'"
       @readonly="editor === 'edit' && router.replace({ query: { ...route.query, editor: 'open' } })"
       @close="closeEditor"
     />
@@ -757,6 +758,7 @@ function openRow(row, action) {
         editor: action === 'edit' ? 'edit' : 'open',
         id: row.id,
         ...(props.module === 'logic' && action === 'links' ? { section: 'links' } : {}),
+        ...(props.module === 'logic' && action === 'add-cycle' ? { section: 'cycles' } : {}),
       },
     })
 }

@@ -68,7 +68,7 @@ test('paper table pages all contracts and keeps closed links without using their
   assert.equal(rows.length, 2)
   assert.equal(rows[0].entryAmount, 1000)
   assert.equal(rows[0].currentAmount, 999)
-  assert.equal(rows[1].currentAmount, null)
+  assert.equal(rows[1].currentAmount, 999)
   assert.equal(rows[1].currentIndex, null)
   assert.equal(api.enginePaperStatus(rows[0], { status: 'Paused' }), 'Pausado')
   assert.equal(api.enginePaperStatus(rows[1], { status: 'Closed' }), 'Encerrado')

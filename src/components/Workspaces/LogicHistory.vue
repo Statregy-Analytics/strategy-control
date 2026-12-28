@@ -114,7 +114,7 @@ const props = defineProps({ engineId: { type: String, default: null } })
 defineEmits(['close'])
 const heading = ref(null)
 const view = ref('table')
-const period = ref('Ciclo trimestral'),
+const period = ref('Ciclo'),
   granularity = ref('Dia')
 const { chart, points, load } = useEnginePerformance(() => props.engineId, period, granularity)
 const aggregates = useFinanceResource()
@@ -140,7 +140,7 @@ async function loadAggregates() {
 }
 watch(() => chart.state.data, loadAggregates)
 onScopeDispose(() => aggregates.reset())
-const periods = ['Hoje', '7D', '30D', 'Mês', 'Ciclo trimestral', 'Tudo']
+const periods = ['Hoje', '7D', '30D', 'Mês', 'Ciclo', 'Tudo']
 const granularities = ['Atualização', 'Hora', 'Dia', 'Semana', 'Mês']
 watch(view, (value) => {
   if (value === 'table' && ['Atualização', 'Hora'].includes(granularity.value))

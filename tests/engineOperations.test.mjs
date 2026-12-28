@@ -81,3 +81,39 @@ test('abandoned history does not continue pagination', async () => {
   assert.equal((await api.readEngineUpdates('engine', {}, () => false)).length, 0)
   assert.equal(calls, 1)
 })
+
+test('cycle/schedule endpoints keep exact new bodies, DELETE no body and explicit close choice', async () => {
+  const calls = []
+  const api = await service(
+    () => ({ data: [] }),
+    (...args) => {
+      calls.push(args)
+      return {}
+    },
+  )
+  const payload = {
+    targetPercent: 0,
+    startAtNextUpdate: true,
+    closing: { date: '2027-01-31', moment: 'LastUpdate' },
+  }
+  await api.saveEngineCycle('e', payload)
+  await api.saveEngineCycle('e', payload, 'c')
+  await api.deleteEngineCycle('e', 'c')
+  await api.changeEngineCycle('e', 'c', { targetPercent: 1 })
+  await api.scheduleEngineChange('e', 'Active', {
+    at: { date: '2027-01-01', moment: 'FirstUpdate' },
+  })
+  await api.cancelEngineSchedule('e')
+  await api.activateEngine('e', { initialIndex: 100 })
+  await api.closeEngine('e', { contracts: 'Disconnect' })
+  assert.deepEqual(
+    calls.map((c) => c[0]),
+    ['post', 'put', 'delete', 'put', 'post', 'delete', 'post', 'post'],
+  )
+  assert.equal(calls[0][1], 'admin/engines/e/operation/cycles')
+  assert.equal(calls[2][2], undefined)
+  assert.equal(calls[3][1], 'admin/engines/e/operation/cycles/c/target-and-closing')
+  assert.equal(calls[5][2], undefined)
+  assert.deepEqual(calls[6][2], { initialIndex: 100 })
+  assert.deepEqual(calls[7][2], { contracts: 'Disconnect' })
+})

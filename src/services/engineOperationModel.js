@@ -20,6 +20,12 @@ export function operationForm(operation) {
   const floor = (value) => (engineValue(value) === null ? null : -Math.abs(Number(value)))
   return {
     interval: c?.updateIntervalMinutes ?? null,
+    cycleId: cycle?.id ?? null,
+    cycleStatus: cycle?.status ?? null,
+    startMoment: cycle?.start?.moment ?? null,
+    cycleStartsAt:cycle?.startsAtUtc ?? null,
+    closingMoment: cycle?.closing?.moment ?? 'LastUpdate',
+    noCycle: Boolean(operation) && !cycle,
     updatesPerDay: c?.updatesPerDay ?? null,
     positive: c?.baseChances?.positivePercent ?? null,
     negative: c?.baseChances?.negativePercent ?? null,
@@ -32,9 +38,9 @@ export function operationForm(operation) {
     buffer: c?.dampingEnabled ?? false,
     initialIndex: cycle?.initialIndex ?? null,
     target: cycle?.targetPercent ?? null,
-    startDate: engineDate(cycle?.startsAtUtc),
-    endDate: engineDate(cycle?.endsAtUtc),
-    closingAt: cycle?.endsAtUtc ?? null,
+    startDate: cycle?.start?.date ?? engineDate(cycle?.startsAtUtc),
+    endDate: cycle?.closing?.date ?? engineDate(cycle?.closingAtUtc),
+    closingAt: cycle?.closingAtUtc ?? null,
     dayOpeningIndex: operation?.dayOpeningIndex ?? null,
     monthOpeningIndex: operation?.monthOpeningIndex ?? null,
     lastRun: operation?.lastWindowStartUtc ?? null,
@@ -47,13 +53,15 @@ export function operationMetrics(operation) {
     initial = engineValue(cycle?.initialIndex)
   return {
     currentIndex: current,
+    noCycle: Boolean(operation) && !cycle,
+    cycleSequence: cycle?.sequence ?? null,
     index: current,
     target: cycle?.targetPercent ?? null,
     finalIndex: cycle?.sovereignFinalIndex ?? null,
-    startDate: engineDate(cycle?.startsAtUtc),
-    endDate: engineDate(cycle?.endsAtUtc),
+    startDate: cycle?.start?.date ?? engineDate(cycle?.startsAtUtc),
+    endDate: cycle?.closing?.date ?? engineDate(cycle?.closingAtUtc),
     cycleStart: cycle?.startsAtUtc ?? null,
-    cycleEnd: cycle?.endsAtUtc ?? null,
+    cycleEnd: cycle?.closingAtUtc ?? null,
     performancePercent:
       initial !== null && initial !== 0 && current !== null ? (current / initial - 1) * 100 : null,
     interval: operation?.configuration?.updateIntervalMinutes ?? null,
@@ -77,7 +85,7 @@ export function engineConfiguration(form, configuration) {
     if (value === null) throw Error('Preencha os parâmetros operacionais do motor.')
     return value
   }
-  const interval = n('interval')
+  const interval = numberInputValue(form.interval)
   const positive = n('positive'),
     negative = n('negative'),
     intensity = n('intensity')
@@ -85,7 +93,7 @@ export function engineConfiguration(form, configuration) {
     dailyFloor = n('dailyFloor')
   const monthlyCeiling = n('monthlyCeiling'),
     monthlyFloor = n('monthlyFloor')
-  if (!Number.isInteger(interval) || interval < 1 || interval > 1440)
+  if (interval !== null && (!Number.isInteger(interval) || interval < 1 || interval > 1440))
     throw Error('Informe um intervalo entre 1 e 1440 minutos.')
   if (
     positive < 0 ||
@@ -109,7 +117,7 @@ export function engineConfiguration(form, configuration) {
   if (form.buffer && !configuration?.dampingBands?.length)
     throw Error('As faixas de amortecimento precisam estar definidas para ativar esta opção.')
   return {
-    updateIntervalMinutes: interval,
+    ...(interval === null ? {} : { updateIntervalMinutes: interval }),
     dailyBand: { ceilingPercent: dailyCeiling, floorPercent: Math.abs(dailyFloor) },
     monthlyBand: { ceilingPercent: monthlyCeiling, floorPercent: Math.abs(monthlyFloor) },
     intensityPercent: intensity,
@@ -196,17 +204,49 @@ export function engineUpdateColumns(rows) {
     'linkedValueTotal',
     'accumulatedResult',
   ]
-  const format = (value) =>
-    typeof value === 'boolean'
-      ? value
-        ? 'Sim'
-        : 'Não'
-      : typeof value === 'number'
-        ? value.toLocaleString('pt-BR', { maximumFractionDigits: 6 })
-        : (value ?? '—')
+  const indices = new Set([
+    'appliedIndex',
+    'previousIndex',
+    'rawIndex',
+    'dailyCeiling',
+    'dailyFloor',
+    'monthlyCeiling',
+    'monthlyFloor',
+    'effectiveCeiling',
+    'effectiveFloor',
+  ])
+  const format = (value, field) => {
+    if (typeof value === 'boolean') return value ? 'Sim' : 'Não'
+    const n = numberInputValue(value)
+    if (n === null) return value ?? '—'
+    const digits = indices.has(field)
+      ? 4
+      : ['linkedValueTotal', 'accumulatedResult'].includes(field)
+        ? 2
+        : field?.endsWith('Percent')
+          ? 4
+          : 0
+    return n.toLocaleString('pt-BR', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    })
+  }
   return rows.map((row) => ({
     id: row.id,
-    label: engineTime(row.windowStartUtc),
+    label: [
+      engineTime(row.windowStartUtc),
+      ...(Object.hasOwn(row, 'cycleId')
+        ? [row.cycleId && row.cycleSequence != null ? 'Ciclo ' + row.cycleSequence : 'Sem ciclo']
+        : []),
+      ...(row.kind === 'NotExecuted'
+        ? [
+            'Não executada: ' +
+              ({ Paused: 'motor pausado', SystemUnavailable: 'sistema indisponível' }[
+                row.notExecutedReason
+              ] || 'motivo indisponível'),
+          ]
+        : []),
+    ].join(' · '),
     values: fields.map((field, index) =>
       index === 17
         ? row.dampingBandFromPercent == null || row.dampingBandToPercent == null
@@ -216,7 +256,7 @@ export function engineUpdateColumns(rows) {
           ? format(row.kind === 'SovereignClosing')
           : field === 'direction'
             ? { Positive: 'Positiva', Negative: 'Negativa', Neutral: 'Neutra' }[row[field]] || '—'
-            : `${format(row[field])}${field?.endsWith('Percent') && engineValue(row[field]) !== null ? '%' : ''}`,
+            : `${format(row[field], field)}${field?.endsWith('Percent') && engineValue(row[field]) !== null ? '%' : ''}`,
     ),
   }))
 }
@@ -239,7 +279,12 @@ export function engineAggregatePeriods(rows) {
         id,
         engineValue(row[field]) === null
           ? '—'
-          : Number(row[field]).toLocaleString('pt-BR', { maximumFractionDigits: 6 }),
+          : Number(row[field]).toLocaleString(
+              'pt-BR',
+              field.endsWith('Index')
+                ? { minimumFractionDigits: 4, maximumFractionDigits: 4 }
+                : { maximumFractionDigits: 6 },
+            ),
       ]),
     )
     cells['1484:84070'] =
@@ -264,8 +309,36 @@ export function engineError(error) {
       'engine.chart_too_many_points':
         'Há muitas atualizações neste período. Escolha uma granularidade maior.',
       'engine.operation_not_found': 'Este motor ainda não possui configuração operacional.',
-      'engine.cycle_not_open': 'O motor não possui um ciclo aberto.',
-      'engine.cycle_not_started': 'O ciclo ainda não começou.',
+      'engine.cycle_start_ambiguous': 'Escolha uma data de início ou a próxima atualização.',
+      'engine.cycle_start_in_past': 'O início do ciclo deve estar no futuro.',
+      'engine.cycle_closing_before_start': 'O fechamento deve ser posterior ao início.',
+      'engine.cycle_closing_in_past': 'O fechamento deve estar no futuro.',
+      'engine.cycle_moment_invalid': 'Escolha Primeira ou Última atualização.',
+      'engine.cycle_change_empty': 'Altere o alvo ou o fechamento do ciclo.',
+      'engine.cycle_overlaps': 'Este período coincide com outro ciclo. Revise as datas.',
+      'engine.cycle_already_started': 'O ciclo já começou. Atualize a lista.',
+      'engine.cycle_not_running': 'O ciclo não está em andamento. Atualize a consulta.',
+      'engine.cycle_not_closed': 'A planilha fica disponível após o encerramento do ciclo.',
+      'engine.cycle_target_invalid': 'Informe um alvo maior que -100%.',
+      'engine.schedule_moment_invalid': 'Escolha Primeira ou Última atualização.',
+      'engine.scheduled_change_in_past': 'A programação deve estar no futuro.',
+      'engine.scheduled_change_exists':
+        'Já existe uma programação. Cancele-a antes de programar outra.',
+      'engine.scheduled_change_not_found':
+        'A programação já não está disponível. Atualize o motor.',
+      'engine.initial_index_not_allowed': 'A retomada não aceita um novo índice inicial.',
+      'engine.initial_index_already_set': 'O índice inicial já foi definido. Atualize o motor.',
+      'engine.index_not_set': 'Defina o índice inicial antes de iniciar o motor.',
+      'engine.close_contracts_choice_required':
+        'Escolha o destino dos contratos conectados antes de encerrar.',
+      'engine.close_contracts_choice_invalid': 'Confira o destino dos contratos conectados.',
+      'engine.close_target_required': 'Informe o motor de destino.',
+      'engine.close_target_same_engine': 'Escolha outro motor como destino.',
+      'engine.close_target_not_found': 'O motor de destino não está disponível.',
+      'engine.close_target_not_active': 'O motor de destino precisa estar ativo.',
+      'engine.closed': 'O motor está encerrado e não pode ser alterado.',
+      'engine.configuration_invalid': 'Revise os parâmetros obrigatórios da configuração.',
+      'contract_engine.not_connected': 'O contrato já não está conectado ao motor.',
     }[code] ||
     (error?.response?.status === 401
       ? 'Sua sessão expirou. Entre novamente.'
@@ -273,4 +346,25 @@ export function engineError(error) {
         ? 'Você não tem permissão para esta ação.'
         : 'Não foi possível concluir a operação do motor. Tente novamente.')
   )
+}
+
+export function engineAlertText(alert) {
+  const labels = {
+    'engine.damping_zone_disabled':
+      'A zona de amortecimento está desativada: as chances não mudam perto dos limites diários.',
+    'engine.without_cycle':
+      'O motor está rodando sem ciclo: não há alvo nem fechamento até um ciclo começar.',
+    'engine.cycle_chances_against_target':
+      'As chances direcionais estão contrárias ao alvo do ciclo.',
+    'engine.current_index_outside_daily_band': 'O índice atual está fora da nova faixa diária.',
+    'engine.current_index_outside_monthly_band': 'O índice atual está fora da nova faixa mensal.',
+  }
+  if (alert?.code === 'engine.cycle_target_not_positive') {
+    const value = String(alert.message || '').match(/is\s+(-?\d+(?:\.\d+)?)\s*%/i)?.[1]
+    return (
+      'O alvo do ciclo é zero ou negativo' +
+      (value ? ': ' + Number(value).toLocaleString('pt-BR') + '%.' : '.')
+    )
+  }
+  return labels[alert?.code] || alert?.message || 'Há um aviso na configuração do motor.'
 }

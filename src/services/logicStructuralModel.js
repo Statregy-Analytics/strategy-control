@@ -30,6 +30,7 @@ export function structuralTime(value, seconds = false) {
   return new Date(value).toLocaleTimeString('pt-BR', {
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: 'America/Sao_Paulo',
     ...(seconds ? { second: '2-digit' } : {}),
   })
 }

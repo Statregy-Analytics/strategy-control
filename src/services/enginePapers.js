@@ -41,7 +41,12 @@ export async function readEnginePapers(engineId, current = () => true, read = fi
         connectionIndex: numberInputValue(link.indexAtConnection),
         currentIndex:
           link.connectionStatus === 'Connected' ? numberInputValue(link.currentIndex) : null,
-        currentAmount: link.connectionStatus === 'Connected' ? balance : null,
+        currentAmount:
+          link.connectionStatus === 'Connected'
+            ? balance
+            : link.connectionStatus === 'Disconnected'
+              ? numberInputValue(link.valueAtDisconnection)
+              : null,
         variationPercent: numberInputValue(link.variationSinceConnectionPercentage),
         binding: link,
       }))
