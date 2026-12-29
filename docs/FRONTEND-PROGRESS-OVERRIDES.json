@@ -1153,7 +1153,7 @@
         "backend",
         "designer"
       ],
-      "reason": "29/12: CSV da tabela e do gráfico integrado às ações existentes; filtros/estado vazio/retorno e downloads testados localmente com API. Trinta combinações de gráfico retornaram200. Métricas sem dados permanecem indisponíveis; PDF não concluído. Não equivale à homologação global M4.",
+      "reason": "29/12: CSV tabela/gráfico integrado às ações existentes; filtros/vazio/retorno e downloads testados localmente e publicados. Hotfix Cycle usa cycleId, preservando a única/última atualização em LG09 e na ficha, sem intervalo idêntico ou ampliação para Tudo. Trinta combinações de gráfico retornaram200. Métricas ausentes/PDF mantêm limites explícitos; não equivale à homologação global M4.",
       "evidence": "docs/evidence/marco-4-2026-12-29-history/results.json"
     },
     "2710:281": {

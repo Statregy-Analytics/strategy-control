@@ -10,12 +10,12 @@ Atualizado em 29/12/2026. Este documento integra o índice do checklist único. 
 - [x] LG09: botão Exportar CSV integrado à visualização confirmada. Tabela exporta os mesmos8 grupos/58 indicadores e períodos; gráfico exporta os pontos OHLC da granularidade selecionada. Não foi criado endpoint nem campo/ação extra.
 - [x] Índices com4 casas, chance efetiva fornecida em percentual, contagens inteiras, horário Brasília e valores ausentes explícitos. Chaves distinguem segmentos de ciclos no mesmo período.
 - [x] CSV com BOM/escape; proteção contra fórmulas; vazio/carregando/erro não permitem baixar dados falsos ou antigos.
-- [x] Navegador local contra homologação: seis períodos; tabela Dia/Semana/Mês; gráfico nas cinco granularidades; download real dos dois CSVs; gráfico Hora→Tabela Dia; retorno à ficha e estado vazio com exportação desabilitada.
+- [x] Navegador local contra homologação: seis períodos; tabela Dia/Semana/Mês; gráfico nas cinco granularidades; download real dos dois CSVs; gráfico Hora→Tabela Dia; retorno à ficha e estado vazio com exportação desabilitada. Reteste do período Ciclo encontrou início/fim iguais num ciclo com uma atualização; consulta corrigida para `cycleId`, tanto no LG09 quanto na tabela da ficha. Atualização100,0412 reapareceu nas duas tabelas e CSV ficou habilitado. Não ampliar o fim do período nem consultar Tudo como fallback.
 - [x] API:30 combinações período×granularidade do gráfico responderam200. Isso não certifica todas as camadas e comparações LG05.
 - [ ] EC17 OnHold integrado: ciclo temporário em motor pausado tinha início00:58UTC; às01:05UTC ainda estava Scheduled, índice inicial nulo. UI preservou o valor real. Backend precisa confirmar o processamento automático do calendário em homologação. A documentação informa worker desligado por padrão; **não foi confirmado se essa é a configuração real do ambiente**. Não foi inventado status nem apontado bug HTTP. Massa temporária removida; intervalo15 restaurado, motor pausado/não selecionável, nenhum contrato/carteira alterado.
 - [ ] PDF geral, métricas históricas ausentes, Dias+Períodos/camadas/eventos/comparação LG05 e limites anteriores de criação/desconexão permanecem explícitos. Não classificar toda exportação pendente como problema de API.
 
-Qualidade do worktree:579 testes passaram; lint e diff-check dos arquivos próprios passaram. Publicação e checks da fonte isolada serão registrados após conclusão. Inventário visual307/305/2/0, implementação existente100%, prontos99,3%; nenhum estado foi marcado aprovado sem comprovação.
+Qualidade final:580 testes no worktree e561 na fonte isolada, lint/build/diff-check dos arquivos próprios e auditoria passaram. Auditoria preservada, zero altos/críticos e cinco moderados. Publicado `6d921a5`, release `m4-20261229-6d921a5`, hash público `220b77a355304a1a09c038d6f19c4273df5b82ade84819846acb356255327ddc`. Downloads da tabela/gráfico conferidos no domínio; após o hotfix, Ciclo aparece nas duas tabelas, CSV do ciclo foi baixado e vazio/retorno foram retestados. O400 de intervalo idêntico era consulta incorreta do front e foi corrigido; não deve ser enviado como pendência de API. Inventário visual307/305/2/0, implementação existente100%, prontos99,3%; nenhum estado foi marcado aprovado sem comprovação.
 
 ## Criação operacional e retomada — 29/12/2026
 
@@ -69,11 +69,11 @@ Reutilizar as telas de Lógicas, contratos, carteiras e Área do Cliente já apr
 | Gravação de configuração e pausar/retomar | Implementadas; testadas na UI local | PUT versiona configuração; retomada envia POST sem corpo. Criação da configuração de motor já cadastrado usa POST da operação. Essa primeira configuração foi testada pela API; sua entrada pela UI não foi repetida. Rodada inicial publicada no commit17589ac e validada no navegador do domínio administrativo. |
 | Indicadores da seleção de motores | Integração implementada | Cards, lista, expansão do motor ativo e entrada na ficha testados localmente. Catálogo e leituras operacionais independentes; consultas em lotes de quatro. |
 | Performance, OHLC, tabela de atualizações e LG09 | Integração inicial implementada; dados reais conferidos localmente | Testados gráfico, tabela, Hoje/Hora e retorno. Ainda faltam teste da matriz completa de períodos/granularidades, camadas, eventos e modo Dias + Períodos. Tabela completa de atualizações pagina até obter todos os resultados do intervalo. Agregação horária não é substituída silenciosamente por diária. |
-| Criação/ativação inicial, novo ciclo e encerramento | **Pendente de frontend** | Integrar ações já desenhadas com POST da operação, primeiro ciclo e estados Draft/Active/Paused/Closed. A ativação foi usada somente pela API para preparar massa isolada. Não declarar a criação completa entregue. |
+| Criação/ativação inicial, novo ciclo e encerramento | Criação operacional, primeiro ciclo e agenda integrados; encerramento com contratos permanece parcial | Criação testada pela UI em29/12. Metadados da identidade/associação de contratos aguardam API; entrada visual de encerramento/desconexão precisa confirmação. Ver limites atuais no início deste documento. |
 | Papéis vinculados, contratos Admin e saldos indexados | Integração testada com participante real da conta de homologação e contrato fictício; divergência após desconexão registrada | Ficha do cliente e participantes usam currentValue/calculationStatus. Status combina vínculo e estado operacional. Saldo global do contrato não substitui saldo individual. Tabela de papéis integrada nesta continuação: consulta paginada, vínculos históricos, moeda e status reais; teste de vínculo encerrado e estado vazio no navegador. |
 | Carteiras e resumo de transações | Variação da Strategy integrada; restante parcial | Consolidado/capital vêm da API; rendimento usa variation.percentage/amount apenas quando Available. Resposta real e estado indisponível testados. Resumo de Transações com requestedFrom e sua apresentação ainda pendentes; não acrescentar informações aos cards fora do desenho. |
 | Contrato do cliente / engine-paper e Home | Leitura e projeções testadas com conta confirmada; hotfix do resumo da Home retestado | Série monetária Day liga ao gráfico aprovado, com loading/erro/retry independente e proteção de rota/sessão. Lista/detalhe usam myParticipation.currentValue. Home aceita envelopes novos sem somar cards. Não há série percentual fabricada nem índice tratado como dinheiro. |
-| Exportações, simulação e comparação | **Não concluídas** | CSV/PDF ainda não ligados; avaliar geração no frontend usando as ações existentes. Não classificar automaticamente como falha da API. Simulação/comparação permanecem indisponíveis. |
+| Exportações, simulação e comparação | CSV LG09 e planilha de ciclo encerrado integrados | CSV LG09 gerado no front com os dados confirmados da tabela/gráfico. PDF, simulação e comparação ainda não concluídos; não classificar automaticamente como falha de API. |
 
 ## Contrato HTTP e dados
 
@@ -83,7 +83,7 @@ Reutilizar as telas de Lógicas, contratos, carteiras e Área do Cliente já apr
 - `calculationStatus: NotAvailable` nunca vira saldo ou índice zero. Índices não são formatados como moeda. Datas do histórico usam Brasília, com precisão de quatro casas nos gráficos do motor.
 - Uma configuração Warning aparece como **Com avisos**, sem ser tratada como Invalid.
 - Faixas de amortecimento já existentes são preservadas sem campos extras. Não há correspondência documentada entre a lista de bandas numéricas da API e os cinco nomes fixos do desenho; não foram inventados limites nem probabilidades. Ativar amortecimento sem bandas definidas é bloqueado antes da escrita.
-- A edição de alvo de ciclo não é enviada indevidamente para PUT configuration: esse corpo não aceita os dados do ciclo. A interface explica o limite e preserva o formulário.
+- A edição de alvo/fechamento usa PUT do ciclo; configuração usa PUT separado. Retentativa preserva o formulário e informa gravação parcial quando necessário.
 
 ## Dependências a confirmar (não são bugs HTTP comprovados)
 
@@ -102,7 +102,7 @@ Reutilizar as telas de Lógicas, contratos, carteiras e Área do Cliente já apr
 - Testes automatizados: 543 passaram no worktree, incluindo 12 novos testes do modelo/serviço do motor. Cobertura de valores indisponíveis, sinais dos limites, probabilidades, faixas preservadas, OHLC, datas, códigos de erro, POST/PUT corretos, retomada sem corpo e paginação abandonada.
 - Lint e build executados. Verificação final após os últimos ajustes passou. `git diff --check` geral acusa whitespace preexistente em `docs/Api/milestone-3-swagger.json`; não alterar esse arquivo externo para encobrir o resultado. Conferir separadamente os arquivos desta entrega.
 
-## Panorama
+## Panorama histórico da primeira rodada
 
 Inventário visual anterior: **293 telas/estados, 292 prontos no frontend, 1 em revalidação de designer e 0 ajustes visuais identificados; 100% com implementação existente, 99,7% prontos.** Esses números não significam integração do Marco 4 ou homologação geral concluídas. O Marco 4 tem integrações de frontend explicitamente pendentes na tabela acima; ainda não há percentual de conclusão global validado para ele.
 

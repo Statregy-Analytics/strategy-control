@@ -2,7 +2,7 @@
 
 [Checklist atual](MARCO-4-CHECKLIST.md) · [Testes e limites](evidence/marco-4-2026-12-29-history/results.json).
 
-CSV da tabela/gráfico integrado às ações do Figma, com períodos/granularidades, vazio, retorno e downloads testados localmente com API de homologação. Matriz HTTP do gráfico:30/30 respostas200. OnHold permanece em revalidação: ciclo de teste não foi processado após o horário; confirmar processamento automático com backend, sem alterar status no front. Publicação será registrada após checks da fonte isolada.
+CSV da tabela/gráfico integrado às ações do Figma, com períodos/granularidades, vazio, retorno e downloads testados localmente com API de homologação. Matriz HTTP do gráfico:30/30 respostas200. OnHold permanece em revalidação: ciclo de teste não foi processado após o horário; confirmar processamento automático com backend, sem alterar status no front. Publicado `6d921a5`,561 testes da fonte isolada/lint/build/auditoria aprovados. Downloads e navegação conferidos no domínio; hotfix do filtro Ciclo usa cycleId e preserva a atualização final nas duas tabelas. Vazio/CSV bloqueado retestados. Sem novos campos/ações.
 
 ## Marco 4 — criação e retomada do motor — 29/12/2026
 
