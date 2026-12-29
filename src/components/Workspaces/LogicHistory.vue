@@ -115,7 +115,11 @@ import { useEnginePerformance } from 'src/composables/useEnginePerformance'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { financeGet } from 'src/services/financeService'
 import { operationPath } from 'src/services/engineOperations'
-import { engineAggregatePeriods, engineGranularity } from 'src/services/engineOperationModel'
+import {
+  engineAggregatePeriods,
+  engineGranularity,
+  engineHistoryFilters,
+} from 'src/services/engineOperationModel'
 const props = defineProps({ engineId: { type: String, default: null } })
 defineEmits(['close'])
 const heading = ref(null)
@@ -175,18 +179,18 @@ async function loadAggregates() {
     aggregates.reset()
     return
   }
-  await aggregates.load(
-    async () =>
-      (
-        await financeGet(`${operationPath(props.engineId)}/history/aggregates`, {
-          granularity: ['Week', 'Month'].includes(engineGranularity[granularity.value])
-            ? engineGranularity[granularity.value]
-            : 'Day',
-          fromUtc: data.fromUtc,
-          toUtc: data.toUtc,
-        })
-      ).data,
-  )
+  await aggregates.load(async () => {
+    const filters = engineHistoryFilters(data)
+    if (filters === null) return []
+    return (
+      await financeGet(`${operationPath(props.engineId)}/history/aggregates`, {
+        granularity: ['Week', 'Month'].includes(engineGranularity[granularity.value])
+          ? engineGranularity[granularity.value]
+          : 'Day',
+        ...filters,
+      })
+    ).data
+  })
 }
 watch(() => chart.state.data, loadAggregates)
 onScopeDispose(() => aggregates.reset())

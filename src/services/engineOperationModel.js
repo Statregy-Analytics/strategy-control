@@ -155,6 +155,31 @@ export const engineGranularity = {
   Mensal: 'Month',
   Mês: 'Month',
 }
+// Chart Cycle bounds can be identical or end at the final applied window.
+// History uses an exclusive upper bound; use its native cycle filter instead.
+export function engineHistoryFilters(chart) {
+  if (chart?.period === 'Cycle') {
+    const pointIds = [
+      ...new Set((chart.points || []).map((point) => point.cycleId).filter(Boolean)),
+    ]
+    const ids = pointIds.length
+      ? pointIds
+      : [...new Set((chart.cycles || []).map((cycle) => cycle.cycleId).filter(Boolean))]
+    if (ids.length === 1) return { cycleId: ids[0] }
+    if (!ids.length && !(chart.points || []).length) return null
+    throw Error('Não foi possível identificar o ciclo deste histórico. Atualize a consulta.')
+  }
+  const from = chart?.fromUtc,
+    to = chart?.toUtc
+  if (
+    (from && !Number.isFinite(Date.parse(from))) ||
+    (to && !Number.isFinite(Date.parse(to))) ||
+    (from && to && Date.parse(from) >= Date.parse(to))
+  )
+    throw Error('O intervalo do histórico está indisponível. Atualize a consulta.')
+  return { ...(from ? { fromUtc: from } : {}), ...(to ? { toUtc: to } : {}) }
+}
+
 export function engineChartPoints(chart) {
   return (chart?.points || []).flatMap((p) =>
     Number.isFinite(Date.parse(p.timeUtc)) && engineValue(p.close) !== null

@@ -134,7 +134,7 @@ import { structuralNumber, structuralPercent } from 'src/services/logicStructura
 import { logicStateLabel } from 'src/services/logicDirectoryModel'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
 import { readEngineUpdates } from 'src/services/engineOperations'
-import { engineUpdateColumns } from 'src/services/engineOperationModel'
+import { engineUpdateColumns, engineHistoryFilters } from 'src/services/engineOperationModel'
 const props = defineProps({
   editing: Boolean,
   engineId: { type: String, default: null },
@@ -165,13 +165,11 @@ watch(
     const current = ++request
     updates.reset()
     if (!data || currentView !== 'table' || currentSubject !== 'Motor') return
-    await updates.load(() =>
-      readEngineUpdates(
-        props.engineId,
-        { fromUtc: data.fromUtc, toUtc: data.toUtc },
-        () => active && current === request,
-      ),
-    )
+    await updates.load(() => {
+      const filters = engineHistoryFilters(data)
+      if (filters === null) return []
+      return readEngineUpdates(props.engineId, filters, () => active && current === request)
+    })
   },
 )
 onScopeDispose(() => {
