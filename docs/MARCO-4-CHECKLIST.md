@@ -17,7 +17,9 @@ Atualizado em 28/12/2026. Este documento integra o índice do checklist único. 
 | Vínculos e desconexão | Seleção do vínculo Connected prioritária; valor congelado usa snapshot autoritativo | Move/Disconnect com contratos e ação de desconectar contrato têm API, mas precisam de entrada/desenho confirmado antes de acrescentar ações |
 | Projeção legada após encerramento | Reteste confirmou snapshot 999,24, mas posição do contrato/participante segue NotAvailable | Correção/recálculo do dado legado pelo backend. Motor novo sem vínculos encerrou corretamente com currentCycle=null; não generalizar o problema antigo |
 
-**Qualidade:** 566 testes passaram no worktree, lint e build passaram. Testes de serviço/modelo cobrem erro, resposta tardia, formulário preservado, fuso, intervalos sem divisão exata do dia, precisão de oito casas no envio e quatro na apresentação. Mudanças externas do worktree serão excluídas do artefato publicado.
+**Qualidade:** 566 testes passaram no worktree, lint e build passaram. Testes de serviço/modelo cobrem erro, resposta tardia, formulário preservado, fuso, intervalos sem divisão exata do dia, precisão de oito casas no envio e quatro na apresentação. Fonte isolada: 547 testes, lint, build e auditoria passaram. Dependências atualizadas sem desativar a auditoria (zero alertas altos/críticos; cinco moderados). Mudanças externas do worktree foram preservadas e excluídas do artefato publicado.
+
+**Publicação:** commit `8bda824`, release `m4-20261228-8bda824`, hash do index público `b89ca51d5db01b5c2213eb529e1ccb5d028c842bbee85361176d507786fe8c95`. Leitura autenticada, download de CSV e ajustes finais de precisão/amortecimento/card conferidos no domínio Admin. Sem novos campos ou ações fora das referências recuperadas.
 
 **Sem validação global:** execução manual isolada preparou a massa; não comprova worker automático. Não foram repetidos todos os períodos/granularidades, OnHold, movimentos de contratos/carteiras ou o portal nesta rodada. Telas aprovadas da Área do Cliente foram preservadas.
 

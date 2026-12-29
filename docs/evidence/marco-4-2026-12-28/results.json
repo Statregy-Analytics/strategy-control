@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "environment": "Frontend localhost:8080 e API de homologação codebiz; publicação será registrada após ativação",
+  "environment": "Frontend local e Admin publicado com API de homologação",
   "backendDocumentation": {
     "repository": "https://github.com/jaquiel/strategy-analytics/tree/docs",
     "engineBlob": "dce0116bb72eb551304a089c72cb2a127b868403",
@@ -25,7 +25,9 @@
     "Prévia de exclusão e cancelar",
     "CSV baixado pelo botão: datas Brasília, índice 4 casas; PDF indisponível desabilitado",
     "Ciclo encerrado exibe índice real 100,0412 e fechamento real 28/12 15:34, sem aplicar alvo 102 artificialmente",
-    "Criação: desligar primeiro ciclo desabilita campos de ciclo, mantém índice inicial"
+    "Criação: desligar primeiro ciclo desabilita campos de ciclo, mantém índice inicial",
+    "Primeira publicação: leitura autenticada no domínio Admin e download real da planilha do ciclo",
+    "Versão final publicada: índices estruturais e limites com quatro casas, amortecimento Desativada, ciclo encerrado 100,0412 e card sem ação Adicionar ciclo"
   ],
   "apiPassed": [
     "Intervalo omitido assume 15 minutos",
@@ -47,7 +49,6 @@
   "notValidated": [
     "OnHold integrado no navegador",
     "Matriz completa de gráficos/períodos/LG09",
-    "Frontend publicado: validar após deploy",
     "Movimentação de contratos e carteiras nesta rodada",
     "Portal: sem nova alteração nem sessão cliente testada nesta rodada"
   ],
@@ -60,6 +61,22 @@
     "worktreeTests": 566,
     "lint": "passed",
     "build": "passed",
-    "externalChanges": "Preservadas e excluídas da publicação; whitespace antigo do Swagger separado"
+    "externalChanges": "Preservadas e excluídas da publicação; whitespace antigo do Swagger separado",
+    "cleanSourceTests": 547,
+    "securityAudit": {
+      "high": 0,
+      "critical": 0,
+      "moderate": 5,
+      "policyUnchanged": true,
+      "axios": "1.23.0",
+      "vite": "8.4.6"
+    }
+  },
+  "publication": {
+    "commit": "8bda824",
+    "release": "m4-20261228-8bda824",
+    "url": "https://admin.strategyanalytics.com.br",
+    "publicIndexSha256": "b89ca51d5db01b5c2213eb529e1ccb5d028c842bbee85361176d507786fe8c95",
+    "verified": true
   }
 }

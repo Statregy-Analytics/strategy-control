@@ -2,7 +2,7 @@
 
 [Checklist atual de integração](MARCO-4-CHECKLIST.md) · [Resultados e limites](evidence/marco-4-2026-12-28/results.json).
 
-Ciclos, datas locais, pausa/início programados, cancelamento, edição de alvo/fechamento e CSV de ciclo integrados. Testados localmente com API de homologação e motor fictício sem contratos. Acrescentados 14 estados independentes recuperados do Figma; OnHold ainda aguarda validação integrada. Criação completa do motor, ações de encerramento com contratos e desconexão continuam limites explícitos; não confundir o inventário visual com integração M4 concluída. Publicação desta rodada será registrada após validar o artefato isolado.
+Ciclos, datas locais, pausa/início programados, cancelamento, edição de alvo/fechamento e CSV de ciclo integrados. Testados localmente com API de homologação e motor fictício sem contratos. Acrescentados 14 estados independentes recuperados do Figma; OnHold ainda aguarda validação integrada. Criação completa do motor, ações de encerramento com contratos e desconexão continuam limites explícitos; não confundir o inventário visual com integração M4 concluída. Publicado `8bda824`, fonte isolada com547 testes/lint/build/auditoria aprovados. Domínio público e CSV conferidos; índice final real, quatro casas nos limites, estado do amortecimento e card encerrado retestados. Hash e limites no relatório.
 
 ## BTC/versões e ordem das redes — dois pontos encerrados —07/12/2026
 
