@@ -1,3 +1,9 @@
+## Marco 4 — criação e retomada do motor — 29/12/2026
+
+[Checklist e limites atuais](MARCO-4-CHECKLIST.md) · [Evidências](evidence/marco-4-2026-12-29-creation/results.json).
+
+Criação operacional agora integra catálogo, configuração e ativação/pausa, com primeiro ciclo opcional e retomada Draft sem duplicação. Rascunho/reabertura, intervalo, motor sem ciclo e primeiro ciclo testados na UI local com API de homologação. Metadados sem contrato HTTP e vínculo arbitrário de contratos seguem indisponíveis; nenhum campo/ação novo. Publicação e teste do domínio serão registrados após checks da fonte isolada.
+
 ## Marco 4 — ciclos e programação — 28/12/2026
 
 [Checklist atual de integração](MARCO-4-CHECKLIST.md) · [Resultados e limites](evidence/marco-4-2026-12-28/results.json).
@@ -303,7 +309,7 @@ Atualização: 18/11/2026. Este é o índice desta revisão ampla. Evidências a
 <!-- frontend-progress:start -->
 ## Panorama atual do frontend
 
-Atualizado em 2026-12-28. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Novos frames/estados das devolutivas de dezembro estão registrados separadamente da base histórica; consultar a data e a evidência de cada lote.
+Atualizado em 2026-12-29. Contagem por **telas e estados independentes do Figma**, com peso igual; não é estimativa de horas. Agrupamentos/conexões e molduras sem estado próprio foram excluídos. EC01 é uma moldura, conforme esclarecimento do Éric; MD06 continua contado. Novos frames/estados das devolutivas de dezembro estão registrados separadamente da base histórica; consultar a data e a evidência de cada lote.
 
 | Situação | Quantidade |
 | --- | ---: |

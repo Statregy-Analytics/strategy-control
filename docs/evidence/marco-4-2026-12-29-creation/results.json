@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-29",
+  "environment": "localhost:8080 com API de homologação; domínio Admin será conferido após publicação",
+  "scope": "Criação operacional LG04/EC18 e retomada de Draft, sem novos campos ou ações. Controles não persistidos pela API ficam indisponíveis na integração; composições de referência preservadas.",
+  "fixtures": [
+    {
+      "id": "542e6d91-a135-49df-9e59-8ec2ecf24077",
+      "name": "QA M4 criação UI 29-12 - SEM VINCULOS",
+      "statusBeforeCleanup": "Active",
+      "index": 100.0,
+      "configuration": {
+        "versionNumber": 2,
+        "updateIntervalMinutes": 30,
+        "dailyBand": {
+          "ceilingPercent": 0.5,
+          "floorPercent": 0.5
+        },
+        "monthlyBand": {
+          "ceilingPercent": 3.0,
+          "floorPercent": 3.0
+        },
+        "intensityPercent": 20.0,
+        "baseChances": {
+          "positivePercent": 50.0,
+          "negativePercent": 50.0
+        },
+        "dampingEnabled": false
+      },
+      "cycles": [],
+      "cleanup": "Paused, isSelectable=false; sem contratos ou carteiras alterados"
+    },
+    {
+      "id": "9b727317-42fd-48ad-a0ad-89c7fc52adc8",
+      "name": "QA M4 primeiro ciclo UI 29-12 - SEM VINCULOS",
+      "statusBeforeCleanup": "Paused",
+      "index": 100.0,
+      "configuration": {
+        "versionNumber": 1,
+        "updateIntervalMinutes": 15,
+        "dailyBand": {
+          "ceilingPercent": 0.5,
+          "floorPercent": 0.5
+        },
+        "monthlyBand": {
+          "ceilingPercent": 3.0,
+          "floorPercent": 3.0
+        },
+        "intensityPercent": 20.0,
+        "baseChances": {
+          "positivePercent": 50.0,
+          "negativePercent": 50.0
+        },
+        "dampingEnabled": false
+      },
+      "cycles": [
+        {
+          "id": "737cdb0e-8881-477e-a6da-2bec190c64f9",
+          "sequence": 1,
+          "status": "Scheduled",
+          "targetPercent": 1.0,
+          "start": {
+            "date": "2027-01-05",
+            "moment": "FirstUpdate"
+          },
+          "closing": {
+            "date": "2027-03-31",
+            "moment": "LastUpdate"
+          }
+        }
+      ],
+      "cleanup": "Paused, isSelectable=false; sem contratos ou carteiras alterados"
+    },
+    {
+      "id": "1095ffe6-4077-4f63-b7e4-6a0c66af4f7e",
+      "name": "QA M4 retomada ciclo 29-12 - SEM VINCULOS",
+      "statusBeforeCleanup": "Active",
+      "index": 100.0,
+      "configuration": {
+        "versionNumber": 2,
+        "updateIntervalMinutes": 15,
+        "dailyBand": {
+          "ceilingPercent": 0.5,
+          "floorPercent": 0.5
+        },
+        "monthlyBand": {
+          "ceilingPercent": 3.0,
+          "floorPercent": 3.0
+        },
+        "intensityPercent": 20.0,
+        "baseChances": {
+          "positivePercent": 50.0,
+          "negativePercent": 50.0
+        },
+        "dampingEnabled": false
+      },
+      "cycles": [
+        {
+          "id": "e751d841-0fef-4dc1-8b37-aca988a1055a",
+          "sequence": 1,
+          "status": "Scheduled",
+          "targetPercent": 1.5,
+          "start": {
+            "date": "2027-01-07",
+            "moment": "LastUpdate"
+          },
+          "closing": {
+            "date": "2027-04-01",
+            "moment": "FirstUpdate"
+          }
+        }
+      ],
+      "cleanup": "Paused, isSelectable=false; sem contratos ou carteiras alterados"
+    }
+  ],
+  "browserPassed": [
+    "Validação obrigatória impede escrita com nome vazio",
+    "Salvar rascunho com configuração e retornar à seleção; um único registro criado",
+    "Reabrir rascunho: nome, descrição, probabilidades, intensidade, limites e intervalo retornam da API",
+    "Alterar intervalo 15→30 e visualizar 48 janelas completas por dia",
+    "Confirmar criação ativa sem ciclo: índice100 e currentCycle=null persistidos",
+    "Criar motor Pausado com primeiro ciclo: sequência1, alvo1%, início05/01/2027 Primeira, fechamento31/03/2027 Última",
+    "Retomar Draft preparado pela API com ciclo existente: alvo1,5%, início07/01 Última e fechamento01/04 Primeira; ativação pela UI mantém um ciclo e abre ficha imediatamente"
+  ],
+  "frontFixed": [
+    "Substituídos botões sem persistência por catálogo→configuração→ativação/pausa",
+    "Registro criado retido após falha parcial para continuar no mesmo motor",
+    "Campos de criação inicializados antes de renderizar retomada; elimina formulário vazio por contracts indefinido",
+    "Após ativar um Draft existente, projeção é recarregada mesmo sem mudança de URL",
+    "Intervalo operacional habilitado com opções existentes; cálculo de janelas completas sem datas fabricadas",
+    "Indicador Em Análise usa operações Draft reais",
+    "Nome até120 e descrição até1000; índice até8 casas; estados de espera e prevenção de envio duplicado"
+  ],
+  "backendLimits": [
+    "API do catálogo não grava moeda, tipo, ícone ou cor; não foram ocultados na descrição nem guardados como persistência local",
+    "Não há ação para associar arbitrariamente contratos existentes a um novo motor; engine-connection só conecta vínculo principal PendingConnection já existente",
+    "Índice inicial só é aceito na ativação; a gravação do rascunho informa esse limite. Configuração válida e primeiro ciclo futuro podem ser gravados antes da ativação",
+    "Faixas de amortecimento do desenho não têm correspondência numérica aprovada; ativação sem faixas continua bloqueada",
+    "Primeira Execução com horário livre do desenho não corresponde ao contrato Primeira/Última atualização; campo indisponível, sem inventar seletor"
+  ],
+  "notRetested": [
+    "OnHold no navegador",
+    "Matriz completa de gráficos/LG09",
+    "Encerramento com contratos e desconexão: entrada visual pendente",
+    "Área do Cliente aprovada não foi alterada",
+    "Erro legado M4-PROJECTION-DISCONNECTED não foi retestado nesta rodada"
+  ],
+  "quality": {
+    "worktreeTests": 575,
+    "lint": "passed",
+    "build": "passed",
+    "diffCheck": "passed nos arquivos desta rodada; whitespace Swagger externo preservado"
+  },
+  "cleanup": "Somente motores fictícios desta rodada: pausados e retirados da seleção; nenhum contrato ou carteira alterado"
+}

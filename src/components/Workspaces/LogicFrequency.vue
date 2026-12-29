@@ -10,8 +10,9 @@
       <label-form text-label="Intervalo Operacional *">
         <glass-select
           :model-value="modelValue.interval"
-          :options="[]"
-          disable
+          :options="operationalOnly ? intervalOptions : []"
+          :disable="disabled || !operationalOnly"
+          @update:model-value="setField('interval', $event)"
           placeholder="Selecione"
           aria-label="Intervalo Operacional *"
           dropdown-icon="img:/icons/logics/frequency/chevron.svg"
@@ -19,7 +20,7 @@
       </label-form>
       <label-form text-label="Atualizações por Dia">
         <q-input
-          :model-value="modelValue.updatesPerDay"
+          :model-value="updatesPerDay"
           aria-label="Atualizações por Dia"
           outlined
           dense
@@ -36,7 +37,8 @@
           :model-value="modelValue.firstRun"
           aria-label="Primeira Execução"
           type="datetime-local"
-          :disable="disabled"
+          :disable="disabled || operationalOnly"
+          title="O agendamento da primeira execução com horário livre ainda não está disponível."
           outlined
           dense
           dark
@@ -74,11 +76,26 @@
   </profile-section>
 </template>
 <script setup>
+import { computed } from 'vue'
+import { engineIntervals } from 'src/services/engineOperationModel'
 import ProfileSection from 'src/components/Entity/ProfileSection.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
-defineProps({ modelValue: { type: Object, required: true }, disabled: Boolean })
-defineEmits(['update:modelValue'])
+const props = defineProps({
+  modelValue: { type: Object, required: true },
+  disabled: Boolean,
+  operationalOnly: Boolean,
+})
+const emit = defineEmits(['update:modelValue'])
+const intervalOptions = engineIntervals
+const updatesPerDay = computed(() =>
+  props.operationalOnly && Number(props.modelValue.interval) > 0
+    ? Math.floor(1440 / Number(props.modelValue.interval))
+    : props.modelValue.updatesPerDay,
+)
+function setField(key, value) {
+  emit('update:modelValue', { ...props.modelValue, [key]: value })
+}
 const timestamps = [
   { key: 'lastRun', label: 'Última Atualização' },
   { key: 'nextRun', label: 'Próxima Atualização' },

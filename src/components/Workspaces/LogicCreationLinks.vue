@@ -26,6 +26,12 @@
         ><q-item v-for="row in filtered" :key="row.id" tag="label"
           ><q-item-section avatar
             ><q-checkbox
+              :disable="disabled"
+              :title="
+                disabled
+                  ? 'A associação de contratos a um novo motor ainda não está disponível.'
+                  : undefined
+              "
               :model-value="modelValue"
               :val="row.id"
               :aria-label="'Vincular ' + row.name"
@@ -68,7 +74,8 @@ import ProfileSection from 'src/components/Entity/ProfileSection.vue'
 import ResourceState from 'src/components/Finance/ResourceState.vue'
 import { foldSearch } from 'src/services/adminWorkspaceModel'
 const props = defineProps({
-  modelValue: { type: Array, required: true },
+  disabled: Boolean,
+  modelValue: { type: Array, default: () => [] },
   state: { type: Object, required: true },
 })
 defineEmits(['update:modelValue', 'retry'])

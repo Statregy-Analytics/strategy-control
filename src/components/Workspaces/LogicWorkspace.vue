@@ -1,11 +1,8 @@
 <template>
-  <div
-    class="workspace"
-    :class="{ 'logic-creation': !recordId, 'logic-detail': Boolean(recordId) }"
-  >
+  <div class="workspace" :class="{ 'logic-creation': creationMode, 'logic-detail': !creationMode }">
     <logic-history v-if="historyOpen" :engine-id="recordId" @close="closeHistory" />
     <logic-detail-header
-      v-if="recordId && !historyOpen"
+      v-if="!creationMode && !historyOpen"
       :record="source"
       :editing="editing"
       :dirty="dirty"
@@ -23,25 +20,22 @@
       :current-cycle="operation.state.data?.currentCycle"
       :operation-loaded="Boolean(operation.state.data)"
     />
-    <header v-if="!recordId" v-show="!historyOpen" class="workspace-header">
+    <header v-if="creationMode" v-show="!historyOpen" class="workspace-header">
       <div>
         <q-btn v-if="recordId" flat no-caps label="Voltar para lógicas" @click="$emit('close')" />
         <h1>
-          {{
-            recordId
-              ? (editing ? 'Motor de Variação — ' : '') + (source?.name || 'Motor')
-              : 'Criar Novo Motor de Variação Indexada'
-          }}
+          {{ 'Criar Novo Motor de Variação Indexada' }}
         </h1>
-        <p v-if="!recordId">
+        <p v-if="creationMode">
           Configure identidade, ciclo, limites, intensidade, fechamento soberano e vínculos
           contratuais.
         </p>
       </div>
       <div class="workspace-actions">
         <template v-if="editing"
-          ><q-btn outline no-caps label="Cancelar" @click="cancel" /><q-btn
-            v-if="!recordId"
+          ><q-btn outline no-caps label="Cancelar" :disable="saving" @click="cancel" /><q-btn
+            v-if="creationMode"
+            :disable="saving"
             outline
             no-caps
             @click="saveDraft"
@@ -49,10 +43,13 @@
           ><q-btn
             outline
             no-caps
-            :disable="recordId && (!dirty || resource.state.loading || !source)"
+            :disable="
+              saving || (recordId && !creationMode && (!dirty || resource.state.loading || !source))
+            "
+            :loading="saving"
             @click="confirm"
-            ><img v-if="!recordId" src="/icons/logics/create/1484-77514-imgCheck.svg" alt="" />{{
-              recordId ? 'Salvar Alterações' : 'Confirmar e Criar'
+            ><img v-if="creationMode" src="/icons/logics/create/1484-77514-imgCheck.svg" alt="" />{{
+              creationMode ? 'Confirmar e Criar' : 'Salvar Alterações'
             }}</q-btn
           ></template
         ><q-btn
@@ -95,7 +92,7 @@
       >
       <resource-state :state="resource.state" @retry="load">
         <logic-structural-definitions
-          v-if="recordId && configurationExpanded"
+          v-if="!creationMode && configurationExpanded"
           :model-value="form"
           @collapse="configurationExpanded = false"
           @patch="patchStructural"
@@ -104,33 +101,35 @@
           :interval-options="engineIntervals"
         />
         <logic-configuration
-          v-else-if="recordId"
+          v-else-if="!creationMode"
           v-model="configurationExpanded"
           enabled
           body-id="logic-configuration-fields"
           :intensity-invalid="intensityConstraint === false"
         />
-        <div v-else class="workspace-editor">
+        <div v-else class="workspace-editor" :inert="saving" :aria-busy="saving">
           <logic-configuration
             v-model="configurationExpanded"
-            :enabled="Boolean(recordId)"
+            :enabled="false"
             body-id="logic-configuration-fields"
             :intensity-invalid="intensityConstraint === false"
           >
             <logic-identity
-              v-if="!recordId"
+              v-if="creationMode"
               v-model="form"
               :currencies="currencyOptions"
-              :code="source?.code || ''"
+              :code="source?.code || creation.code"
+              :operational-only="true"
             />
             <template v-for="section in sections" :key="section.title">
               <logic-creation-fields
-                v-if="!recordId && ['cycle', 'intensity'].includes(section.key)"
+                v-if="creationMode && ['cycle', 'intensity'].includes(section.key)"
                 v-model="form"
                 :kind="section.key"
               />
               <logic-frequency
                 v-else-if="section.key === 'frequency'"
+                operational-only
                 v-model="form"
                 :disabled="!editing"
               />
@@ -164,20 +163,21 @@
               </profile-section>
             </template>
             <logic-creation-links
-              v-if="!recordId"
+              v-if="creationMode"
               v-model="form.contracts"
               :state="contracts.state"
+              disabled
               @retry="loadContracts"
             />
           </logic-configuration>
           <logic-creation-preview
-            v-if="!recordId"
+            v-if="creationMode"
             :model-value="form"
             :currencies="currencyOptions"
             :configuration-valid="!validationError"
           />
         </div>
-        <template v-if="recordId"
+        <template v-if="!creationMode"
           ><section
             ref="linksPanel"
             class="logic-links"
@@ -224,6 +224,8 @@
 </template>
 <script setup>
 import { computed, nextTick, onScopeDispose, ref, watch } from 'vue'
+import { useQuasar } from 'quasar'
+import { createEngineCreation, validateEngineCreation } from 'src/services/engineCreation'
 import ProfileSection from 'src/components/Entity/ProfileSection.vue'
 import ResourceState from 'src/components/Finance/ResourceState.vue'
 import WorkspaceField from './WorkspaceField.vue'
@@ -248,7 +250,7 @@ import EngineCycleImpact from './EngineCycleImpact.vue'
 import EngineScheduleDialog from './EngineScheduleDialog.vue'
 import { catalogLogicForm, validateStructuralDraft } from 'src/services/logicStructuralModel'
 import { useFinanceResource } from 'src/composables/useFinanceResource'
-import { financeGet } from 'src/services/financeService'
+import { financeGet, financeWrite } from 'src/services/financeService'
 import { readEnginePapers } from 'src/services/enginePapers'
 import { getPreferenceCatalog } from 'src/services/customerService'
 import {
@@ -271,7 +273,6 @@ import {
 import {
   initialLogic,
   projectedFinalIndex,
-  validateLogic,
   logicRuleResults,
   logicIntensityConstraint,
 } from 'src/services/adminWorkspaceModel'
@@ -281,7 +282,23 @@ const props = defineProps({
     startCycle: Boolean,
     focusLinks: Boolean,
   }),
-  emit = defineEmits(['close', 'readonly'])
+  emit = defineEmits(['close', 'readonly', 'saved'])
+const $q = useQuasar()
+const creation = createEngineCreation({
+  write: financeWrite,
+  read: readEngineOperation,
+  id: props.recordId,
+  current: () => active,
+})
+const creationReady = ref(!props.recordId)
+const creationMode = computed(
+  () =>
+    !props.recordId ||
+    (creationReady.value &&
+      !operation.state.loading &&
+      !operation.state.error &&
+      (operation.state.data === null || operation.state.data?.status === 'Draft')),
+)
 const performance = ref(null)
 const linksPanel = ref(null)
 const cyclesPanel = ref(null),
@@ -342,7 +359,7 @@ const operationMetrics = computed(() => {
 })
 const baselineForm = computed(() => (baseline.value ? JSON.parse(baseline.value) : {}))
 const dirty = computed(() => JSON.stringify(form.value) !== baseline.value),
-  validationError = computed(() => validateLogic(form.value))
+  validationError = computed(() => validateEngineCreation(form.value))
 const fields = (items) =>
   items.map(([key, label, kind = 'number', extra = {}]) => ({ key, label, kind, ...extra }))
 const sections = computed(() => [
@@ -450,22 +467,85 @@ async function loadOperation() {
   if (value) {
     source.value = { ...source.value, status: value.status }
     form.value = { ...catalogLogicForm(source.value), ...operationForm(value) }
+    if (value.status === 'Draft') {
+      form.value = {
+        ...initialLogic(),
+        ...catalogLogicForm(source.value),
+        ...operationForm(value),
+        initialIndex: value.currentIndex ?? 100,
+        status: 'Em Análise',
+        createFirstCycle: Boolean(value.nextCycle),
+        ...(value.nextCycle
+          ? {
+              target: value.nextCycle.targetPercent,
+              startDate: value.nextCycle.start?.date || '',
+              startMoment: value.nextCycle.start?.moment || 'FirstUpdate',
+              startAtNextUpdate: !value.nextCycle.start && Boolean(value.nextCycle.startsAtUtc),
+              endDate: value.nextCycle.closing?.date || '',
+              closingMoment: value.nextCycle.closing?.moment || 'LastUpdate',
+            }
+          : {}),
+      }
+      editing.value = true
+    }
     if (value.status === 'Closed') editing.value = false
   }
+  if (!value && source.value) {
+    form.value = {
+      ...initialLogic(),
+      name: source.value.name || '',
+      description: source.value.description || '',
+    }
+    editing.value = true
+  }
   baseline.value = JSON.stringify(form.value)
+  creationReady.value = true
 }
 function patchStructural(patch) {
   form.value = { ...form.value, ...patch }
 }
-function unavailable() {
-  error.value = 'Não foi possível salvar esta configuração. Serviço indisponível no momento.'
+async function saveCreation(draft) {
+  if (saving.value) return
+  error.value = validateEngineCreation(form.value)
+  if (error.value) {
+    validationOpen.value = true
+    return
+  }
+  saving.value = true
+  try {
+    const result = await creation.save({ ...form.value }, { draft })
+    if (!active || !result) return
+    source.value = { ...source.value, id: result.id, code: result.code }
+    error.value = ''
+    if (result.draft) {
+      $q.notify({
+        type: 'positive',
+        message: 'Rascunho salvo. O índice inicial será gravado na ativação.',
+      })
+    } else {
+      if (props.recordId) {
+        await loadOperation()
+        if (!active) return
+        editing.value = false
+      }
+      emit('saved', result)
+    }
+  } catch (e) {
+    if (active)
+      error.value =
+        (creation.id
+          ? 'O motor já foi cadastrado; a etapa seguinte não terminou. Tente novamente para continuar no mesmo motor. '
+          : '') + engineError(e)
+  } finally {
+    if (active) saving.value = false
+  }
 }
 function saveDraft() {
-  error.value = form.value.name.trim() ? '' : 'Informe o nome do motor.'
-  if (!error.value) unavailable()
+  return saveCreation(true)
 }
 async function confirm() {
   if (saving.value) return
+  if (creationMode.value) return saveCreation(false)
   if (props.recordId) {
     error.value = validateStructuralDraft(form.value, baselineForm.value)
     if (error.value) return
@@ -557,9 +637,6 @@ async function confirm() {
     }
     return
   }
-  error.value = validateLogic(form.value)
-  validationOpen.value = true
-  if (!error.value) unavailable()
 }
 function openSchedule() {
   if (saving.value || editing.value || !['Active', 'Paused'].includes(operation.state.data?.status))

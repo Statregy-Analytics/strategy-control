@@ -25,6 +25,7 @@
       :start-cycle="route.query.section === 'cycles'"
       @readonly="editor === 'edit' && router.replace({ query: { ...route.query, editor: 'open' } })"
       @close="closeEditor"
+      @saved="(result) => router.replace({ query: { editor: 'open', id: result.id } })"
     />
     <publication-workspace
       v-else-if="editor && module === 'communication'"
@@ -428,6 +429,7 @@ const logicSummary = computed(() => {
   const values = active.map((op) => operationMetrics(op).performancePercent)
   return {
     active: active.length,
+    analysis: ops.filter((op) => op?.status === 'Draft').length,
     performancePercent:
       values.length && values.every((v) => v !== null)
         ? values.reduce((a, b) => a + b, 0) / values.length

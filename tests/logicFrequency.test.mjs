@@ -4,6 +4,7 @@ import vm from 'node:vm'
 import { readFileSync } from 'node:fs'
 import { parse, compileScript, compileTemplate } from '@vue/compiler-sfc'
 import * as Vue from 'vue'
+import * as operation from '../src/services/engineOperationModel.js'
 import { renderToString } from '@vue/server-renderer'
 
 const context = vm.createContext({})
@@ -12,7 +13,12 @@ async function component(path) {
   const compiled = compileScript(descriptor, { id: path, inlineTemplate: true })
   const mod = new vm.SourceTextModule(compiled.content, { context })
   await mod.link(async (name) => {
-    const exports = name === 'vue' ? Vue : { default: await component(name) }
+    const exports =
+      name === 'vue'
+        ? Vue
+        : name === 'src/services/engineOperationModel'
+          ? operation
+          : { default: await component(name) }
     return new vm.SyntheticModule(
       Object.keys(exports),
       function () {
@@ -36,13 +42,14 @@ async function component(path) {
 }
 const frequency = await component('src/components/Workspaces/LogicFrequency.vue')
 const select = await component('src/components/Entity/GlassSelect.vue')
-async function render(form, disabled = false, root = frequency) {
+async function render(form, disabled = false, root = frequency, operationalOnly = false) {
   const inputs = [],
     selects = [],
     events = []
   const app = Vue.createSSRApp(root, {
     modelValue: form,
     disabled,
+    operationalOnly,
     'onUpdate:modelValue': (value) => events.push(value),
   })
   for (const name of ['QIcon', 'QItem', 'QItemSection']) {
@@ -137,4 +144,12 @@ test('EC03 date editing and clearing emit only a new firstRun value and retain u
 test('shared GlassSelect retains the original arrow unless an explicit override is supplied', async () => {
   const r = await render(null, false, select)
   assert.equal(r.selects[0].icon, 'img:/icons/client-profile/form-chevron.svg')
+})
+
+test('operational creation enables interval choices, derives only full daily windows and locks unsupported free-time scheduling', async () => {
+  const r = await render({ interval: 50, updatesPerDay: 999 }, false, frequency, true)
+  assert.equal(r.inputs[0].value, 28)
+  assert.ok(r.selects[0].options.some((o) => o.value === 15))
+  assert.equal(r.selects[0].disabled, false)
+  assert.equal(r.inputs.find((x) => x.label === 'Primeira Execução').disabled, true)
 })

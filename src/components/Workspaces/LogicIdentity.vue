@@ -16,7 +16,7 @@
           dense
           dark
           hide-bottom-space
-          maxlength="2000"
+          maxlength="120"
           @update:model-value="setField('name', $event || '')"
         />
       </label-form>
@@ -43,7 +43,7 @@
         dense
         dark
         hide-bottom-space
-        maxlength="2000"
+        maxlength="1000"
         @update:model-value="setField('description', $event || '')"
       />
     </label-form>
@@ -62,6 +62,8 @@
         <glass-select
           :model-value="modelValue.currency"
           :options="currencies"
+          :disable="operationalOnly"
+          :title="operationalOnly ? unavailable : undefined"
           placeholder="Selecione"
           aria-label="Moeda Firmada *"
           dropdown-icon="img:/icons/logics/identity/chevron.svg"
@@ -84,6 +86,8 @@
       <div class="logic-identity-icons">
         <button
           v-for="icon in icons"
+          :disabled="operationalOnly"
+          :title="operationalOnly ? unavailable : undefined"
           :key="icon.value"
           type="button"
           :aria-pressed="modelValue.icon === icon.value"
@@ -98,6 +102,8 @@
       <div class="logic-identity-colors">
         <button
           v-for="color in colors"
+          :disabled="operationalOnly"
+          :title="operationalOnly ? unavailable : undefined"
           :key="color.value"
           type="button"
           :style="{ background: color.background, borderColor: color.border }"
@@ -119,14 +125,25 @@
 import ProfileSection from 'src/components/Entity/ProfileSection.vue'
 import LabelForm from 'src/components/Form/LabelForm.vue'
 import GlassSelect from 'src/components/Entity/GlassSelect.vue'
+import { computed } from 'vue'
 import { logicStatuses } from 'src/services/adminWorkspaceModel'
 const props = defineProps({
   modelValue: { type: Object, required: true },
   currencies: { type: Array, default: () => [] },
   code: { type: String, default: '' },
+  operationalOnly: Boolean,
 })
 const emit = defineEmits(['update:modelValue'])
-const statuses = logicStatuses
+const unavailable = 'Moeda, tipo, ícone e cor ainda não são gravados pelo serviço do motor.'
+const statuses = computed(() =>
+  !props.operationalOnly
+    ? logicStatuses
+    : logicStatuses.map((value) => ({
+        label: value,
+        value,
+        disable: props.operationalOnly && value === 'Encerrado',
+      })),
+)
 function setField(key, value) {
   emit('update:modelValue', { ...props.modelValue, [key]: value })
 }
@@ -328,6 +345,10 @@ const colors = [
 .logic-identity button:focus-visible {
   outline: 2px solid white;
   outline-offset: 4px;
+}
+.logic-identity button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .logic-identity button:hover {
   filter: brightness(1.12);

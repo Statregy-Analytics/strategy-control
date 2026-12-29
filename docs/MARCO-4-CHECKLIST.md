@@ -1,7 +1,23 @@
 # Marco 4 — integração do motor de variação indexada
 
-Atualizado em 28/12/2026. Este documento integra o índice do checklist único. O inventário visual anterior não mede a conclusão da integração do Marco 4.
+Atualizado em 29/12/2026. Este documento integra o índice do checklist único. O inventário visual anterior não mede a conclusão da integração do Marco 4.
 
+
+## Criação operacional e retomada — 29/12/2026
+
+[Resultados e limites](evidence/marco-4-2026-12-29-creation/results.json). Esta rodada substitui a pendência genérica de criação operacional registrada em 28/12; os limites abaixo continuam reais.
+
+- [x] Catálogo com código automático, nome/descrição reais, limites120/1000 e idempotência existente.
+- [x] Configuração antes da ativação; primeiro ciclo opcional; criação Active/Paused; Em Análise salva Draft sem ativação indevida.
+- [x] Retomada do Draft sem formulário vazio, com configuração da API. Ciclo futuro já salvo retorna alvo/datas/momentos e não é duplicado ao ativar.
+- [x] Retentativa de etapa parcial mantém o mesmo identificador; trava de duplo envio e resposta após sair testadas.
+- [x] Intervalo operacional integrado nas opções existentes; janelas completas/dia e resumo Em Análise com dados reais.
+- [x] UI local + API de homologação: rascunho, reabertura, motor ativo sem ciclo, motor pausado com primeiro ciclo e ativação de Draft com ciclo existente. Nenhum contrato/carteira alterado; três motores fictícios pausados e não selecionáveis após o teste.
+- [x] 575 testes do worktree, lint, build e diff-check dos arquivos próprios passaram. Fonte isolada e publicação terão resultados próprios registrados abaixo.
+
+**API/designer, sem soluções inventadas:** catálogo não aceita moeda, tipo, ícone ou cor. Esses campos permanecem no desenho, indisponíveis na integração; não são serializados na descrição nem apresentados como gravados. Associação de contratos existentes a um motor novo não é suportada por engine-connection, que exige vínculo PendingConnection já definido. O índice inicial do Draft só grava na ativação; a notificação informa isso. Salvar Rascunho exige configuração válida, pois não há persistência dos parâmetros incompletos. Primeira Execução com horário livre, faixas de amortecimento e entradas de encerramento/desconexão seguem os limites de correspondência documentados. A criação operacional está testada; a totalidade dos metadados do desenho não foi declarada entregue.
+
+**Pendências mantidas:** OnHold integrado no navegador, matriz completa de gráficos/LG09, entradas visuais de encerramento/desconexão e reparo da projeção legada após encerramento. Telas aprovadas do Cliente preservadas. Inventário visual permanece307 estados,305 prontos,2 em revalidação e0 ajustes classificados; isso não mede conclusão HTTP do Marco4.
 
 ## Atualização operacional — 28/12/2026
 
