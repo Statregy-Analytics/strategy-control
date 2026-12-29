@@ -117,12 +117,12 @@
     font-size: 16px;
   }
   :deep(.logic-identity-icons) {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 12px;
   }
   :deep(.logic-identity-icons button) {
-    min-width: 0;
-    flex: 1;
+    min-width: 70px;
+    flex: 0 0 auto;
     padding: 10px 5px;
   }
   :deep(.logic-identity-icons button[aria-pressed='true']) {
