@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "environment": "localhost:8080 com API de homologação; domínio Admin será conferido após publicação",
+  "environment": "UI local e Admin publicado com API de homologação",
   "scope": "Criação operacional LG04/EC18 e retomada de Draft, sem novos campos ou ações. Controles não persistidos pela API ficam indisponíveis na integração; composições de referência preservadas.",
   "fixtures": [
     {
@@ -119,7 +119,9 @@
     "Alterar intervalo 15→30 e visualizar 48 janelas completas por dia",
     "Confirmar criação ativa sem ciclo: índice100 e currentCycle=null persistidos",
     "Criar motor Pausado com primeiro ciclo: sequência1, alvo1%, início05/01/2027 Primeira, fechamento31/03/2027 Última",
-    "Retomar Draft preparado pela API com ciclo existente: alvo1,5%, início07/01 Última e fechamento01/04 Primeira; ativação pela UI mantém um ciclo e abre ficha imediatamente"
+    "Retomar Draft preparado pela API com ciclo existente: alvo1,5%, início07/01 Última e fechamento01/04 Primeira; ativação pela UI mantém um ciclo e abre ficha imediatamente",
+    "Publicado: validação obrigatória com nome vazio, intervalo15min/96janelas, controles indisponíveis identificados e releitura do primeiro ciclo pausado",
+    "Versão final publicada: opções de ícone com quebra de linha, sem texto cortado ou overflow horizontal na largura567px do grupo"
   ],
   "frontFixed": [
     "Substituídos botões sem persistência por catálogo→configuração→ativação/pausa",
@@ -128,7 +130,8 @@
     "Após ativar um Draft existente, projeção é recarregada mesmo sem mudança de URL",
     "Intervalo operacional habilitado com opções existentes; cálculo de janelas completas sem datas fabricadas",
     "Indicador Em Análise usa operações Draft reais",
-    "Nome até120 e descrição até1000; índice até8 casas; estados de espera e prevenção de envio duplicado"
+    "Nome até120 e descrição até1000; índice até8 casas; estados de espera e prevenção de envio duplicado",
+    "Opções de ícone não comprimem o texto na largura intermediária; quebra de linha sem adicionar controles"
   ],
   "backendLimits": [
     "API do catálogo não grava moeda, tipo, ícone ou cor; não foram ocultados na descrição nem guardados como persistência local",
@@ -142,13 +145,28 @@
     "Matriz completa de gráficos/LG09",
     "Encerramento com contratos e desconexão: entrada visual pendente",
     "Área do Cliente aprovada não foi alterada",
-    "Erro legado M4-PROJECTION-DISCONNECTED não foi retestado nesta rodada"
+    "Erro legado M4-PROJECTION-DISCONNECTED não foi retestado nesta rodada",
+    "Execução automática do motor; os testes desta rodada não certificam o worker"
   ],
   "quality": {
     "worktreeTests": 575,
     "lint": "passed",
     "build": "passed",
-    "diffCheck": "passed nos arquivos desta rodada; whitespace Swagger externo preservado"
+    "diffCheck": "passed nos arquivos desta rodada; whitespace Swagger externo preservado",
+    "cleanSourceTests": 556,
+    "securityAudit": {
+      "high": 0,
+      "critical": 0,
+      "moderate": 5,
+      "policyUnchanged": true
+    }
   },
-  "cleanup": "Somente motores fictícios desta rodada: pausados e retirados da seleção; nenhum contrato ou carteira alterado"
+  "cleanup": "Somente motores fictícios desta rodada: pausados e retirados da seleção; nenhum contrato ou carteira alterado",
+  "publication": {
+    "commit": "660ad0b",
+    "release": "m4-20261229-660ad0b",
+    "url": "https://admin.strategyanalytics.com.br",
+    "sha256": "6fdc02d3338dda0a6bece100d3b0f0b11f3ba28f458325d5645f4153b86c2e51",
+    "verified": true
+  }
 }

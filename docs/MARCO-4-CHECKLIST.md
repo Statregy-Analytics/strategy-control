@@ -13,7 +13,9 @@ Atualizado em 29/12/2026. Este documento integra o índice do checklist único. 
 - [x] Retentativa de etapa parcial mantém o mesmo identificador; trava de duplo envio e resposta após sair testadas.
 - [x] Intervalo operacional integrado nas opções existentes; janelas completas/dia e resumo Em Análise com dados reais.
 - [x] UI local + API de homologação: rascunho, reabertura, motor ativo sem ciclo, motor pausado com primeiro ciclo e ativação de Draft com ciclo existente. Nenhum contrato/carteira alterado; três motores fictícios pausados e não selecionáveis após o teste.
-- [x] 575 testes do worktree, lint, build e diff-check dos arquivos próprios passaram. Fonte isolada e publicação terão resultados próprios registrados abaixo.
+- [x] 575 testes do worktree, lint, build e diff-check dos arquivos próprios passaram. Fonte isolada:556 testes, lint, build e auditoria passaram; zero alertas altos/críticos, cinco moderados, política preservada.
+
+**Publicado e conferido:** `660ad0b`, release `m4-20261229-660ad0b`, index público `6fdc02d3338dda0a6bece100d3b0f0b11f3ba28f458325d5645f4153b86c2e51`. Teste publicado de validação obrigatória, formulário/intervalo, leitura do motor/ciclo de teste e legibilidade dos ícones sem cortes. Criação/ativação com gravações foi exercitada na UI local contra homologação; não foi criada outra massa pelo bundle publicado.
 
 **API/designer, sem soluções inventadas:** catálogo não aceita moeda, tipo, ícone ou cor. Esses campos permanecem no desenho, indisponíveis na integração; não são serializados na descrição nem apresentados como gravados. Associação de contratos existentes a um motor novo não é suportada por engine-connection, que exige vínculo PendingConnection já definido. O índice inicial do Draft só grava na ativação; a notificação informa isso. Salvar Rascunho exige configuração válida, pois não há persistência dos parâmetros incompletos. Primeira Execução com horário livre, faixas de amortecimento e entradas de encerramento/desconexão seguem os limites de correspondência documentados. A criação operacional está testada; a totalidade dos metadados do desenho não foi declarada entregue.
 

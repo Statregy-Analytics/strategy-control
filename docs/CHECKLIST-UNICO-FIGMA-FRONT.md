@@ -2,7 +2,7 @@
 
 [Checklist e limites atuais](MARCO-4-CHECKLIST.md) · [Evidências](evidence/marco-4-2026-12-29-creation/results.json).
 
-Criação operacional agora integra catálogo, configuração e ativação/pausa, com primeiro ciclo opcional e retomada Draft sem duplicação. Rascunho/reabertura, intervalo, motor sem ciclo e primeiro ciclo testados na UI local com API de homologação. Metadados sem contrato HTTP e vínculo arbitrário de contratos seguem indisponíveis; nenhum campo/ação novo. Publicação e teste do domínio serão registrados após checks da fonte isolada.
+Criação operacional agora integra catálogo, configuração e ativação/pausa, com primeiro ciclo opcional e retomada Draft sem duplicação. Rascunho/reabertura, intervalo, motor sem ciclo e primeiro ciclo testados na UI local com API de homologação. Metadados sem contrato HTTP e vínculo arbitrário de contratos seguem indisponíveis; nenhum campo/ação novo. Publicado `660ad0b`;556 testes da fonte isolada/lint/build/auditoria passaram. Domínio conferido: formulário, validação obrigatória, intervalo, leitura do motor e ciclo persistidos e ícones sem texto cortado. Gravações foram testadas localmente contra homologação; nenhuma carteira alterada.
 
 ## Marco 4 — ciclos e programação — 28/12/2026
 
