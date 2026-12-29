@@ -3,6 +3,20 @@
 Atualizado em 29/12/2026. Este documento integra o índice do checklist único. O inventário visual anterior não mede a conclusão da integração do Marco 4.
 
 
+## Histórico completo, exportação e calendário — 29/12/2026
+
+[Resultados e evidências](evidence/marco-4-2026-12-29-history/results.json) · [CSV da tabela](evidence/marco-4-2026-12-29-history/history-table.csv) · [CSV do gráfico](evidence/marco-4-2026-12-29-history/history-chart.csv).
+
+- [x] LG09: botão Exportar CSV integrado à visualização confirmada. Tabela exporta os mesmos8 grupos/58 indicadores e períodos; gráfico exporta os pontos OHLC da granularidade selecionada. Não foi criado endpoint nem campo/ação extra.
+- [x] Índices com4 casas, chance efetiva fornecida em percentual, contagens inteiras, horário Brasília e valores ausentes explícitos. Chaves distinguem segmentos de ciclos no mesmo período.
+- [x] CSV com BOM/escape; proteção contra fórmulas; vazio/carregando/erro não permitem baixar dados falsos ou antigos.
+- [x] Navegador local contra homologação: seis períodos; tabela Dia/Semana/Mês; gráfico nas cinco granularidades; download real dos dois CSVs; gráfico Hora→Tabela Dia; retorno à ficha e estado vazio com exportação desabilitada.
+- [x] API:30 combinações período×granularidade do gráfico responderam200. Isso não certifica todas as camadas e comparações LG05.
+- [ ] EC17 OnHold integrado: ciclo temporário em motor pausado tinha início00:58UTC; às01:05UTC ainda estava Scheduled, índice inicial nulo. UI preservou o valor real. Backend precisa confirmar o processamento automático do calendário em homologação. A documentação informa worker desligado por padrão; **não foi confirmado se essa é a configuração real do ambiente**. Não foi inventado status nem apontado bug HTTP. Massa temporária removida; intervalo15 restaurado, motor pausado/não selecionável, nenhum contrato/carteira alterado.
+- [ ] PDF geral, métricas históricas ausentes, Dias+Períodos/camadas/eventos/comparação LG05 e limites anteriores de criação/desconexão permanecem explícitos. Não classificar toda exportação pendente como problema de API.
+
+Qualidade do worktree:579 testes passaram; lint e diff-check dos arquivos próprios passaram. Publicação e checks da fonte isolada serão registrados após conclusão. Inventário visual307/305/2/0, implementação existente100%, prontos99,3%; nenhum estado foi marcado aprovado sem comprovação.
+
 ## Criação operacional e retomada — 29/12/2026
 
 [Resultados e limites](evidence/marco-4-2026-12-29-creation/results.json). Esta rodada substitui a pendência genérica de criação operacional registrada em 28/12; os limites abaixo continuam reais.

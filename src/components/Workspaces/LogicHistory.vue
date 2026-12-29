@@ -13,10 +13,10 @@
           </p>
         </div>
         <div class="logic-history__exports" aria-label="Exportação do histórico">
-          <q-btn outline no-caps disable
+          <q-btn outline no-caps :disable="!canExport" :loading="exporting" @click="exportCsv"
             ><img src="/icons/logics/lg09/download.svg" alt="" />Exportar CSV</q-btn
           >
-          <q-btn outline no-caps disable
+          <q-btn outline no-caps disable title="Exportação PDF do histórico ainda indisponível"
             ><img src="/icons/logics/lg09/file-text.svg" alt="" />Exportar PDF</q-btn
           >
         </div>
@@ -85,22 +85,28 @@
         >
           Nenhuma atualização disponível neste período.
         </p>
-        <grouped-temporal-table :groups="logicHistoryGroups" :periods="aggregatePeriods" />
+        <grouped-temporal-table
+          v-if="tableReady && aggregatePeriods.length"
+          :groups="logicHistoryGroups"
+          :periods="aggregatePeriods"
+        />
       </template>
       <temporal-chart
-        v-else
+        v-else-if="chartReady"
         :points="points"
         :fraction-digits="4"
         notation="standard"
         time-zone="America/Sao_Paulo"
         label="Histórico completo do motor"
-        empty-text="Histórico operacional indisponível."
+        empty-text="Nenhuma atualização disponível neste período."
       />
     </main>
   </section>
 </template>
 <script setup>
 import { computed, onMounted, onScopeDispose, ref, watch } from 'vue'
+import { exportFile, useQuasar } from 'quasar'
+import { engineHistoryCsv } from 'src/services/engineHistoryExport'
 import TemporalChart from 'src/components/Entity/TemporalChart.vue'
 import GroupedTemporalTable from 'src/components/Entity/GroupedTemporalTable.vue'
 import { logicHistoryGroups } from 'src/services/logicHistoryModel'
@@ -118,6 +124,50 @@ const period = ref('Ciclo'),
   granularity = ref('Dia')
 const { chart, points, load } = useEnginePerformance(() => props.engineId, period, granularity)
 const aggregates = useFinanceResource()
+const $q = useQuasar(),
+  exporting = ref(false)
+const chartReady = computed(
+  () => !chart.state.loading && !chart.state.error && Boolean(chart.state.data),
+)
+const tableReady = computed(
+  () =>
+    chartReady.value &&
+    !aggregates.state.loading &&
+    !aggregates.state.error &&
+    Array.isArray(aggregates.state.data),
+)
+const canExport = computed(
+  () =>
+    !exporting.value &&
+    (view.value === 'table'
+      ? tableReady.value && aggregatePeriods.value.length > 0
+      : chartReady.value && points.value.length > 0),
+)
+function exportCsv() {
+  if (!canExport.value) return
+  exporting.value = true
+  try {
+    const csv = engineHistoryCsv({
+      view: view.value,
+      groups: logicHistoryGroups,
+      periods: aggregatePeriods.value,
+      points: points.value,
+    })
+    const result = exportFile(
+      `motor-${props.engineId}-historico.csv`,
+      csv,
+      'text/csv;charset=utf-8;',
+    )
+    if (result !== true) throw Error('Não foi possível baixar a planilha. Tente novamente.')
+  } catch (error) {
+    $q.notify({
+      type: 'negative',
+      message: error.message || 'Não foi possível exportar o histórico.',
+    })
+  } finally {
+    exporting.value = false
+  }
+}
 const aggregatePeriods = computed(() => engineAggregatePeriods(aggregates.state.data || []))
 async function loadAggregates() {
   const data = chart.state.data
@@ -146,7 +196,7 @@ watch(view, (value) => {
   if (value === 'table' && ['Atualização', 'Hora'].includes(granularity.value))
     granularity.value = 'Dia'
 })
-// Export routes are not part of the published operational API.
+// CSV uses the confirmed current view; no unsupported export endpoint or extra query.
 onMounted(() => heading.value?.focus())
 </script>
 <style scoped>

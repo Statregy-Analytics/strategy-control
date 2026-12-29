@@ -1148,8 +1148,13 @@
       "evidence": "docs/evidence/qa-2026-12-07-btc-alternatives/results.json"
     },
     "1484:83540": {
-      "reason": "15/12: integracao inicial Marco 4 no frontend local com API de homologacao: leitura/configuracao, pausa/retomada, tabela e historico reais testados em motor ficticio isolado. Layout existente preservado. Criacao completa, camadas, exportacoes e matriz integral ainda nao concluidas; ver MARCO-4-CHECKLIST.md. Nao implica homologacao global. Publicado no Admin442c003; cards/ficha/LG09 conferidos no dominio. Continuação de contratos/carteiras/cliente tem limites em continuation.json; não promove novos estados nem conclui Marco4.",
-      "evidence": "docs/evidence/marco-4-2026-12-15/continuation.json"
+      "front": "done",
+      "blockers": [
+        "backend",
+        "designer"
+      ],
+      "reason": "29/12: CSV da tabela e do gráfico integrado às ações existentes; filtros/estado vazio/retorno e downloads testados localmente com API. Trinta combinações de gráfico retornaram200. Métricas sem dados permanecem indisponíveis; PDF não concluído. Não equivale à homologação global M4.",
+      "evidence": "docs/evidence/marco-4-2026-12-29-history/results.json"
     },
     "2710:281": {
       "front": "done",
@@ -1158,6 +1163,14 @@
       ],
       "reason": "29/12: criação operacional e retomada Draft integradas; UI testou rascunho, ativação sem ciclo e criação pausada com ciclo. Campos de identidade não aceitos pela API permanecem indisponíveis, sem falsa persistência. Índice inicial só grava na ativação; não equivale à integração M4 completa.",
       "evidence": "docs/evidence/marco-4-2026-12-29-creation/results.json"
+    },
+    "2705:504": {
+      "front": "validation",
+      "blockers": [
+        "backend"
+      ],
+      "reason": "29/12: teste real no motor pausado com ciclo temporário iniciando00:58UTC. Às01:05UTC a API ainda devolvia Scheduled, não OnHold; estado conferido na UI. Confirmar processamento automático na homologação; não é bug HTTP comprovado. Ciclo temporário removido e intervalo15 restaurado.",
+      "evidence": "docs/evidence/marco-4-2026-12-29-history/results.json"
     }
   },
   "validationNotes": [

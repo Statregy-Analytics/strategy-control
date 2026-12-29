@@ -1,0 +1,212 @@
+[
+  {
+    "period": "Today",
+    "granularity": "Update",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Today",
+    "granularity": "Hour",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Today",
+    "granularity": "Day",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Today",
+    "granularity": "Week",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Today",
+    "granularity": "Month",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last7Days",
+    "granularity": "Update",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last7Days",
+    "granularity": "Hour",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last7Days",
+    "granularity": "Day",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last7Days",
+    "granularity": "Week",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last7Days",
+    "granularity": "Month",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last30Days",
+    "granularity": "Update",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last30Days",
+    "granularity": "Hour",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last30Days",
+    "granularity": "Day",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last30Days",
+    "granularity": "Week",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Last30Days",
+    "granularity": "Month",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Month",
+    "granularity": "Update",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Month",
+    "granularity": "Hour",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Month",
+    "granularity": "Day",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Month",
+    "granularity": "Week",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Month",
+    "granularity": "Month",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Cycle",
+    "granularity": "Update",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Cycle",
+    "granularity": "Hour",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Cycle",
+    "granularity": "Day",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Cycle",
+    "granularity": "Week",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "Cycle",
+    "granularity": "Month",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "All",
+    "granularity": "Update",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "All",
+    "granularity": "Hour",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "All",
+    "granularity": "Day",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "All",
+    "granularity": "Week",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  },
+  {
+    "period": "All",
+    "granularity": "Month",
+    "status": 200,
+    "points": 1,
+    "errorCodes": []
+  }
+]

@@ -23,7 +23,7 @@ export function operationForm(operation) {
     cycleId: cycle?.id ?? null,
     cycleStatus: cycle?.status ?? null,
     startMoment: cycle?.start?.moment ?? null,
-    cycleStartsAt:cycle?.startsAtUtc ?? null,
+    cycleStartsAt: cycle?.startsAtUtc ?? null,
     closingMoment: cycle?.closing?.moment ?? 'LastUpdate',
     noCycle: Boolean(operation) && !cycle,
     updatesPerDay: c?.updatesPerDay ?? null,
@@ -283,8 +283,10 @@ export function engineAggregatePeriods(rows) {
               'pt-BR',
               field.endsWith('Index')
                 ? { minimumFractionDigits: 4, maximumFractionDigits: 4 }
-                : { maximumFractionDigits: 6 },
-            ),
+                : field.endsWith('Percent')
+                  ? { minimumFractionDigits: 4, maximumFractionDigits: 4 }
+                  : { maximumFractionDigits: 0 },
+            ) + (field.endsWith('Percent') ? '%' : ''),
       ]),
     )
     cells['1484:84070'] =
@@ -297,7 +299,13 @@ export function engineAggregatePeriods(rows) {
           ? 'Sim'
           : 'Não'
         : '—'
-    return { id: row.periodStartUtc, label: engineTime(row.periodStartUtc), cells }
+    return {
+      id: [row.periodStartUtc, row.periodEndUtc || '', row.cycleId || 'no-cycle'].join('|'),
+      label:
+        engineTime(row.periodStartUtc) +
+        (row.cycleSequence != null ? ' · Ciclo ' + row.cycleSequence : ''),
+      cells,
+    }
   })
 }
 export function engineError(error) {

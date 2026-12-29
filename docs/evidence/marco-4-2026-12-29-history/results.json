@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-29",
+  "scope": "LG09: CSV e estados/filtros; calendário OnHold com massa real isolada",
+  "reference": "https://www.figma.com/design/i2jizg7UtPyg3KjAOvuFtI?node-id=1484-83540",
+  "browserLocalPassed": [
+    "Seis períodos da tabela: Hoje/7D/30D/Mês/Ciclo/Tudo; período Ciclo vazio com CSV bloqueado quando não há ciclo atual",
+    "Granularidade da tabela Dia/Semana/Mês",
+    "Gráfico Atualização/Hora/Dia/Semana/Mês",
+    "CSV da tabela e do gráfico baixados e conferidos com quatro casas nos índices e horas Brasília",
+    "Hora no gráfico→Tabela seleciona Dia e desabilita Hora/Atualização, sem consulta silenciosamente trocada",
+    "Voltar para lógica retorna à ficha e restaura o foco do botão de histórico",
+    "Motor sem atualizações: mensagem vazia na tabela e no gráfico; CSV bloqueado",
+    "OnHold: ficha preserva Scheduled real, sem converter o estado no frontend"
+  ],
+  "httpMatrix": {
+    "file": "chart-matrix.json",
+    "requests": 30,
+    "success": 30
+  },
+  "exports": [
+    {
+      "file": "history-table.csv",
+      "rows": 67,
+      "columns": 2,
+      "utf8Bom": true,
+      "sha256": "5922da64a3a4739a8db385c8ca15bb105e5cb64933c2f4dda31f2758d66d0b21",
+      "repositoryLineEndings": "LF; conteúdo normalizado somente na cópia de evidência",
+      "repositorySha256": "aa7a6b0f4ff6c6534d5aa4b3fd58eec32902e0fb2ba6497f1d78012ab3a024b6"
+    },
+    {
+      "file": "history-chart.csv",
+      "rows": 2,
+      "columns": 5,
+      "utf8Bom": true,
+      "sha256": "b679bc2964635d26f952cce46ad426b37ace4a59f24925d1e4683f2c062f6f65",
+      "repositoryLineEndings": "LF; conteúdo normalizado somente na cópia de evidência",
+      "repositorySha256": "26cce5d7d51eb2e415d89044be0c0cfe69d8df09530fbafb872308d17a0b98ad"
+    }
+  ],
+  "frontFixed": [
+    "CSV gera somente dados confirmados da visualização selecionada; não há endpoint fictício nem nova ação",
+    "Ausência de dados e falhas não geram planilha com zeros",
+    "CSV preserva os58 indicadores e8 grupos da tabela, inclusive Indisponível",
+    "Fórmulas perigosas neutralizadas e células com vírgula/aspas/quebras escapadas",
+    "Indicadores de chance fornecidos pela API recebem percentual com quatro casas; contagens ficam inteiras",
+    "Períodos com o mesmo início e ciclos distintos mantêm chaves diferentes",
+    "Tabela/gráfico não mostram estado vazio enquanto consulta está carregando ou em erro"
+  ],
+  "calendarDependency": {
+    "checkedAtUtc": "2026-12-29T01:05:18.047680+00:00",
+    "engineId": "1095ffe6-4077-4f63-b7e4-6a0c66af4f7e",
+    "engineStatus": "Paused",
+    "cycleId": "29657eac-06a7-49ee-9b53-3d5519a20b49",
+    "cycleStatus": "Scheduled",
+    "startsAtUtc": "2026-12-29T00:58:00+00:00",
+    "initialIndex": null,
+    "expected": "OnHold após o início com motor pausado; confirmar execução automática na homologação",
+    "interpretation": "Não comprova bug HTTP nem configuração ativa/desligada; precisa confirmar processamento automático no servidor",
+    "cleanup": "Somente ciclo fictício temporário removido; intervalo15 restaurado; motor permanece pausado e não selecionável."
+  },
+  "remaining": [
+    "Confirmar processamento automático na homologação para revalidar OnHold",
+    "Métricas históricas não fornecidas pela API permanecem Indisponível; não reaplicar configuração atual ao passado",
+    "PDF geral continua indisponível; o formato/layout do documento e sua geração ainda precisam definição",
+    "Dias+Períodos, camadas/eventos e comparação do LG05 não foram concluídos nesta rodada",
+    "Metadados/associação da criação e projeção legada mantêm limites anteriores"
+  ],
+  "quality": {
+    "worktreeTests": 579,
+    "lint": "passed",
+    "build": "passed",
+    "diffCheck": "passed nos arquivos próprios; alterações externas preservadas"
+  }
+}

@@ -1,3 +1,9 @@
+## Marco 4 — LG09: histórico e CSV — 29/12/2026
+
+[Checklist atual](MARCO-4-CHECKLIST.md) · [Testes e limites](evidence/marco-4-2026-12-29-history/results.json).
+
+CSV da tabela/gráfico integrado às ações do Figma, com períodos/granularidades, vazio, retorno e downloads testados localmente com API de homologação. Matriz HTTP do gráfico:30/30 respostas200. OnHold permanece em revalidação: ciclo de teste não foi processado após o horário; confirmar processamento automático com backend, sem alterar status no front. Publicação será registrada após checks da fonte isolada.
+
 ## Marco 4 — criação e retomada do motor — 29/12/2026
 
 [Checklist e limites atuais](MARCO-4-CHECKLIST.md) · [Evidências](evidence/marco-4-2026-12-29-creation/results.json).
